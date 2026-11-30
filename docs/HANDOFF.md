@@ -8,7 +8,18 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 B-376 closed: Kimi's routing block read from both its files, the opt-out named
+## Current: 2026-11-30 release 1.94.0 (`audit runner`: load, probes, grade, Kimi)
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the next task the entry
+below names: the B-373 release candidate's first part. **Done:** on branch `release/1.94.0` from `main` `3365aad2`:
+package 1.94.0 and the CHANGELOG entry for PRs #386 to #389. **Checks run:** `npm test` on the release PR head, its
+exit code and SHA in the PR comment. **Open:** B-364 (Codex plugins to pins), B-381 (npm publish needs the owner's 2FA
+web approval: a human gate), B-368 (contract PR for `runner`), B-369 members after 2026-12-03, the runner matrix's
+model calls (SD-ADP-06, fabric-agent-adapter). **Next task:** after the release PR merges, `scripts/tag.sh v1.94.0
+--push` from a clean checkout of merged main, then `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update` on this
+Mac and a readback; then B-364 when no Codex process runs (one ran at 11:10 UTC), else B-374 (the family description total) or a B-372 intake row.
+
+## Previous: 2026-11-30 B-376 closed: Kimi's routing block read from both its files, the opt-out named
 
 **Objective:** the same unattended run, the next task the entry below names (B-376). **Done:** PR #388 (B-371 trigger
 half and the Kimi reader) squash-merged as `ca8da9e1` on local checks (`npm test` exit 0 on `ce5fb272`, 180 suites,

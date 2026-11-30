@@ -1,3 +1,24 @@
+## v1.94.0 (2026-11-30): `audit runner`, each runner's load and trigger check
+
+- **`npx sshlg-skills audit runner <id> [--json]`** (B-371 load half, PR #387): `runner-check/1` for one runner
+  (`claude-code`, `codex`, `hermes`, `pi`, `kimi`): every family member's skills against the copies the `audit skills`
+  walker reads for it. Exit 0 loaded or absent by design (Codex with an isolated `CODEX_HOME`), 1 missing, 3 not read.
+- **`audit runner <id> --probes | --grade <answers.json>`** (B-371 trigger half, PR #388): `runner-probes/1` prints one
+  probe per family skill, a trigger phrase from the skill's own `SKILL.md` description at the pin (never a refusal
+  phrase; otherwise its `Use when` clause); `--grade` reads `runner-answers/1` and answers `runner-trigger/1` (exit 0
+  routed, 1 misrouted or silent, 3 not all answered, 2 a file for another runner or shape), for the nightly runner
+  matrix.
+- **Kimi Code is read** (B-371, PR #388; B-376, PR #389): `audit skills` and `audit runner kimi` read Kimi Code's skill
+  roots as Kimi Code 2.1.1 discovers them (`<KIMI_CODE_HOME or ~/.kimi-code>/skills`, `~/.agents/skills`, and with
+  `--project` the Git root's `.kimi-code/skills` and `.agents/skills`), and the routing block in both files Kimi reads
+  for instructions by the block's own `SSHLG:ROUTERS:BEGIN` marker and the `SSHLG:ROUTERS:OPTOUT` line; an opted-out
+  entry reads `opted-out`, not present. No Kimi-only routing target: it would get round the operator's opt-out.
+- B-369 first step (PR #386): the places where a pinned member writes a report file, commit-addressed, and the
+  `artifacts.record` call each member owes once the adapter ships it. B-375 closed: the opt-out phrases ship in the
+  pinned task-pipeline 1.120.0.
+- Distribution: as for 1.93.0, an npm publish needs the owner's 2FA web approval (B-381), so hosts take this release
+  from the tagged checkout with `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update`.
+
 ## v1.93.0 (2026-11-30): `audit skills` and `digest`, a read-only skills audit with the pins' digests
 
 - **`npx sshlg-skills audit skills [--json] [--project <dir>]`** (B-368, ST-18, PR #378): a read-only report of the
