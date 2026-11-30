@@ -853,7 +853,16 @@ cannot be read reads `omitted` with its reason, never guessed; Studio spaces and
 copy registry read `omitted` until their owners agree a shape. Combinations are every
 runtime, with no project or each `--projects` entry of the space's side, with no role
 or each role the side's records name. Exit 0 when every target is viewed and every
-source read, 1 otherwise, 2 on usage. It writes nothing.
+source read, 1 otherwise, 2 on usage. It writes nothing. A viewed file also reads its
+coherence: `coherent` when the generation id in its header equals its sidecar's
+(`<view>.rules.json`), `incoherent` otherwise, `absent` before the first render.
+
+A view is written by the C2 write protocol in `lib/ruleswrite.js` (the render that drives
+it is the next part of module 2): under `<view>.lock`, a generation test per home, the
+old view backed up through `protect()`, `<view>.new` and its sidecar staged with fsync,
+a `render-receipt/1` receipt `pending` under `~/.local/state/rules/receipts/`, the two
+renames, then `ok`. A run killed at any step is finished or abandoned by hash at the
+next run, and a reader never takes a view whose generation differs from its sidecar's.
 
 ### Inspect an interrupted wait-rule change
 

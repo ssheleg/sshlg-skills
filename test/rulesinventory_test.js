@@ -191,6 +191,7 @@ it('the launcher answers --json and writes nothing into HOME or the views file',
   const body = JSON.parse(res.stdout);
   assert.strictEqual(body.schema, 'rules-inventory/1');
   assert.strictEqual(body.targets[0].state, 'viewed');
+  assert.strictEqual(body.targets[0].coherence, 'absent'); // no render yet (lib/ruleswrite.js read)
   assert.deepStrictEqual(snap(), before);
 });
 
