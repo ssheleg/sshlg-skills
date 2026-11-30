@@ -8,7 +8,22 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 1.96.0 released and installed on this Mac; the feedback line reaches Claude Code
+## Current: 2026-11-30 B-383 C2: effective selection and `rules select`
+
+**Objective:** the same unattended run (task cc24fc42), the next task the entry below names: B-383 C2.
+**Done:** `lib/rulesselect.js`, pure: the `active` records of the session's side whose every scope dimension holds the
+session's value, a record validly narrowed by another selected one dropped (C4: same topic, strictly smaller scope),
+and the C2 delivery route per record (`global-file`, `pinned-section`, `path-scoped-file`, `codex-prompt-hook` per the
+[intake decision](evidence/specs/2026-11-28-m2-rules-intake.md), `role-etalon`, `topic-hook`, `undeliverable`);
+`npx sshlg-skills rules select --home <path> --side --runtime --machine --space [--project] [--role] [--org-space]
+[--json]` (`rules-select/1`, exit 0, 1 undeliverable or a refused record, 2 usage), writes nothing; 19 fixtures in
+`test/rulesselect_test.js`; README, help, CLI golden. PR #400. **Checks run:** full `npm test` on this Mac on the PR
+head, its exit code and SHA in the PR comment (183 suites, 3822 fixtures). **Open:** B-383's inventory (C2 targets,
+`views.json`, combinations) and the staged write protocol through `protect()`; B-364, B-381 (human gate: npm 2FA,
+question e3f6084f), B-368, B-369 after 2026-12-03. **Next task:** B-383 inventory, then the staged write, then the
+release that ships `rules select`.
+
+## Previous: 2026-11-30 1.96.0 released and installed on this Mac; the feedback line reaches Claude Code
 
 **Objective:** the same unattended run (task cc24fc42), the next task the entry below names: release B-394 and B-383's
 first part, then update this Mac so `~/.claude/CLAUDE.md` gets the feedback line. **Done:** release PR #398
