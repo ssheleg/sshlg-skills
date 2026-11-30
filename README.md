@@ -833,6 +833,28 @@ organisation space, the role's etalon, or the topic hook. A home on another side
 refused. Exit 0 when every selected record has a route, 1 when one is `undeliverable`
 or the home holds a refused record, 2 on usage or an unreadable home. It writes nothing.
 
+Which views a space serves, and the session combinations they must serve, is the
+inventory (module 2, C2):
+
+```bash
+npx sshlg-skills rules inventory --machine macbook --space sshlg [--side <side>] [--org-space] \
+  [--home <path>]... [--runtimes claude,codex] [--templates <template-repos.json>] \
+  [--projects <projects.json>] [--views <views.json>] [--json]
+```
+
+Targets: one global file per installed runtime (detected like `blocks install` detects
+a host, or named with `--runtimes`) on the space's side, and one etalon per live
+repository of `template-repo/1` when the space is that organisation's. Each target is
+matched against `views.json` (`rules-views/1`, entries `{id, kind, side, machine,
+space, path|repo, renderer}`): a target with no entry reads `omitted` (`no-view`), an
+entry whose target left the inventory is named `removed-from-inventory`, and an entry
+on another side than its target is refused as a crossing. A source that is not given or
+cannot be read reads `omitted` with its reason, never guessed; Studio spaces and the
+copy registry read `omitted` until their owners agree a shape. Combinations are every
+runtime, with no project or each `--projects` entry of the space's side, with no role
+or each role the side's records name. Exit 0 when every target is viewed and every
+source read, 1 otherwise, 2 on usage. It writes nothing.
+
 ### Inspect an interrupted wait-rule change
 
 A backup referenced by an unfinished wait-rule operation stays protected from

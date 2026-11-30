@@ -8,7 +8,23 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 B-383 C2: effective selection and `rules select`
+## Current: 2026-11-30 B-383 C2: the inventory and `rules inventory`
+
+**Objective:** the same unattended run (task cc24fc42), the next task the entry below names: B-383's inventory.
+**Done:** `lib/rulesinventory.js`, pure: the targets a space's render serves (one global file per installed runtime on
+the space's side; one etalon per live `template-repo/1` repository, only on that organisation's side), matched against
+`views.json` (`rules-views/1`): a target with no entry `omitted` (`no-view`), an entry with no target
+`removed-from-inventory`, an entry on another side refused as a crossing; Studio spaces and the copy registry `omitted`
+with the intake's reason until studio-agent and fabric-agents-database agree a shape; the session combinations (runtimes
+x projects of the side x roles of the side's records), each a valid `rules select` combination. `npx sshlg-skills rules
+inventory` (`rules-inventory/1`, exit 0, 1 anything omitted or refused, 2 usage) writes nothing; 19 fixtures in
+`test/rulesinventory_test.js`; README, help, CLI golden; DOCMAP 184 suites, 3842 fixtures. **Checks run:** full `npm test` on this Mac on the PR head,
+its exit code and SHA in the PR comment. **Open:** B-383's staged write protocol through `protect()`; B-364, B-381
+(human gate: npm 2FA, question e3f6084f), B-368, B-369 after 2026-12-03. **Next task:** B-383 staged write (C2 "Write
+protocol": per-view lock, generation test, staged view and sidecar, `render-receipt/1`, recovery by hash), then the
+release that ships `rules select` and `rules inventory`.
+
+## Previous: 2026-11-30 B-383 C2: effective selection and `rules select`
 
 **Objective:** the same unattended run (task cc24fc42), the next task the entry below names: B-383 C2.
 **Done:** `lib/rulesselect.js`, pure: the `active` records of the session's side whose every scope dimension holds the
