@@ -17,11 +17,17 @@ file, while intake decision 3 makes a global file's view a block: a render would
 `~/.claude/CLAUDE.md`. Block mode added: the managed block `SSHLG:RULES:VIEW` (registered in `lib/blocks.js`) is spliced
 in, every byte outside it kept; hash, generation and hand-edit reads are the block's; a file the owner changed during the
 render is never overwritten. `rules inventory` and `render --check` read the view as its block. Fixtures: 40 in
-`test/ruleswrite_test.js`, 18 in `test/rulescheck_test.js`; README, help and CLI golden updated. **Checks run:** full
-`npm test` on this Mac on the branch head, its exit code and SHA in the PR. **Open:** B-383's incidents (`ceo.task` per
-view and reason) and the PreToolUse deny for the block's span; the hub release that ships `rules select`, `inventory`
-and `render` (operator in the session); B-364, B-381 (human gate: npm 2FA, question e3f6084f), B-368, B-369 after
-2026-12-03. **Next task:** B-383 incidents, then the hand-edit deny, then the release.
+`test/ruleswrite_test.js`, 18 in `test/rulescheck_test.js`; README, help and CLI golden updated. PR #404, branch
+`agent/b383-render-write`, not merged. **Checks run:** the changed suites and their neighbours on this Mac (ruleswrite 40,
+rulescheck 18, blocks 18, blockwriter 38, CLI golden 63, apply 21, rulesinventory 19, rulesselect 19, rules_export 8). The
+full `npm test` did NOT run: in the worktree `git submodule update --init` hung cloning `skills/sheleg-design` twice, so
+`protocol_test.js` and `validate.py` stop on members that are not checked out. The PR has no hosted checks (nightly
+policy). The IP gate passes on the change's own text; it flags the B-383 row's older text (the etalon target of the
+inventory), already on public `main` since #401, recorded for review. **Open:** the full gate on #404, then B-383's
+incidents (`ceo.task` per view and reason) and the PreToolUse deny for the block's span; the hub release that ships
+`rules select`, `inventory` and `render` (operator in the session); B-364, B-381 (human gate: npm 2FA, question
+e3f6084f), B-368, B-369 after 2026-12-03. **Next task:** in a worktree with every submodule checked out, full `npm test`
+on the head of #404 (exit code and SHA in a PR comment), squash-merge it when green, then B-383 incidents.
 
 ## Previous: 2026-11-30 B-383 C2: the staged write protocol for one rule view
 
