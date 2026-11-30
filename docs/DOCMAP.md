@@ -195,8 +195,8 @@ plus the routing block, paid in every session of every project), bodies against
 the 5000-token cap, two skills competing for one trigger phrase, and the
 installed block against the registry.
 
-<!-- ratchets: suites=184 fixtures=3842 members=11 -->
-**Ratchets.** 184 suites, 3842 fixtures, 11 pinned members; these three numbers are
+<!-- ratchets: suites=185 fixtures=3864 members=11 -->
+**Ratchets.** 185 suites, 3864 fixtures, 11 pinned members; these three numbers are
 now **read out of the marker above by `test/run.js`, which re-derives all three from the
 run it just did and fails when a stated figure and the measured one disagree, and this
 sentence is checked against the same run, not against the marker.** It quoted the marker
