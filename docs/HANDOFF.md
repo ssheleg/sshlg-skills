@@ -8,7 +8,22 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 B-383 C2: the staged write protocol for one rule view
+## Current: 2026-11-30 B-383 C2: `rules render` writes each passed view as its file's block
+
+**Objective:** the same unattended run (task cc24fc42), the next task the entries below name: the render's write.
+**Done:** `npx sshlg-skills rules render` (without `--check`) checks the snapshot, then writes each `global-file` view
+that passed through `lib/ruleswrite.js` (recovery, then the write). Wiring it showed the write protocol replaced the whole
+file, while intake decision 3 makes a global file's view a block: a render would have overwritten the owner's
+`~/.claude/CLAUDE.md`. Block mode added: the managed block `SSHLG:RULES:VIEW` (registered in `lib/blocks.js`) is spliced
+in, every byte outside it kept; hash, generation and hand-edit reads are the block's; a file the owner changed during the
+render is never overwritten. `rules inventory` and `render --check` read the view as its block. Fixtures: 40 in
+`test/ruleswrite_test.js`, 18 in `test/rulescheck_test.js`; README, help and CLI golden updated. **Checks run:** full
+`npm test` on this Mac on the branch head, its exit code and SHA in the PR. **Open:** B-383's incidents (`ceo.task` per
+view and reason) and the PreToolUse deny for the block's span; the hub release that ships `rules select`, `inventory`
+and `render` (operator in the session); B-364, B-381 (human gate: npm 2FA, question e3f6084f), B-368, B-369 after
+2026-12-03. **Next task:** B-383 incidents, then the hand-edit deny, then the release.
+
+## Previous: 2026-11-30 B-383 C2: the staged write protocol for one rule view
 
 **Objective:** the same unattended run (task cc24fc42), the next task the entry below names: B-383's staged write.
 **Done:** `lib/ruleswrite.js`: the spec's C2 "Write protocol" for one view under `<view>.lock` (exclusive create, a

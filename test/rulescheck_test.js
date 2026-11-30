@@ -187,11 +187,11 @@ function gitHome(dir, recs) {
   git(h, 'commit', '-q', '-m', 'rules');
   return h;
 }
-function launch(dir, h, extra = []) {
+function launch(dir, h, extra = [], mode = ['--check']) {
   const vf = path.join(dir, 'views.json');
   fs.writeFileSync(vf, JSON.stringify(viewsFor(OWNER, ['claude'])));
   const bin = path.join(__dirname, '..', 'bin', 'sshlg-skills.js');
-  return spawnSync(process.execPath, [bin, 'rules', 'render', '--check', '--machine', 'macbook', '--space', 'sshlg', '--runtimes', 'claude', '--home', h, '--views', vf, ...extra],
+  return spawnSync(process.execPath, [bin, 'rules', 'render', ...mode, '--machine', 'macbook', '--space', 'sshlg', '--runtimes', 'claude', '--home', h, '--views', vf, ...extra],
     { encoding: 'utf8', timeout: 30000, env: { PATH: process.env.PATH, HOME: dir } });
 }
 
@@ -214,11 +214,14 @@ it('cli: a byte changed in a rendered view exits 1; a conflict exits 3 with no r
   const head = git(h, 'rev-parse', 'HEAD');
   const view = path.join(dir, '.claude', 'CLAUDE.md');
   fs.mkdirSync(path.dirname(view));
-  const w = W.write({ view: { id: 'v', path: view }, text: '- rule\n', homeCommits: { personal: head }, ruleIds: [], markers: [], machine: 'macbook', space: 'sshlg' },
+  fs.writeFileSync(view, '# Owner text\n');
+  const w = W.write({ view: { id: 'v', path: view, block: true }, text: '- rule\n', homeCommits: { personal: head }, ruleIds: [], markers: [], machine: 'macbook', space: 'sshlg' },
     { receiptsDir: path.join(dir, 'receipts'), backupDir: path.join(dir, 'bk'), descends: () => true });
   assert.strictEqual(w.result, 'ok', JSON.stringify(w));
   assert.strictEqual(launch(dir, h).status, 0);
-  fs.appendFileSync(view, 'hand edit\n');
+  fs.appendFileSync(view, 'owner text after the block\n');
+  assert.strictEqual(launch(dir, h).status, 0, 'an edit outside the block is no hand edit');
+  fs.writeFileSync(view, fs.readFileSync(view, 'utf8').replace('- rule\n', '- rule, edited\n'));
   const edited = launch(dir, h);
   assert.strictEqual(edited.status, 1, edited.stdout);
   assert.match(edited.stdout, /hand-edited \(edited\)/);
@@ -231,7 +234,7 @@ it('cli: a byte changed in a rendered view exits 1; a conflict exits 3 with no r
   assert.match(bad.stdout, /no check receipt/);
 });
 
-it('cli: uncommitted changes in a home exit 3; bare `rules render` and bad flags exit 2', (dir) => {
+it('cli: uncommitted changes in a home exit 3; `rules render` with no viewed target writes nothing; bad flags exit 2', (dir) => {
   const h = gitHome(dir, [record(1)]);
   fs.writeFileSync(path.join(h, `${record(2).id}.yaml`), R.dump(record(2)));
   const res = launch(dir, h);
@@ -239,8 +242,54 @@ it('cli: uncommitted changes in a home exit 3; bare `rules render` and bad flags
   assert.match(res.stdout, /uncommitted/);
   const bin = path.join(__dirname, '..', 'bin', 'sshlg-skills.js');
   const env = { PATH: process.env.PATH, HOME: dir };
-  assert.strictEqual(spawnSync(process.execPath, [bin, 'rules', 'render', '--machine', 'm', '--space', 's', '--runtimes', 'claude'], { encoding: 'utf8', env }).status, 2);
+  const none = spawnSync(process.execPath, [bin, 'rules', 'render', '--machine', 'm', '--space', 's', '--runtimes', 'claude'], { encoding: 'utf8', env });
+  assert.strictEqual(none.status, 0, none.stdout + none.stderr);
+  assert.match(none.stdout, /no viewed target/);
+  assert.ok(!fs.existsSync(path.join(dir, '.claude')) && !fs.existsSync(path.join(dir, '.local', 'state', 'rules', 'receipts')), 'a render with no view wrote something');
   assert.strictEqual(spawnSync(process.execPath, [bin, 'rules', 'render', '--check', '--nope'], { encoding: 'utf8', env }).status, 2);
+});
+
+// --- `rules render` (the write) through the real launcher ---
+const sha = (f) => require('crypto').createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+it('cli render: writes the block into the global file, keeps the owner text, three runs give one hash', (dir) => {
+  const h = gitHome(dir, [record(1)]);
+  const view = path.join(dir, '.claude', 'CLAUDE.md');
+  fs.mkdirSync(path.dirname(view));
+  const own = '# Owner rules\n\nKeep me.\n';
+  fs.writeFileSync(view, own);
+  const hashes = [];
+  for (let i = 0; i < 3; i += 1) {
+    const r = launch(dir, h, [], []);
+    assert.strictEqual(r.status, 0, r.stdout + r.stderr);
+    hashes.push(sha(view));
+  }
+  assert.strictEqual(new Set(hashes).size, 1);
+  const t = fs.readFileSync(view, 'utf8');
+  assert.ok(t.startsWith(own), 'owner text changed');
+  assert.ok(t.includes(`<!-- ${W.BLOCK_ID}:BEGIN -->`) && t.includes(`(rule ${record(1).id})`), t);
+  assert.strictEqual(W.read({ path: view, block: true }).state, 'coherent');
+  const receipt = JSON.parse(fs.readFileSync(path.join(dir, '.local', 'state', 'rules', 'receipts', 'macbook_sshlg_global-file_claude.json'), 'utf8'));
+  assert.strictEqual(receipt.result, 'ok');
+  assert.strictEqual(launch(dir, h).status, 0, 'the check reads the rendered view as current');
+});
+it('cli render: a hand edit in the block exits 1 and is repaired; a conflict exits 3 and keeps the last render', (dir) => {
+  const h = gitHome(dir, [record(1)]);
+  const view = path.join(dir, '.claude', 'CLAUDE.md');
+  fs.mkdirSync(path.dirname(view));
+  fs.writeFileSync(view, '# Owner\n');
+  assert.strictEqual(launch(dir, h, [], []).status, 0);
+  const good = fs.readFileSync(view, 'utf8');
+  fs.writeFileSync(view, good.replace(`(rule ${record(1).id})`, '(edited)'));
+  const fixed = launch(dir, h, [], []);
+  assert.strictEqual(fixed.status, 1, fixed.stdout);
+  assert.strictEqual(fs.readFileSync(view, 'utf8'), good, 'the hand edit was not repaired');
+  assert.strictEqual(launch(dir, h, [], []).status, 0);
+  fs.writeFileSync(path.join(h, `${record(2).id}.yaml`), R.dump(record(2, { topic: 'test.r1', values: { n: 9 } })));
+  git(h, 'add', '.');
+  git(h, 'commit', '-q', '-m', 'conflict');
+  const bad = launch(dir, h, [], []);
+  assert.strictEqual(bad.status, 3, bad.stdout);
+  assert.strictEqual(fs.readFileSync(view, 'utf8'), good, 'a failed view must keep its last render');
 });
 
 fs.rmSync(tmp, { recursive: true, force: true });

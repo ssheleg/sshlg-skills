@@ -260,6 +260,102 @@ it('a view id that is not a bare name is refused', (dir) => {
   assert.throws(() => W.write(input({ id: '../x', path: path.join(dir, 'v.md') }, { p: '1' }, 'b'), { receiptsDir: dir }), /bare name/);
 });
 
+// Block mode (intake decision 3): a view inside a shared global file is the block
+// SSHLG:RULES:VIEW; every byte outside it is the owner's and is kept.
+const OWN_TOP = '# Owner rules\n\nKeep this line.\n';
+const OWN_BOTTOM = '\n## Later\n\nAnd this one.\n';
+function blockSetup(dir, withBlock) {
+  const { view, opts } = setup(dir);
+  const bview = { ...view, block: true };
+  fs.writeFileSync(view.path, withBlock ? `${OWN_TOP}\n${W.blockText('<!-- old -->', '- old\n')}${OWN_BOTTOM}` : OWN_TOP);
+  return { view: bview, opts };
+}
+it('block: a first render appends the block and keeps the owner text byte for byte', (dir) => {
+  const { view, opts } = blockSetup(dir, false);
+  assert.strictEqual(W.write(input(view, { personal: 'a1' }, '- R1\n'), opts, deps(100, dir)).result, 'ok');
+  const t = fs.readFileSync(view.path, 'utf8');
+  assert.ok(t.startsWith(OWN_TOP), 'owner text moved');
+  const span = W.blockSpan(t);
+  assert.ok(span && !span.error && span.text.includes('- R1'));
+  assert.strictEqual(W.read(view).state, 'coherent');
+  assert.strictEqual(W.read(view).edited, false);
+  const side = JSON.parse(fs.readFileSync(path.join(dir, 'CLAUDE.rules.json'), 'utf8'));
+  assert.strictEqual(side.block, W.BLOCK_ID);
+});
+it('block: a newer render replaces only the span; three identical runs give one hash', (dir) => {
+  const { view, opts } = blockSetup(dir, true);
+  const hashes = [];
+  for (let i = 0; i < 3; i += 1) {
+    W.write(input(view, { personal: 'a2' }, '- R2\n'), opts, deps(100 + i, dir));
+    hashes.push(require('crypto').createHash('sha256').update(fs.readFileSync(view.path)).digest('hex'));
+  }
+  assert.strictEqual(new Set(hashes).size, 1);
+  const t = fs.readFileSync(view.path, 'utf8');
+  assert.ok(t.startsWith(`${OWN_TOP}\n<!-- ${W.BLOCK_ID}:BEGIN -->`) && t.endsWith(OWN_BOTTOM), 'bytes outside the block changed');
+  assert.ok(!t.includes('- old'));
+});
+it('block: an owner edit outside the block is no hand edit and survives the next render', (dir) => {
+  const { view, opts } = blockSetup(dir, false);
+  W.write(input(view, { personal: 'a1' }, '- R1\n'), opts, deps(100, dir));
+  fs.appendFileSync(view.path, 'Owner added this.\n');
+  assert.strictEqual(W.read(view).edited, false);
+  const r = W.write(input(view, { personal: 'a2' }, '- R2\n'), opts, deps(101, dir));
+  assert.strictEqual(r.result, 'ok');
+  assert.ok(fs.readFileSync(view.path, 'utf8').endsWith('Owner added this.\n'));
+});
+it('block: an edit inside the block is a hand edit, repaired by an unchanged run', (dir) => {
+  const { view, opts } = blockSetup(dir, false);
+  W.write(input(view, { personal: 'a1' }, '- R1\n'), opts, deps(100, dir));
+  fs.writeFileSync(view.path, fs.readFileSync(view.path, 'utf8').replace('- R1', '- R1 changed'));
+  assert.strictEqual(W.read(view).edited, true);
+  assert.strictEqual(W.write(input(view, { personal: 'a1' }, '- R1\n'), opts, deps(101, dir)).result, 'ok');
+  assert.strictEqual(W.read(view).edited, false);
+  assert.ok(fs.readFileSync(view.path, 'utf8').startsWith(OWN_TOP));
+});
+it('block: two BEGIN markers fail write-error and leave the file as it was', (dir) => {
+  const { view, opts } = blockSetup(dir, true);
+  const twice = `${fs.readFileSync(view.path, 'utf8')}<!-- ${W.BLOCK_ID}:BEGIN -->\n`;
+  fs.writeFileSync(view.path, twice);
+  const r = W.write(input(view, { personal: 'a1' }, '- R1\n'), opts, deps(100, dir));
+  assert.strictEqual(r.reason, 'write-error');
+  assert.strictEqual(fs.readFileSync(view.path, 'utf8'), twice);
+});
+it('block: a file changed by its owner during the render is not overwritten', (dir) => {
+  const { view, opts } = blockSetup(dir, false);
+  let edited = false;
+  // The backup in step (2) runs after the render read the file: the owner types right then.
+  const base = deps(100, dir);
+  const d = { ...base, protect: (file, o) => { const r = base.protect(file, o); if (!edited) { edited = true; fs.appendFileSync(view.path, 'typed meanwhile\n'); } return r; } };
+  const r = W.write(input(view, { personal: 'a1' }, '- R1\n'), opts, d);
+  assert.strictEqual(r.reason, 'write-error');
+  assert.strictEqual(fs.readFileSync(view.path, 'utf8'), `${OWN_TOP}typed meanwhile\n`);
+  assert.ok(!fs.existsSync(`${view.path}.new`));
+  assert.strictEqual(W.write(input(view, { personal: 'a1' }, '- R1\n'), opts, deps(101, dir)).result, 'ok');
+  assert.ok(fs.readFileSync(view.path, 'utf8').includes('typed meanwhile\n'));
+});
+for (const step of [1, 2, 3, 4, 5]) {
+  it(`block: a kill after step ${step} recovers and keeps the owner text`, (dir) => {
+    const { view, opts } = blockSetup(dir, true);
+    assert.throws(() => W.write(input(view, { personal: 'a2' }, '- R2\n'), { ...opts, crashAfter: step }, deps(101, dir)), /killed after step/);
+    const r = W.write(input(view, { personal: 'a2' }, '- R2\n'), opts, deps(102, dir));
+    assert.ok(['ok', 'stopped'].includes(r.result), JSON.stringify(r));
+    const t = fs.readFileSync(view.path, 'utf8');
+    assert.ok(t.startsWith(OWN_TOP) && t.endsWith(OWN_BOTTOM) && t.includes('- R2'), t);
+    assert.strictEqual(W.read(view).state, 'coherent');
+  });
+}
+it('block: a recovery that finds the file changed after staging abandons the staged copy', (dir) => {
+  const { view, opts } = blockSetup(dir, true);
+  assert.throws(() => W.write(input(view, { personal: 'a2' }, '- R2\n'), { ...opts, crashAfter: 3 }, deps(101, dir)));
+  fs.appendFileSync(view.path, 'typed after the kill\n');
+  assert.strictEqual(W.recover(view, opts, deps(102, dir)), 'redo-changed');
+  assert.ok(fs.readFileSync(view.path, 'utf8').endsWith('typed after the kill\n'));
+  assert.ok(!fs.existsSync(`${view.path}.new`));
+  assert.strictEqual(W.write(input(view, { personal: 'a2' }, '- R2\n'), opts, deps(103, dir)).result, 'ok');
+  const t = fs.readFileSync(view.path, 'utf8');
+  assert.ok(t.includes('- R2') && t.endsWith('typed after the kill\n'));
+});
+
 fs.rmSync(tmp, { recursive: true, force: true });
 if (failures.length) {
   console.error(`FAIL: rules write, ${failures.length} of ${checks}`);
