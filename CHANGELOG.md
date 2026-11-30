@@ -1,3 +1,22 @@
+## v1.92.9 (2026-11-30): task-pipeline 1.120.0 pinned (the cycle guard, one run ledger per run)
+
+- **task-pipeline 1.120.0 pinned** (tag `v1.120.0` at `fa142f1`, ssheleg/task-pipeline main): 1.119.0 gives every run
+  one run ledger owned by one session (cycle v2 lane L1), and 1.120.0 adds `scripts/cycle_guard.py`, the cycle
+  watcher's rules W-1 to W-13 refused in code (every step marked `subscription` or `tokens` in advance, a budget per
+  step and per cycle, a journal of every call). Versions 1.115.0 to 1.119.0 were never released on their own; their
+  changes ship in 1.120.0. Its suite `npm run test:all` ran green on the Mac Studio.
+- B-380. The CLI golden and the ctx-04.06 receipt follow the pin.
+- Distribution: npm still serves `task-pipeline-skill` 1.114.0 and `sshlg-skills` 1.92.7, because an npm publish
+  needs the owner's 2FA web approval and hosted Actions are locked for billing. Hosts take this pin from the merged
+  checkout with `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update`.
+
+## v1.92.8 (2026-11-28): super-ux 0.69.1 pinned (AT-17, no devaluation in public text)
+
+- **super-ux 0.69.1 pinned** (tag `v0.69.1` at `ad65da1`, ssheleg/super-ux#71, on top of `v0.69.0` at `65b92c6`,
+  ssheleg/super-ux#70): the copywriting catalogue gains AT-17 "no devaluation in public text", the owner's rule of
+  2026-11-28 (Fabric board request 976e4a2f), and 0.69.1 names the exceptions its checker found.
+- B-379. The CLI golden and the ctx-04.06 receipt follow the pin.
+
 ## v1.92.7 (2026-11-25): super-ux 0.68.0 and sheleg-design 1.68.0 pinned (UI mechanics, the action map)
 
 - **super-ux 0.68.0 pinned** (tag `v0.68.0` at `e10cb7a`, ssheleg/super-ux#67): a screen's `Actions:` table (the action
