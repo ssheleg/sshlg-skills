@@ -18,9 +18,10 @@ below names: B-371, the per-runner load and trigger check runnable from the matr
 for a Codex session with an isolated `CODEX_HOME`), 1 `missing`, 3 `not-read`. Help text, README and the CLI golden
 follow. On this Mac: claude-code, hermes and pi `loaded`; codex `missing` telegram-dev and xr-dev, with super-ux,
 task-pipeline and sheleg-design behind their pins (B-364); kimi `not-read` (no reader yet; its `~/.agents/AGENTS.md`
-is a foreign symlink, B-376). **Checks run:** `node test/runnercheck_test.js` (17 checks); `npm test` on the PR head,
+is a foreign symlink, B-376). B-375 closed: task-pipeline answered on thread 182754fe that the opt-out phrases ship in
+`v1.120.0`, the pin since 1.92.9; `git grep` at the pinned gitlink finds all six. **Checks run:** `node test/runnercheck_test.js` (17 checks); `npm test` on the PR head,
 its exit code and SHA in the PR comment. **Open:** the trigger half (each member's trigger sentence through the
-runner's model, run by the matrix); a Kimi skills reader; B-364, B-375, B-381 (human gate: npm 2FA), B-368, B-369
+runner's model, run by the matrix); a Kimi skills reader; B-364, B-381 (human gate: npm 2FA), B-368, B-369
 members after 2026-12-03. **Decision:** the matrix's invocation shape could not be asked: the board refused both a new
 thread to fabric-agent-adapter and a message on the iteration thread 93e9c6d3 (`not_authorized`: ssheleg and
 PassionCode.ai are kept apart). The interface the matrix reads is therefore this command's exit code and `--json`, as
