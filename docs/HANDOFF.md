@@ -15,7 +15,7 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 dead holder's lock taken over): the generation test per home (`superseded-run`), the old view backed up through
 `protect()`, `<view>.new` and `<sidecar>.new` with fsync carrying the generation id, `render-receipt/1` `pending` (mode
 600), the two renames, `ok`; recovery by hash at the start of a run; the reader's rule (equal generation ids, else
-`incoherent`). 28 fixtures in `test/ruleswrite_test.js`, among them a kill after each of steps 1 to 5 that the next run
+`incoherent`). 28 fixtures in `test/ruleswrite_test.js`; one write path (`lib/atomicwrite.js` `stage` and `promote` after `protect()`; the lock and receipts in `lib/rulesstate.js`, the pack's own state); `rules inventory` reads each viewed file's coherence, among them a kill after each of steps 1 to 5 that the next run
 recovers; DOCMAP 185 suites, 3870 fixtures. No CLI yet: `render` arrives with the candidate check. **Checks run:** full
 `npm test` on this Mac on the PR head, its exit code and SHA in the PR comment. **Open:** B-383's candidate check and
 `render --check`, incidents, the hand-edit deny; B-364, B-381 (human gate: npm 2FA, question e3f6084f), B-368, B-369
