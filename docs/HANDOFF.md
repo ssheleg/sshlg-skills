@@ -8,7 +8,25 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-28 super-ux 0.69.1 pinned (1.92.8, B-379)
+## Current: 2026-11-30 task-pipeline 1.120.0 pinned (1.92.9, B-380)
+
+**Objective:** pin task-pipeline 1.120.0 (the cycle guard, W-1 to W-13 in code; one run ledger per run) so
+`sshlg-skills update` installs it on the MacBook and the Mac Studio without hosted Actions and without npm. **Done:**
+on branch `chore/pin-task-pipeline-1.120.0` the `skills/task-pipeline` gitlink moved from `14a6cf07` (1.114.0) to
+`fa142f13` (tag `v1.120.0`); `skills.json` version by hand and commit by `scripts/sync-member-pins.js --write`,
+`claude-plugin-pins.json` by `scripts/sync-claude-pins.js --write` (11 match; one new file pinned,
+`references/cycle-guard.md`), the README row, the CLI golden (`SSHLG_GOLDEN_WRITE=1 node test/cli_surface_golden_test.js`,
+61 cases), `ctx-04.06.json` (`python3 test/audit_regressions/ctx-04.06.py --emit`), package 1.92.9, the CHANGELOG entry
+and the closed row B-380 (lease taken with `agent_sync.py acquire B-380`, released after the edit). **Checks run:** on
+the Mac Studio, on the PR head: `python3 test/validate.py` and `npm test`; their exit codes and the head SHA are in the
+PR comment (hosted CI is off since 2026-11-29 and the PR has no required checks). **Prerequisites:** hosted Actions are
+locked for billing, so the tag's release run cannot publish; npm keeps `sshlg-skills` 1.92.7 and `task-pipeline-skill`
+1.114.0 until the owner gives the npm 2FA web approval (a human gate, not waited on). **Next task:** after merge,
+`scripts/tag.sh v1.92.9 --push`, then `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update` from a clean checkout of
+merged main on each host and a readback of `~/.claude/plugins/cache/task-pipeline/task-pipeline/`; then the B-368 task
+below.
+
+## Previous: 2026-11-28 super-ux 0.69.1 pinned (1.92.8, B-379)
 
 **Objective:** pin super-ux 0.69.1 (AT-17 "no devaluation in public text", the owner's rule of 2026-11-28, Fabric board
 request 976e4a2f) so `sshlg-skills update` installs it. **Done:** on branch `chore/pin-super-ux-0.69.1` the
