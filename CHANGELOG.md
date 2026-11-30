@@ -1,3 +1,17 @@
+## v1.96.0 (2026-11-30): `rules export`, the rule registry's first reader; Claude Code's PROTOCOL region refreshes
+
+- **`npx sshlg-skills rules export --home <path> [--json]`** (B-383 first part, M2-02, PR #394): the rule registry's one
+  reader (`lib/rules-export.js`, `rules-export/1`); exit 0 when every record is valid, 1 when one is refused (file, line,
+  reasons), 2 on usage or a missing home; it writes nothing. Under it, `lib/rulerecords.js` is a pure module: the strict
+  YAML subset of the intake (anchors, aliases, tags, flow collections, block scalars and tabs refused with `file:line`),
+  a `dump` that writes only that subset, `ruleId` from `sha256(orderId:orderSeq)`, and the `rule/1` and `home.yaml`
+  guards.
+- **`update` refreshes a PROTOCOL region last written by 1.54.6 to 1.55.x** (B-394, PR #397): the 1.55.x refusal
+  paragraph joins the region's known lines (`lib/routers.js` `PROTOCOL_1_55`), so `~/.claude/CLAUDE.md` on such a
+  machine takes the em dash rule and the feedback line instead of being kept as a hand edit.
+- **`blocks install --agent claude` inside a Switchboard isolated home** (B-393, PR #395): the writer follows only a
+  profile home's link to the default home's instruction file.
+
 ## v1.95.0 (2026-11-30): the feedback line in the routing block, English system documentation (wave 1)
 
 - **The routing block names the feedback rule** (B-392 part a, M13-06a, PR #392): one line in the block's protocol
