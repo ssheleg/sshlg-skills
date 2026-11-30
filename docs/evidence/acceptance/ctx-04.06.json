@@ -18,8 +18,8 @@
     "member_count": 11,
     "upgraded_member": "agent-stack",
     "clean_install": {
-      "expected": "38c836de4bbebf16cf1cb38157fa45ef0e224baad176a70ea110e20a23939221",
-      "installed": "38c836de4bbebf16cf1cb38157fa45ef0e224baad176a70ea110e20a23939221",
+      "expected": "e6a9e6e86c58b56cc7b1b9a65939947975d249490bf722429e5f37cbd00d300c",
+      "installed": "e6a9e6e86c58b56cc7b1b9a65939947975d249490bf722429e5f37cbd00d300c",
       "active": "current",
       "channels": {
         "claude": "current",
@@ -28,8 +28,8 @@
       }
     },
     "upgrade": {
-      "expected": "2e1611aa1159569bbfb6c54f72dd95bc6890ff7f9c4b6cd78dbed948bd8fc97a",
-      "installed": "2e1611aa1159569bbfb6c54f72dd95bc6890ff7f9c4b6cd78dbed948bd8fc97a",
+      "expected": "a245c904055dab0b6cdc69ec567e18bab2a48dc736990e5a9633866e5fe7e622",
+      "installed": "a245c904055dab0b6cdc69ec567e18bab2a48dc736990e5a9633866e5fe7e622",
       "active": "current",
       "channels": {
         "claude": "current",
@@ -38,8 +38,8 @@
       }
     },
     "faulted_upgrade": {
-      "expected": "2e1611aa1159569bbfb6c54f72dd95bc6890ff7f9c4b6cd78dbed948bd8fc97a",
-      "installed": "38c836de4bbebf16cf1cb38157fa45ef0e224baad176a70ea110e20a23939221",
+      "expected": "a245c904055dab0b6cdc69ec567e18bab2a48dc736990e5a9633866e5fe7e622",
+      "installed": "e6a9e6e86c58b56cc7b1b9a65939947975d249490bf722429e5f37cbd00d300c",
       "active": "stale",
       "channels": {
         "claude": "stale",
@@ -48,8 +48,8 @@
       }
     },
     "recovery": {
-      "expected": "38c836de4bbebf16cf1cb38157fa45ef0e224baad176a70ea110e20a23939221",
-      "installed": "38c836de4bbebf16cf1cb38157fa45ef0e224baad176a70ea110e20a23939221",
+      "expected": "e6a9e6e86c58b56cc7b1b9a65939947975d249490bf722429e5f37cbd00d300c",
+      "installed": "e6a9e6e86c58b56cc7b1b9a65939947975d249490bf722429e5f37cbd00d300c",
       "active": "current",
       "channels": {
         "claude": "current",
