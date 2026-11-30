@@ -15,7 +15,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const R = require('../lib/runnercheck.js');
-const { launchOf, kimiBlock } = require('../lib/cli-audit.js');
+const { launchOf, kimiBlock, kimiCopies, collect } = require('../lib/cli-audit.js');
 
 let checks = 0;
 const failures = [];
@@ -150,6 +150,65 @@ it('kimiBlock: a symlink is foreign, our block is present, no file is absent', (
     assert.strictEqual(b.state, 'foreign-symlink');
     assert.strictEqual(b.target, path.join(home, 'elsewhere.md'));
   } finally {
+    fs.rmSync(home, { recursive: true, force: true });
+  }
+});
+
+function skill(root, name) {
+  fs.mkdirSync(path.join(root, name), { recursive: true });
+  fs.writeFileSync(path.join(root, name, 'SKILL.md'), `---\nname: ${name}\ndescription: x\n---\n`);
+}
+
+it('kimiCopies: ~/.kimi-code/skills and ~/.agents/skills are the user roots', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'runnercheck-kimi-'));
+  try {
+    skill(path.join(home, '.kimi-code', 'skills'), 'ux');
+    skill(path.join(home, '.agents', 'skills'), 'agent-sync');
+    const got = kimiCopies(home, {}, null);
+    assert.deepStrictEqual(got.copies.map((c) => [c.name, c.scope, c.channel]).sort(), [['agent-sync', 'global', 'plain'], ['ux', 'global', 'plain']]);
+    assert.match(got.note, /plugins, --skills-dir and configured extra dirs not read/);
+  } finally { fs.rmSync(home, { recursive: true, force: true }); }
+});
+
+it('kimiCopies: KIMI_CODE_HOME replaces ~/.kimi-code; the project roots are at its Git root', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'runnercheck-kimi-'));
+  try {
+    skill(path.join(home, '.kimi-code', 'skills'), 'ignored');
+    skill(path.join(home, 'alt', 'skills'), 'ux');
+    const proj = path.join(home, 'proj');
+    fs.mkdirSync(path.join(proj, '.git'), { recursive: true });
+    fs.mkdirSync(path.join(proj, 'sub'), { recursive: true });
+    skill(path.join(proj, '.kimi-code', 'skills'), 'copy');
+    skill(path.join(proj, '.agents', 'skills'), 'local');
+    const got = kimiCopies(home, { KIMI_CODE_HOME: path.join(home, 'alt') }, path.join(proj, 'sub'));
+    assert.deepStrictEqual(got.copies.map((c) => `${c.scope}:${c.name}`).sort(), ['global:ux', 'project:copy', 'project:local']);
+  } finally { fs.rmSync(home, { recursive: true, force: true }); }
+});
+
+it('kimiCopies: one folder reached twice is read once', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'runnercheck-kimi-'));
+  try {
+    skill(path.join(home, '.agents', 'skills'), 'ux');
+    fs.mkdirSync(path.join(home, '.kimi-code'));
+    fs.symlinkSync(path.join(home, '.agents', 'skills'), path.join(home, '.kimi-code', 'skills'));
+    assert.strictEqual(kimiCopies(home, {}, null).copies.length, 1);
+  } finally { fs.rmSync(home, { recursive: true, force: true }); }
+});
+
+it('collect: a Kimi Code home makes a kimi runner the load check reads; none makes no runner', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'runnercheck-kimi-'));
+  const prev = process.env.KIMI_CODE_HOME;
+  delete process.env.KIMI_CODE_HOME;
+  try {
+    assert.strictEqual(collect({ home }).runners.find((r) => r.id === 'kimi'), undefined);
+    skill(path.join(home, '.agents', 'skills'), 'agent-sync');
+    fs.mkdirSync(path.join(home, '.kimi-code'));
+    const k = collect({ home }).runners.find((r) => r.id === 'kimi');
+    assert.strictEqual(k.profile, path.join(home, '.kimi-code'));
+    const r = R.check({ id: 'kimi', runner: k, members: [{ name: 'agent-sync', skillNames: ['agent-sync'] }] });
+    assert.strictEqual(r.verdict, 'loaded');
+  } finally {
+    if (prev !== undefined) process.env.KIMI_CODE_HOME = prev;
     fs.rmSync(home, { recursive: true, force: true });
   }
 });
