@@ -8,7 +8,26 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 task-pipeline 1.120.0 pinned (1.92.9, B-380)
+## Current: 2026-11-30 npm publish of 1.92.9 prepared and handed off (B-381, board request 6019fe62)
+
+**Objective:** the Fabric CEO's request 6019fe62 asked to publish sshlg-skills "1.92.8 with the current family commits
+(super-ux 0.69.1, task-pipeline 1.120.0)" by the no-GitHub path with the owner's npm token, now in the vault as
+`sshlg-skills/prod/NPM_TOKEN`. **Decision:** the version is 1.92.9, not 1.92.8: only tag `v1.92.9` (`4ed7d5f`) pins
+both members (`git -C skills/super-ux describe --tags` answers v0.69.1, `skills/task-pipeline` v1.120.0); 1.92.8 still
+pins task-pipeline 1.114.0. Since `v1.92.9` main changed only `CONTRIBUTING.md` and the backlog, so
+`git diff --name-only v1.92.9 HEAD -- bin lib hooks skills.json claude-plugin-pins.json package.json` prints nothing.
+**Done:** a Fabric dispatch run (no vault, no board on its host) checked the package: `npm pack --dry-run` answers
+sshlg-skills 1.92.9, 132 files, 862295 bytes; `npm test` with the members checked out (result in the board answer).
+**Not done:** the publish itself. The dispatch run's constraints keep production steps (a public npm publish every host
+auto-updates from) for a session with the vault and the person. **Next task:** in a session on the Mac with
+Observatory, from a clean checkout of tag `v1.92.9` (`npm view sshlg-skills version` answers 1.92.7 before):
+`printf '//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n' > "$TMPDIR/npmrc-sshlg"`, then
+`use_secret.py run --vault-only --env prod sshlg-skills NPM_TOKEN -- npm publish --userconfig "$TMPDIR/npmrc-sshlg"`
+(the npmrc names the variable, never the value), delete the npmrc, poll `npm view sshlg-skills version` until 1.92.9,
+run `npx --yes sshlg-skills@latest update` on each host, close B-381 and tell studio-agent (STU-476, request 1ce7b93d)
+to run the family updater in every Studio space.
+
+## Previous: 2026-11-30 task-pipeline 1.120.0 pinned (1.92.9, B-380)
 
 **Objective:** pin task-pipeline 1.120.0 (the cycle guard, W-1 to W-13 in code; one run ledger per run) so
 `sshlg-skills update` installs it on the MacBook and the Mac Studio without hosted Actions and without npm. **Done:**
