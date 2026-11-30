@@ -126,6 +126,8 @@ it('three identical runs give one hash (idempotence)', (dir) => {
     hashes.push(require('crypto').createHash('sha256').update(fs.readFileSync(view.path)).digest('hex'));
   }
   assert.strictEqual(new Set(hashes).size, 1);
+  // An unchanged run keeps the ok receipt: no incident opens for a run with nothing new.
+  assert.strictEqual(receipt(opts, view).result, 'ok');
 });
 it('a live lock holder makes the run return locked', (dir) => {
   const { view, opts } = setup(dir);
@@ -170,7 +172,7 @@ for (const step of [1, 2, 3, 4, 5]) {
     assert.ok(fs.readFileSync(view.path, 'utf8').endsWith('new\n'));
     assert.strictEqual(W.read(view, deps(103, dir)).state, 'coherent');
     assert.deepStrictEqual(ls(dir).filter((f) => /\.(new|lock)$/.test(f)), []);
-    assert.ok(['ok', 'failed'].includes(receipt(opts, view).result));
+    assert.strictEqual(receipt(opts, view).result, 'ok');
   });
 }
 it('recovery waits while the lock holder lives', (dir) => {
