@@ -800,6 +800,22 @@ npx sshlg-skills update
 older release, star included, is the pack's own text and is refreshed, not kept as a
 hand edit.
 
+### Read a rule registry home
+
+The rule registry (reliability program module 2, B-383) keeps one `rule/1` record per
+file in a home folder beside its `home.yaml` (`{home, side, repo}`). One reader parses
+them, a strict YAML subset with no anchors, tags, flow collections or block scalars,
+and checks every field:
+
+```bash
+npx sshlg-skills rules export --home <path> --json
+```
+
+Exit 0 when every record is valid, 1 when any is refused (its file, its line where the
+parser knows one, and the reasons), 2 on usage or a missing or malformed `home.yaml`.
+It writes nothing; `retired.yaml` and `gold/` hold other schemas and are named as not
+read.
+
 ### Inspect an interrupted wait-rule change
 
 A backup referenced by an unfinished wait-rule operation stays protected from
