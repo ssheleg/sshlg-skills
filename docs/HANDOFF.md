@@ -8,7 +8,29 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 1.95.0 tagged and installed; B-393 fixed (a profile home's linked CLAUDE.md)
+## Current: 2026-11-30 B-381 npm publish without GitHub: four tags verified, waiting on an npm token that bypasses 2FA
+
+**Objective:** Fabric CEO order (board request 6019fe62, the owner's rule of 2026-11-29 "independence from GitHub"):
+publish the unpublished hub versions to npm without Actions, so Mac Studio spaces reach parity through
+`npx --yes sshlg-skills@latest update` (studio-agent, STU-476). **Done:** on a clean Mac Studio clone
+(`~/DATA/_worktrees/sshlg-skills-npm-1130` there) the tags v1.92.9 (`4ed7d5ff`), v1.93.0 (`d7047786`), v1.94.0
+(`d908eca8`) and v1.95.0 (`d5c73ea3`, = `main`) each passed `python3 test/validate.py` and `npm test`, exit 0
+(176, 178, 180 and 180 suites). `npm pack` there gave shasums `845b4491…` (equal to the B-381 record), `3caefe43…`,
+`a87eb595…`, `2cd08fad…`; each tarball's launcher answers its own version and pins super-ux 0.69.1 and task-pipeline
+1.120.0. The tarballs were copied to this Mac (`~/DATA/_worktrees/sshlg-skills-npm-1130/tgz`, shasums re-read equal).
+**Blocked:** `npm whoami` with the vault slot answers ssheleg, but `npm publish` answers EOTP: the slot's token does not
+bypass 2FA; a web 2FA approval expired unanswered. The Fabric CEO ruled (question 2373890b): one owner step, a granular
+token with *Bypass two-factor authentication*, not a code per publish. Asked as Fabric question e3f6084f and through the
+communicator. 1.92.8 is not published: 1.92.9 supersedes it. **Checks run:** the two gates above on Studio, `npm pack`,
+the tarball smoke run, `npm view sshlg-skills version` = 1.92.7 after the attempts. **Next task, on this Mac, once the
+slot is replaced:** from `~/DATA/_worktrees/sshlg-skills-npm-1130` (its `npmrc` holds only the variable's name), run
+`use_secret.py run --vault-only --env prod sshlg-skills NPM_TOKEN -- npm publish ./tgz/sshlg-skills-<v>.tgz --access public
+--userconfig ./npmrc` for 1.92.9, 1.93.0, 1.94.0, 1.95.0 in that order (`./` prefix: without it npm reads `tgz/…` as a
+GitHub shorthand), then `npm view sshlg-skills@<v> version` for each, `npx --yes sshlg-skills@latest update`, close
+B-381, tell the Fabric CEO on thread 459f2002 (studio-agent is another business; the CEO relays). Meanwhile Studio spaces
+take the same pins with `npx --yes github:ssheleg/sshlg-skills#v1.95.0 update`.
+
+## Previous: 2026-11-30 1.95.0 tagged and installed; B-393 fixed (a profile home's linked CLAUDE.md)
 
 **Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the open steps the entry
 below names. **Done:** `npm test` exit 0 on the release head `a78274f2` (180 suites, 3760 fixtures, run alone 13:56 to
