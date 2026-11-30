@@ -1223,7 +1223,9 @@ npx sshlg-skills audit runner <id> [--json]
                              # runner (claude-code, codex, hermes, pi, kimi). Exit 0 loaded (or
                              # absent by design: a Codex session with an isolated CODEX_HOME),
                              # 1 a member skill missing, 3 the runner not read (no profile here;
-                             # for Kimi its ~/.agents/AGENTS.md state is reported). A copy behind its
+                             # for Kimi its routing block is reported: present, opted-out by the
+                             # SSHLG:ROUTERS:OPTOUT line, foreign-symlink or absent, read from
+                             # ~/.kimi-code/AGENTS.md and ~/.agents/AGENTS.md). A copy behind its
                              # pin is listed as stale, not red. The trigger half runs in the
                              # nightly runner matrix through the runner's model:
 npx sshlg-skills audit runner <id> --probes [--json]
