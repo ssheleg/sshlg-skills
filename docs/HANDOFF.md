@@ -8,7 +8,30 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 release 1.94.0 (`audit runner`: load, probes, grade, Kimi)
+## Current: 2026-11-30 two stranded PRs landed: module 2 rows (B-383 to B-391) and the feedback line (B-392)
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session). B-364 still waits (the Codex
+app ran at 12:00 UTC), so the run took four PRs left open since 2026-11-27/28 while GitHub Actions was locked.
+**Done:** PR #375 (fabric-workspace request 343d8a19, module 2 rows and the
+[intake decisions](evidence/specs/2026-11-28-m2-rules-intake.md)) and PR #377 (request 4e606012, M13-06a: one
+protocol line naming fabric-workspace `knowledge/feedback-protocol.md`) cherry-picked onto `main` `4613e6d5` on branch
+`docs/m2-m13-intake-renumbered`. Their ids collided: they filed B-379 to B-388 while `main` took B-379 to B-382 for
+other rows, so they moved by four: M2-02 to M2-12 are now B-383 to B-391 and M13-06a is B-392 (rows, spec and test
+comment renamed). **Decisions:** PR #373 (the ST-18 answer to DEC-0199 against contract PR #365 `a7f5909d`) closed as
+superseded: the B-368 row and the inventory's section *Bound to the contract's shape (2026-11-27)* on `main` carry
+the later binding, built in 1.93.0; its branch archived under `refs/archive/2026-11-30/`. PR #374 (English docs, wave
+1, 22 files) stays open for its own run. The W0-7 run of 2026-11-28 (request a9fae523) left its finding on an
+unmerged branch with no PR (`docs/w0-7-rules-contradictions-studio`, `00396037`): `blocks install --agent claude` refuses
+in a Switchboard isolated home (`lib/blocks.js:78` still reads a symlinked `CLAUDE.md` as `UNSUPPORTED`); filed here
+as B-393, the branch archived. **Checks run:** `node test/protocol_test.js` (24), `node
+test/router_compaction_test.js` (8), `python3 test/doc_refs.py` exit 0, `python3 test/validate.py` exit 0; `npm
+test` on the PR head, its exit code and SHA in the PR comment. **Open:** B-393; the feedback line reaches sessions only after
+the next hub release (1.95.0) and `update`; B-383 (M2-02, due 2026-12-02) is the first build row; B-364, B-381 (human
+gate: npm 2FA), B-368, B-369 members after 2026-12-03. **Next task:** release 1.95.0 carrying B-392 (release PR,
+`scripts/tag.sh v1.95.0 --push`, update this Mac, read `~/.claude/CLAUDE.md` for `knowledge/feedback-protocol.md`);
+then B-383 (M2-02) starting with the `rule/1` schema and the YAML subset parser as a pure module with fixtures.
+
+## Previous: 2026-11-30 release 1.94.0 (`audit runner`: load, probes, grade, Kimi)
 
 **Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the next task the entry
 below names: the B-373 release candidate's first part. **Done:** on branch `release/1.94.0` from `main` `3365aad2`:
