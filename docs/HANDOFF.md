@@ -8,7 +8,20 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 release 1.93.0 (`audit skills`, `digest`, the stale digest)
+## Current: 2026-11-30 B-369 first step: the family's report write points
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session); the entry below left B-369 or
+B-371 by the board's order, and B-369's first step is dated today. **Done:** on branch `docs/b369-report-points` from
+`main` `d7047786`, [the report write points](evidence/specs/2026-11-30-b369-report-write-points.md): nine places where a
+pinned member writes a report file (task-pipeline six, super-ux one, seo-aeo-audit two), each commit-addressed; the
+places that are not write points; the call shape each member owes once `artifacts.record` exists. Sent to task-pipeline
+and super-ux on the board (thread a32db889); the board refused seo-aeo-audit (another business). Release 1.93.0 below:
+tagged, npm publish still waits on B-381. **Checks run:** `npm test` on the PR head, its exit code and SHA in the PR
+comment. **Open:** B-364, B-375, B-381 (human gate: npm 2FA), B-368 (contract PR #365), B-369 members after
+2026-12-03. **Next task:** B-371, the per-runner load and trigger check runnable from the matrix (Claude Code, Codex,
+Hermes due 2026-12-02), in a worktree from merged `main`.
+
+## Previous: 2026-11-30 release 1.93.0 (`audit skills`, `digest`, the stale digest)
 
 **Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session); release what the entry below
 merged. **Done:** PR #384 (B-378 last part) merged as `c1a5d6fb` on local checks (`npm test` exit 0 on `102cda00`, 178
