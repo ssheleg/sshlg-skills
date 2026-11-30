@@ -8,7 +8,7 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 B-383 C2: the render's incidents and their filing on the board
+## Current: 2026-11-30 B-383 C2: the render's incidents, their filing on the board, the hand-edit deny
 
 **Objective:** the same unattended run (task cc24fc42), the next task the entry below names, after its full gate.
 **Done:** `rules render` (without `--check`) records incidents: [lib/rulesincidents.js](../lib/rulesincidents.js), pure,
@@ -18,12 +18,13 @@ or its removal from the inventory; stored in `~/.local/state/rules/incidents.jso
 `fabric-mcp` ([lib/rulesboard.js](../lib/rulesboard.js)) to the one Project `com.directory` lists for `ceo.task`, keyed by
 the event id. Filing is its own command, so no fixture or check files a real task. Fixtures: 10 in
 `test/rulesincidents_test.js`, 20 in `test/rulescheck_test.js`, 5 in `test/rulesboard_test.js` (a fake `fabric-mcp`);
-the CLI golden gains the help line. PR #405, branch `agent/b383-incidents`, stacked on #404. **Checks run:** the changed
+the CLI golden gains the help line. The `PreToolUse` hook denies an Edit, MultiEdit or Write that touches the block's
+span ([lib/rulesdeny.js](../lib/rulesdeny.js), 9 fixtures in `test/rulesdeny_test.js`, 2 through the real hook). PR #405, branch `agent/b383-incidents`, stacked on #404. **Checks run:** the changed
 suites and their neighbours (rulesincidents 10, rulescheck 20, rulesboard 5, ruleswrite 40, apply 21, CLI golden 63,
-doc_refs exit 0). **Open:** the PreToolUse hand-edit deny, the scheduled `render` then `incidents --file`, the hub
+doc_refs exit 0; rulesdeny 9, hooks_e2e 91, guard 45, hooks 33, hook_bench 9, hookpayload 32). **Open:** the scheduled `render` then `incidents --file`, the hub
 release (operator in the session); B-364, B-381 (human gate, question e3f6084f), B-368, B-369 after 2026-12-03.
 **Next task:** once #404 is merged, retarget #405 to `main`, rebase, full `npm test` on its head in a worktree with every
-submodule checked out (exit code and SHA in a PR comment), merge, then the PreToolUse deny for the block's span.
+submodule checked out (exit code and SHA in a PR comment), merge, then the scheduled `render` and `incidents --file` and the hub release with the operator.
 
 ## Previous: 2026-11-30 B-383 C2: `rules render` writes each passed view as its file's block
 

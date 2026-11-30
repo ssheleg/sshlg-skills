@@ -904,6 +904,12 @@ board took. None or two such Projects, a refusal or a board that cannot be reach
 leave the entries for the next `--file`, under the same keys. Exit 0 nothing waits, 1
 entries still wait, 2 a bad flag or an unreadable incidents file.
 
+The block is not edited by hand. The `PreToolUse` hook refuses an `Edit`, `MultiEdit` or
+`Write` that touches the `SSHLG:RULES:VIEW` span of a file and names the remedy (change
+the record in its home, commit, `rules render`); an edit elsewhere in the same file
+passes, and so does a `Write` that keeps the block byte for byte. A shell write is not
+judged by the hook: `render --check` names it (exit 1) and the next render repairs it.
+
 ### Inspect an interrupted wait-rule change
 
 A backup referenced by an unfinished wait-rule operation stays protected from
