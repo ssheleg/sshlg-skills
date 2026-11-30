@@ -1,3 +1,20 @@
+## v1.95.0 (2026-11-30): the feedback line in the routing block, English system documentation (wave 1)
+
+- **The routing block names the feedback rule** (B-392 part a, M13-06a, PR #392): one line in the block's protocol
+  region (`lib/routers.js` `PROTOCOL_LINES`) links fabric-workspace `knowledge/feedback-protocol.md` and copies none
+  of it, so every host's sessions learn where the feedback rule lives after `update`. The block budget moves from
+  15,500 to 15,800 characters. Part (b), the `watch` field in `rule/1`, waits on B-383 and B-384.
+- **English system documentation, wave 1** (order 72185b98, board request 448b47fa, PR #374): Russian phrases in code
+  comments, tests and the README are quoted, and `python3 tools/lang/cyrillic_scan.py check .` (vendored from
+  fabric-workspace, hash in `tools/lang/SOURCE`) runs in `validate` and the `.githooks/pre-commit` hook, with one
+  reason per glob in `.cyrillic-allow` for dated records and router input fixtures.
+- Backlog: the module 2 rows of the reliability program (B-383 to B-391), the feedback row (B-392) and B-393 (`blocks
+  install --agent claude` in a Switchboard isolated home) land from stranded PRs #375 and #377 (PR #392).
+- `test/runtime_recovery_test.js` gives its launcher calls 60 s instead of 15: on a machine at load average 60 one call
+  took longer and the suite failed while the code was correct (Fabric task ec2f32be).
+- Distribution: as for 1.94.0, an npm publish needs the owner's 2FA web approval (B-381), so hosts take this release
+  from the tagged checkout with `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update`.
+
 ## v1.94.0 (2026-11-30): `audit runner`, each runner's load and trigger check
 
 - **`npx sshlg-skills audit runner <id> [--json]`** (B-371 load half, PR #387): `runner-check/1` for one runner
