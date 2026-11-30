@@ -20,7 +20,9 @@ other rows, so they moved by four: M2-02 to M2-12 are now B-383 to B-391 and M13
 comment renamed). **Decisions:** PR #373 (the ST-18 answer to DEC-0199 against contract PR #365 `a7f5909d`) closed as
 superseded: the B-368 row and the inventory's section *Bound to the contract's shape (2026-11-27)* on `main` carry
 the later binding, built in 1.93.0; its branch archived under `refs/archive/2026-11-30/`. PR #374 (English docs, wave
-1, 22 files) stays open for its own run. The W0-7 run of 2026-11-28 (request a9fae523) left its finding on an
+1, order 72185b98, board request 448b47fa) merged in the same run: `main` merged into its branch without
+conflicts, `python3 tools/lang/cyrillic_scan.py check .` exit 0, `npm test` exit 0 on `f956644f` (180 suites, 3760
+fixtures; the two suites its PR named red pass). The W0-7 run of 2026-11-28 (request a9fae523) left its finding on an
 unmerged branch with no PR (`docs/w0-7-rules-contradictions-studio`, `00396037`): `blocks install --agent claude` refuses
 in a Switchboard isolated home (`lib/blocks.js:78` still reads a symlinked `CLAUDE.md` as `UNSUPPORTED`); filed here
 as B-393, the branch archived. **Checks run:** `node test/protocol_test.js` (24), `node
