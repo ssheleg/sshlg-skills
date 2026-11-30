@@ -1,3 +1,21 @@
+## v1.93.0 (2026-11-30): `audit skills` and `digest`, a read-only skills audit with the pins' digests
+
+- **`npx sshlg-skills audit skills [--json] [--project <dir>]`** (B-368, ST-18, PR #378): a read-only report of the
+  skills each runner loads (Claude Code, Codex, Pi, Hermes) with four hint kinds, `duplicate`, `shadowed`, `stale` and
+  `unused`, in the `skills-audit/1` shape whose items are the contract's `project-setup/1` skills items. Each hint names
+  its runner and the command a person or agent may run; the audit runs none.
+- **`npx sshlg-skills digest [<member>] [--json]`** (B-378, PR #379): the `skill-digest/1` values (fabric-agent-contract
+  DEC-0204, DEC-0206) of each pinned member and its skills, read from `claude-plugin-pins.json`, so a device baseline
+  can require "the family at this release" by digest.
+- **A `stale` finding cites the pin digest** (B-378, PR #384): the finding's evidence carries `pinned` (plugin, pinned
+  and installed version, plugin and skill digest per runner); the hint keeps the contract's shape.
+- The `labelled_secrets` B-250 property test no longer fails about once in 200 runs: its random draw skips the
+  scanner's accepted residue (a placeholder word between two base64url letters), and the trade is asserted on its own
+  (Fabric task 2783e720).
+- CONTRIBUTING: merging while hosted CI is unavailable (local checks on the PR head, merge pinned to the SHA) (#381).
+- Distribution: hosted Actions are locked for billing and an npm publish needs the owner's 2FA web approval (B-381), so
+  hosts take this release from the tagged checkout with `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update`.
+
 ## v1.92.9 (2026-11-30): task-pipeline 1.120.0 pinned (the cycle guard, one run ledger per run)
 
 - **task-pipeline 1.120.0 pinned** (tag `v1.120.0` at `fa142f1`, ssheleg/task-pipeline main): 1.119.0 gives every run

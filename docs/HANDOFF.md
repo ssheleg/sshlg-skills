@@ -8,7 +8,19 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 B-378 closed: a stale finding cites the pin digest
+## Current: 2026-11-30 release 1.93.0 (`audit skills`, `digest`, the stale digest)
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session); release what the entry below
+merged. **Done:** PR #384 (B-378 last part) merged as `c1a5d6fb` on local checks (`npm test` exit 0 on `102cda00`, 178
+suites, 3719 fixtures; PR comment 7273589629). On branch `release/1.93.0`: package 1.93.0, the CHANGELOG entry, and
+B-382 closed (Fabric task 2783e720: the `labelled_secrets` B-250 property test skips the scanner's accepted residue and
+asserts the trade on its own fixture). **Checks run:** `npm test` on the release PR head, its exit code and SHA in the
+PR comment. **Open:** B-364 (Codex app-server still running at 08:52 UTC, 16 GB free), B-375, B-381 (npm publish needs
+the owner's 2FA web approval: a human gate), B-368 (contract PR #365 for `runner`, due 2026-12-03). **Next task:** after
+the release PR merges, `scripts/tag.sh v1.93.0 --push` from a clean checkout of merged main, then `env -u
+CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update` on this Mac and a readback; then B-369 or B-371 by the board's order.
+
+## Previous: 2026-11-30 B-378 closed: a stale finding cites the pin digest
 
 **Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the next task the entry
 below names. **Done:** on branch `feat/b368-stale-digest` from `main` `007ff0d2`, `audit skills` puts the pin's
