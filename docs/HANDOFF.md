@@ -8,7 +8,22 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 B-383 C2: the inventory and `rules inventory`
+## Current: 2026-11-30 B-383 C2: the staged write protocol for one rule view
+
+**Objective:** the same unattended run (task cc24fc42), the next task the entry below names: B-383's staged write.
+**Done:** `lib/ruleswrite.js`: the spec's C2 "Write protocol" for one view under `<view>.lock` (exclusive create, a
+dead holder's lock taken over): the generation test per home (`superseded-run`), the old view backed up through
+`protect()`, `<view>.new` and `<sidecar>.new` with fsync carrying the generation id, `render-receipt/1` `pending` (mode
+600), the two renames, `ok`; recovery by hash at the start of a run; the reader's rule (equal generation ids, else
+`incoherent`). 28 fixtures in `test/ruleswrite_test.js`; one write path (`lib/atomicwrite.js` `stage` and `promote` after `protect()`; the lock and receipts in `lib/rulesstate.js`, the pack's own state); `rules inventory` reads each viewed file's coherence, among them a kill after each of steps 1 to 5 that the next run
+recovers; DOCMAP 185 suites, 3870 fixtures. No CLI yet: `render` arrives with the candidate check. **Checks run:** full
+`npm test` on this Mac on the PR head, its exit code and SHA in the PR comment. **Open:** B-383's candidate check and
+`render --check`, incidents, the hand-edit deny; B-364, B-381 (human gate: npm 2FA, question e3f6084f), B-368, B-369
+after 2026-12-03. **Next task:** B-383 candidate check and `rules render [--check]` driving `lib/ruleswrite.js` per
+view (exit 0, 1 after a byte of a view changes, 3 on overflow, conflict, undeliverable or a mixed-side record), then the
+release that ships `rules select`, `rules inventory` and `render`.
+
+## Previous: 2026-11-30 B-383 C2: the inventory and `rules inventory`
 
 **Objective:** the same unattended run (task cc24fc42), the next task the entry below names: B-383's inventory.
 **Done:** `lib/rulesinventory.js`, pure: the targets a space's render serves (one global file per installed runtime on

@@ -420,9 +420,13 @@ it('every write to a protected file goes through protect()', () => {
   //                    never a host file.
   //   atomicwrite.js   the ONE helper that lands operator bytes (B-260); its callers are
   //                    what the protect() window below is checked on.
+  //   rulesstate.js    the rule views' `<view>.lock` (created exclusively by the render and
+  //                    removed by it, as updatelock.js) and `render-receipt/1` receipts under
+  //                    ~/.local/state/rules (B-383); the view and sidecar go through protect()
+  //                    and atomicwrite.js in ruleswrite.js, never here.
   const OWN_STATE = ['lib/backup.js', 'lib/store.js', 'lib/turnstate.js', 'lib/quarantine.js',
     'lib/updatelock.js', 'lib/backup-retention.js', 'lib/codex-pending.js', 'lib/runtime.js',
-    'lib/runtime-recovery.js', 'lib/atomicwrite.js', 'lib/selfcopy.js'];
+    'lib/runtime-recovery.js', 'lib/atomicwrite.js', 'lib/selfcopy.js', 'lib/rulesstate.js'];
   for (const rel of corpus.filter((f) => !OWN_STATE.includes(f))) {
     const src = fs.readFileSync(path.join(__dirname, '..', rel), 'utf8').split('\n');
     src.forEach((line, i) => {
@@ -466,7 +470,7 @@ it('THE PROTECT EXEMPTIONS ARE EXACTLY THE MODULES THAT WRITE THE PACK\'S OWN ST
   }
   assert.deepStrictEqual([...new Set(unguarded)].sort(),
     ['lib/atomicwrite.js', 'lib/backup-retention.js', 'lib/backup.js', 'lib/codex-pending.js',
-      'lib/quarantine.js', 'lib/runtime-recovery.js', 'lib/runtime.js', 'lib/selfcopy.js', 'lib/store.js', 'lib/turnstate.js', 'lib/updatelock.js'],
+      'lib/quarantine.js', 'lib/rulesstate.js', 'lib/runtime-recovery.js', 'lib/runtime.js', 'lib/selfcopy.js', 'lib/store.js', 'lib/turnstate.js', 'lib/updatelock.js'],
     'a module writes outside protect() and is not explicitly declared to write '
     + 'only the pack\'s own state — argue for it in the exemption list or route it '
     + 'through protect()');
