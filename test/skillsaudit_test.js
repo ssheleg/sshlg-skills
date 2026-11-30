@@ -301,6 +301,87 @@ it('frontmatterName: the front matter name, quoted or not; null without one', ()
   }
 }
 
+// B-368/B-378: a stale finding cites the pin's skill-digest/1 values in its evidence (`pinned`),
+// never in the hint (the contract's hint item is closed).
+const H = (c) => `sha256:${c.repeat(64)}`;
+const digests = { 'super-ux': { plugin: H('a'), skills: { copywriting: H('b') } } };
+
+it('stale: evidence cites the pin digests, the hint keeps the contract shape', () => {
+  const r = run([plugin('copywriting', 'super-ux@super-ux', '0.67.1')], { pinDigests: digests });
+  assert.deepStrictEqual(item(r, 'copywriting').hints, [{ kind: 'stale', latest: '0.68.0', runner: 'claude-code' }]);
+  const ev = r.evidence.find((e) => e.name === 'copywriting');
+  assert.deepStrictEqual(ev.pinned, [{ runner: 'claude-code', plugin: 'super-ux', version: '0.68.0', installed: '0.67.1', pluginDigest: H('a'), skillDigest: H('b') }]);
+});
+
+it('stale without digests names the version alone, never a guessed digest', () => {
+  const r = run([plugin('copywriting', 'super-ux@super-ux', '0.67.1')]);
+  const ev = r.evidence.find((e) => e.name === 'copywriting');
+  assert.strictEqual(ev.pinned.length, 1);
+  assert.strictEqual(ev.pinned[0].pluginDigest, null);
+  assert.strictEqual(ev.pinned[0].skillDigest, null);
+  assert.strictEqual(ev.pinned[0].version, '0.68.0');
+});
+
+it('a malformed pin digest is dropped, not passed on', () => {
+  const r = run([plugin('copywriting', 'super-ux@super-ux', '0.67.1')], { pinDigests: { 'super-ux': { plugin: 'sha256:XYZ', skills: { copywriting: 'b'.repeat(64) } } } });
+  const ev = r.evidence.find((e) => e.name === 'copywriting');
+  assert.strictEqual(ev.pinned[0].pluginDigest, null);
+  assert.strictEqual(ev.pinned[0].skillDigest, null);
+});
+
+it('a plugin-qualified name reads the bare skill id\'s digest', () => {
+  const r = run([plugin('super-ux:copywriting', 'super-ux@super-ux', '0.67.1')], { pinDigests: digests });
+  const ev = r.evidence.find((e) => e.name === 'super-ux:copywriting');
+  assert.strictEqual(ev.pinned[0].skillDigest, H('b'));
+});
+
+it('no stale, no pinned: a current or unpinned skill carries no pin evidence', () => {
+  const r = run([plugin('copywriting', 'super-ux@super-ux', '0.68.0'), plugin('foo', 'other@mkt', '0.1.0')], { routed: ['foo'], pinDigests: digests });
+  for (const ev of r.evidence) assert.strictEqual(ev.pinned, undefined, ev.name);
+});
+
+it('stale in two runners: one pinned entry per runner', () => {
+  const r = A.audit(Object.assign({}, base, { pinDigests: digests, runners: [
+    claude([plugin('copywriting', 'super-ux@super-ux', '0.67.1')]),
+    { id: 'codex', profile: '/h/.codex', copies: [plugin('copywriting', 'super-ux@super-ux', '0.66.0')] },
+  ] }));
+  const ev = r.evidence.find((e) => e.name === 'copywriting');
+  assert.deepStrictEqual(ev.pinned.map((p) => [p.runner, p.installed]), [['claude-code', '0.67.1'], ['codex', '0.66.0']]);
+});
+
+it('render prints the pin digest line under a stale finding', () => {
+  const text = A.render(run([plugin('copywriting', 'super-ux@super-ux', '0.67.1')], { pinDigests: digests }));
+  assert.ok(text.includes(`pin: super-ux 0.68.0 [claude-code] skill ${H('b')}, plugin ${H('a')}`), text);
+  const bare = A.render(run([plugin('copywriting', 'super-ux@super-ux', '0.67.1')]));
+  assert.ok(bare.includes('skill digest unknown, plugin digest unknown'), bare);
+});
+
+// The walker hands the real pins' digests over, the same values `npx sshlg-skills digest` prints.
+{
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const W = require('../lib/cli-audit.js');
+  const D = require('../lib/skilldigest.js');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'skillsaudit-pins-'));
+  try {
+    it('collect: pinDigests equal memberDigests of claude-plugin-pins.json', () => {
+      const got = W.collect({ home: tmp }).pinDigests;
+      const inv = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'claude-plugin-pins.json'), 'utf8'));
+      assert.ok(inv.members.length > 0);
+      for (const m of inv.members) {
+        const want = D.memberDigests(m);
+        const name = m.pluginInstall.split('@')[0];
+        assert.strictEqual(got[name].plugin, want.plugin.digest, name);
+        assert.ok(/^sha256:[a-f0-9]{64}$/.test(got[name].plugin), name);
+        for (const sk of want.skills) assert.strictEqual(got[name].skills[sk.id], sk.digest, `${name}/${sk.id}`);
+      }
+    });
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
 if (failures.length) {
   console.error(`FAIL: skillsaudit, ${failures.length} of ${checks}`);
   for (const f of failures) console.error(`  ${f}`);

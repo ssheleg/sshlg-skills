@@ -8,7 +8,22 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 B-368 and B-378 merged on local checks (PR #378, #379)
+## Current: 2026-11-30 B-378 closed: a stale finding cites the pin digest
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the next task the entry
+below names. **Done:** on branch `feat/b368-stale-digest` from `main` `007ff0d2`, `audit skills` puts the pin's
+`skill-digest/1` values beside a `stale` hint, in the finding's evidence as `pinned` (`plugin`, `version`, `installed`,
+`pluginDigest`, `skillDigest`, one entry per runner); the hint keeps the contract's closed item. The walker reads the
+digests from [claude-plugin-pins.json](../claude-plugin-pins.json) through `memberDigests`, the same values `npx
+sshlg-skills digest` prints; the text report prints a `pin:` line. 8 fixtures in
+[test/skillsaudit_test.js](../test/skillsaudit_test.js); [spec section](evidence/specs/2026-11-26-st18-skills-audit-inventory.md#built-the-pin-digest-in-a-stale-finding-2026-11-30).
+B-378 closed; B-368 stays open for its release and the contract's PR #365. **Checks run:** `node
+test/skillsaudit_test.js` (40 checks); `audit skills` on this Mac shows Codex's super-ux 0.67.1 copies with the digests
+`digest super-ux` prints; `npm test` on the PR head, its exit code in the PR comment. **Open:** B-364, B-375, B-381 as
+below; Fabric task 2783e720 (the `labelled_secrets` flake). **Next task:** a release PR for 1.93.0 (`audit skills`,
+`digest`, the stale digest) through the local-check route, then `scripts/tag.sh v1.93.0 --push`.
+
+## Previous: 2026-11-30 B-368 and B-378 merged on local checks (PR #378, #379)
 
 **Objective:** Fabric's board supervisor resumed task cc24fc42 after the 08:00 UTC recheck of the billing lock (no
 person in the session). **Done:** hosted Actions are still locked (scheduled `validate` 46345273196, 2026-11-30 03:09
