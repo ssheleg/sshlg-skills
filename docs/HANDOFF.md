@@ -8,7 +8,23 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 B-383 first part landed: `rule/1` records, the YAML subset, `rules export`
+## Current: 2026-11-30 1.96.0 released and installed on this Mac; the feedback line reaches Claude Code
+
+**Objective:** the same unattended run (task cc24fc42), the next task the entry below names: release B-394 and B-383's
+first part, then update this Mac so `~/.claude/CLAUDE.md` gets the feedback line. **Done:** release PR #398
+squash-merged as `a16a9e61` after `npm test` exit 0 on its head `6af84fd4` on the Mac Studio clone; annotated tag
+`v1.96.0` (tag object `004848ad`) pushed with `scripts/tag.sh`. The update waited on disk (the sentry wants more than
+14 GB free, 13 GB at 18:00 UTC); at 18:15 UTC with 18 GB free, from a checkout of `v1.96.0` with its submodules,
+`env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update` ran 34 of 34 steps, exit 1, PARTIAL: Claude Code's 11
+plugins verified (native transaction receipt under `~/.sshlg-skills/claude-pinned/`), Codex 6 at the pin and 3
+deferred (super-ux 0.67.1 against 0.69.1, task-pipeline 1.114.0 against 1.120.0, sheleg-design 1.67.1 against 1.68.0;
+two `codex` processes live, so no hand move, B-364). `grep -c feedback-protocol ~/.claude/CLAUDE.md` answers 1: B-394's
+fix refreshed the PROTOCOL region on the live file, and B-392 part (a) now reaches Claude Code sessions. **Checks
+run:** the update above and the grep; `python3 test/validate.py` on this entry. **Open:** B-383 C2 and the staged
+write, B-364, B-381 (human gate: npm 2FA, question e3f6084f), B-368, B-369 after 2026-12-03. **Next task:** B-383 C2
+(inventory and selection) per fabric-workspace's M2 spec, due 2026-12-02.
+
+## Previous: 2026-11-30 B-383 first part landed: `rule/1` records, the YAML subset, `rules export`
 
 **Objective:** the same unattended run (task cc24fc42), the next task the entry below names: land PR #394.
 **Done:** `main` (with 1.95.0 and B-393) merged into `feat/b383-rule-records`; `lib/rulerecords.js` (the strict YAML
