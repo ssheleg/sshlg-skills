@@ -222,10 +222,11 @@ for (const kind of ['missing-python', 'timeout', 'signal', 'exit-with-success-ou
   assert.equal(result.status, 0); assert.equal(JSON.parse(result.stdout).ok, false); assert.deepEqual(fs.readFileSync(path.join(rt, '.sync.lock')), lock);
 });
 it('public CLI inspect/recover binds home and leaves settings bytes untouched', base => {
+  // The launcher calls below get 60 s, not 15: each loads the whole launcher, and on a machine at load average 60 one took over 15 s (2026-11-30, Fabric task ec2f32be).
   const rt = path.join(base, '.sshlg-skills/runtime'); crash(base, rt);
   const settings = path.join(base, '.claude/settings.json'); write(settings, '{ deliberately malformed private fixture');
   const bin = path.resolve(__dirname, '../bin/sshlg-skills.js');
-  const run = args => spawnSync(process.execPath, [bin, 'hooks', 'recovery', ...args], { env: { ...process.env, HOME: base }, encoding: 'utf8', timeout: 15000 });
+  const run = args => spawnSync(process.execPath, [bin, 'hooks', 'recovery', ...args], { env: { ...process.env, HOME: base }, encoding: 'utf8', timeout: 60000 });
   const view = run(['inspect', '--json']); assert.equal(view.status, 1); assert.equal(JSON.parse(view.stdout).state, 'DEAD');
   for (const args of [['recover'], ['recover', '--force'], ['inspect', '--root', base], ['inspect', '--json', '--json'], ['recover', '--expect', 'absent', '--expect', 'absent']]) assert.equal(run(args).status, 2);
   const result = run(['recover', '--expect', JSON.parse(view.stdout).expected, '--json']); assert.equal(result.status, 0, result.stdout + result.stderr); assert.equal(JSON.parse(result.stdout).state, 'RECOVERED');
@@ -272,7 +273,7 @@ for (const kind of ['missing-python', 'timeout']) it('unknown capability outcome
 });
 it('CLI usage errors exit 2 and print JSON only when asked', base => {
   const bin = path.resolve(__dirname, '../bin/sshlg-skills.js');
-  const run = args => spawnSync(process.execPath, [bin, 'hooks', 'recovery', ...args], { env: { ...process.env, HOME: base }, encoding: 'utf8', timeout: 15000 });
+  const run = args => spawnSync(process.execPath, [bin, 'hooks', 'recovery', ...args], { env: { ...process.env, HOME: base }, encoding: 'utf8', timeout: 60000 });
   const plain = run(['recover']); assert.equal(plain.status, 2); assert.doesNotMatch(plain.stdout, /^\{/m);
   const json = run(['recover', '--json']); assert.equal(json.status, 2); assert.equal(JSON.parse(json.stdout).ok, false);
   const missing = run(['inspect', '--json']); assert.equal(missing.status, 1); assert.equal(JSON.parse(missing.stdout).state, 'NOT_INSTALLED');
@@ -284,7 +285,7 @@ it('unbound and dangling runtimes are not given advice that cannot work', base =
   const dangling = path.join(base, 'dangling'); fs.symlinkSync(path.join(base, 'gone'), dangling);
   const view = R.inspect(dangling); assert.equal(view.state, 'UNKNOWN'); assert.match(view.reason, /dangling symlink/); assert.doesNotMatch(view.reason, /hooks install/);
   const bin = path.resolve(__dirname, '../bin/sshlg-skills.js');
-  const bare = spawnSync(process.execPath, [bin, 'hooks', 'recovery', '--json'], { env: { ...process.env, HOME: base }, encoding: 'utf8', timeout: 15000 });
+  const bare = spawnSync(process.execPath, [bin, 'hooks', 'recovery', '--json'], { env: { ...process.env, HOME: base }, encoding: 'utf8', timeout: 60000 });
   assert.equal(bare.status, 2); assert.equal(JSON.parse(bare.stdout).state, 'USAGE');
 });
 if (failed.length) { console.error(failed.join('\n')); process.exitCode = 1; }

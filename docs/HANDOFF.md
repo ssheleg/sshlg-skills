@@ -8,7 +8,18 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 two stranded PRs landed: module 2 rows (B-383 to B-391) and the feedback line (B-392)
+## Current: 2026-11-30 release 1.95.0 (the feedback line, English documentation wave 1)
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the next task the entry
+below names: release 1.95.0 carrying B-392 part (a) and PR #374. **Done:** on branch `release/1.95.0` from `main`
+`dab3b653`: package 1.95.0 and the CHANGELOG entry for PRs #392 and #374; the release PR is squash-merged on local
+checks (`npm test` on its head, exit code and SHA in the PR comment), annotated tag `v1.95.0` pushed at the merge
+commit, this Mac updated from the tagged checkout with `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update`.
+**Open:** B-392 part (b) and B-383 (M2-02, due 2026-12-02); B-393; B-364 (the Codex app ran at 12:50 UTC), B-381
+(human gate: npm 2FA), B-368, B-369 members after 2026-12-03. **Next task:** B-383 (M2-02): the `rule/1` schema and the
+YAML subset parser as a pure module with fixtures.
+
+## Previous: 2026-11-30 two stranded PRs landed: module 2 rows (B-383 to B-391) and the feedback line (B-392)
 
 **Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session). B-364 still waits (the Codex
 app ran at 12:00 UTC), so the run took four PRs left open since 2026-11-27/28 while GitHub Actions was locked.
