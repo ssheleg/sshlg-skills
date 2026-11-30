@@ -141,7 +141,7 @@ it('kimiBlock: a symlink is foreign, our block is present, no file is absent', (
     assert.strictEqual(kimiBlock(home).state, 'absent');
     fs.mkdirSync(path.join(home, '.agents'));
     const f = path.join(home, '.agents', 'AGENTS.md');
-    fs.writeFileSync(f, '<!-- sshlg-skills:begin -->\nrouting\n<!-- sshlg-skills:end -->\n');
+    fs.writeFileSync(f, '<!-- SSHLG:ROUTERS:BEGIN managed by sshlg-skills -->\nrouting\n<!-- SSHLG:ROUTERS:END -->\n');
     assert.strictEqual(kimiBlock(home).state, 'present');
     fs.rmSync(f);
     fs.writeFileSync(path.join(home, 'elsewhere.md'), 'local');
@@ -211,6 +211,32 @@ it('collect: a Kimi Code home makes a kimi runner the load check reads; none mak
     if (prev !== undefined) process.env.KIMI_CODE_HOME = prev;
     fs.rmSync(home, { recursive: true, force: true });
   }
+});
+
+it('kimiBlock: the opt-out line reads as opted-out, even behind a symlink that names sshlg-skills paths', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'runnercheck-kimi-'));
+  try {
+    fs.mkdirSync(path.join(home, '.agents'));
+    fs.writeFileSync(path.join(home, 'entry.md'), '# Shared\n<!-- SSHLG:ROUTERS:OPTOUT -->\nSee ~/.sshlg-skills/notes and the sshlg-skills hub.\n');
+    fs.symlinkSync(path.join(home, 'entry.md'), path.join(home, '.agents', 'AGENTS.md'));
+    const b = kimiBlock(home, {});
+    assert.strictEqual(b.state, 'opted-out');
+    assert.match(b.why, /OPTOUT/);
+    assert.strictEqual(b.target, path.join(home, 'entry.md'));
+    assert.deepStrictEqual(b.files.map((f) => f.state), ['absent', 'opted-out']);
+  } finally { fs.rmSync(home, { recursive: true, force: true }); }
+});
+
+it('kimiBlock: a block in Kimi Code\'s own AGENTS.md (or KIMI_CODE_HOME) counts as present', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'runnercheck-kimi-'));
+  try {
+    fs.mkdirSync(path.join(home, 'alt'));
+    fs.writeFileSync(path.join(home, 'alt', 'AGENTS.md'), '<!-- SSHLG:ROUTERS:BEGIN x -->\nr\n<!-- SSHLG:ROUTERS:END -->\n');
+    assert.strictEqual(kimiBlock(home, {}).state, 'absent');
+    const b = kimiBlock(home, { KIMI_CODE_HOME: path.join(home, 'alt') });
+    assert.strictEqual(b.state, 'present');
+    assert.strictEqual(b.files[0].file, path.join(home, 'alt', 'AGENTS.md'));
+  } finally { fs.rmSync(home, { recursive: true, force: true }); }
 });
 
 if (failures.length) {

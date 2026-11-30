@@ -8,7 +8,23 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 B-371 Kimi Code reader: `audit runner kimi` reads its skills
+## Current: 2026-11-30 B-376 closed: Kimi's routing block read from both its files, the opt-out named
+
+**Objective:** the same unattended run, the next task the entry below names (B-376). **Done:** PR #388 (B-371 trigger
+half and the Kimi reader) squash-merged as `ca8da9e1` on local checks (`npm test` exit 0 on `ce5fb272`, 180 suites,
+3757 fixtures; PR comment 7275944589). On branch `feat/b376-kimi-block`, `audit runner kimi` reads both files Kimi
+Code reads for instructions (`<KIMI_CODE_HOME or ~/.kimi-code>/AGENTS.md`, `~/.agents/AGENTS.md`) by the block's own
+`SSHLG:ROUTERS:BEGIN` marker and the `SSHLG:ROUTERS:OPTOUT` line; on this Mac it answers `opted-out`, not red.
+**Decision:** no Kimi-only routing target: this machine's shared entry carries the operator's opt-out line (the
+2026-10-17 Kimi budget decision), and writing a block to `~/.kimi-code/AGENTS.md` would get round it; B-376 closed.
+**Checks run:** `node test/runnercheck_test.js` (23 checks); `npm test` on the PR head, its exit code and SHA in the
+PR comment. **Open:** the matrix sending the probes through each runner's model and calling `audit runner`
+(SD-ADP-06, fabric-agent-adapter); B-364 (Codex app running, 13 GB free at 10:15 UTC), B-381 (human gate: npm 2FA),
+B-368, B-369 members after 2026-12-03. **Next task:** the B-373 release candidate's first part: a release PR for
+1.94.0 carrying `audit runner` (load, probes, grade, Kimi reader) through the local-check route, then `scripts/tag.sh
+v1.94.0 --push`; npm publish still waits on B-381.
+
+## Previous: 2026-11-30 B-371 Kimi Code reader: `audit runner kimi` reads its skills
 
 **Objective:** the same unattended run, the next task the entry below names. **Done:** on branch
 `feat/b371-kimi-reader`, the `audit skills` walker reads Kimi Code's skill roots the way Kimi Code 2.1.1's own source
