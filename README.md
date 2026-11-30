@@ -1223,7 +1223,18 @@ npx sshlg-skills audit runner <id> [--json]
                              # 1 a member skill missing, 3 the runner not read (Kimi: no reader
                              # yet; its ~/.agents/AGENTS.md state is reported). A copy behind its
                              # pin is listed as stale, not red. The trigger half runs in the
-                             # nightly runner matrix through the runner's model
+                             # nightly runner matrix through the runner's model:
+npx sshlg-skills audit runner <id> --probes [--json]
+                             # runner-probes/1: one probe per family skill, a trigger phrase
+                             # from its own SKILL.md description at the pin (after its
+                             # "Triggers" label, never a refusal phrase; else its "Use when"
+                             # clause); a skill with neither is named. The matrix sends each
+                             # prompt to the runner and records the skills it loaded
+npx sshlg-skills audit runner <id> --grade <answers.json> [--json]
+                             # runner-trigger/1 from runner-answers/1 {runner, answers:[{id,
+                             # loaded:[skill names]}]}: exit 0 every probe routed, 1 one
+                             # misrouted or silent, 3 not all answered, 2 a file of another
+                             # runner or shape
 npx sshlg-skills toolkit     # every skill this machine can reach; the family is a fraction of it
 npx sshlg-skills pack        # curated recommendations, measured against this machine
 npx sshlg-skills humanizers  # anti-AI-writing skills this machine can reach, and the

@@ -151,6 +151,9 @@ Usage:
   npx sshlg-skills audit runner <id> [--json]         # does every family member load on one runner
                                                       # (claude-code, codex, hermes, pi, kimi);
                                                       # exit 0 loaded, 1 missing, 3 not read
+  npx sshlg-skills audit runner <id> --probes | --grade <answers.json>
+                                                      # trigger half: one probe per skill from its
+                                                      # own description; grade what the runner loaded
   npx sshlg-skills humanizers                         # anti-AI-writing skills this machine can reach
   npx sshlg-skills signature --used "<skill>[=what it did],…"
                                                       # report header + footer, links looked up
