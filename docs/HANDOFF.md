@@ -8,7 +8,38 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 task-pipeline 1.120.0 pinned (1.92.9, B-380)
+## Current: 2026-11-30 B-381 publish route for 1.92.9
+
+**Objective:** Fabric board request 6019fe62 (from the Fabric CEO, answering question 008e853e and studio-agent's request
+1ce7b93d): publish the family to npm without GitHub Actions, then let studio-agent run the family updater in every Studio
+space (STU-476). **Done:** the request was taken by a dispatched session on a machine that does not hold the owner's token:
+`use_secret.py names sshlg-skills` answers *nothing in the vault*, `npm whoami` answers E401, so nothing was published from
+there. The tag was verified instead: `npm pack` of `v1.92.9` (`4ed7d5ff`) gives 132 files, 862,299 bytes, shasum
+`845b4491297490fc804604d6da281204fb10209a`; `npx --yes ./sshlg-skills-1.92.9.tgz --version` answers 1.92.9; the packed
+`skills.json` pins super-ux 0.69.1 and task-pipeline 1.120.0. **Decision:** publish 1.92.9, not the 1.92.8 the request
+names: 1.92.8 carries super-ux 0.69.1 but still task-pipeline 1.114.0, and the request asks for both. **Checks run:**
+`npm test` on `main` `96b8f99` (only `CONTRIBUTING.md` and the backlog differ from the tag) with members checked out:
+176 suites green. **Prerequisite:** the slot `sshlg-skills/prod/NPM_TOKEN` exists only in the Observatory vault of the
+CEO's machine. **Next task, on that machine:**
+
+```sh
+cd ~/DATA/sshlg-skills && git fetch origin --tags
+W=~/DATA/_worktrees/sshlg-skills-publish-1.92.9 && git worktree add --detach "$W" v1.92.9
+printf '//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n' > ~/DATA/_worktrees/npmrc-sshlg-skills-publish
+cd "$W" && npm pack --dry-run --json | grep shasum   # expect 845b4491297490fc804604d6da281204fb10209a
+python3 "$(project-observatory full-path)/tools/use_secret.py" run --vault-only --env prod sshlg-skills NPM_TOKEN -- \
+  npm publish --access public --userconfig ~/DATA/_worktrees/npmrc-sshlg-skills-publish
+rm ~/DATA/_worktrees/npmrc-sshlg-skills-publish
+npm view sshlg-skills version dist.shasum   # expect 1.92.9 and the shasum above
+npx --yes sshlg-skills@latest update
+```
+
+The npmrc holds the variable's name in single quotes, never its value; `--provenance` is left out because it works only
+inside CI. If npm asks for a one-time code, the token does not bypass 2FA for writes: that is a human gate (the owner's
+OTP), not a retry. Then close B-381 with the readback, tell studio-agent (request 1ce7b93d) the published version, and
+remove the worktree.
+
+## Previous: 2026-11-30 task-pipeline 1.120.0 pinned (1.92.9, B-380)
 
 **Objective:** pin task-pipeline 1.120.0 (the cycle guard, W-1 to W-13 in code; one run ledger per run) so
 `sshlg-skills update` installs it on the MacBook and the Mac Studio without hosted Actions and without npm. **Done:**
