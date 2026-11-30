@@ -379,6 +379,46 @@ try {
     assert.throws(() => W.plan(opts(g, { op: 'install' })), /HOST_ABSENT: ~\/\.claude is a link to nothing/);
   });
 
+  t('B-393: a profile home whose CLAUDE.md links to ~/.claude/CLAUDE.md writes that file; any other link is refused with the remedy', () => {
+    const f = fixture(PROSE);
+    const iso = path.join(f.home, 'switchboard-home');
+    fs.mkdirSync(iso);
+    fs.symlinkSync(f.file, path.join(iso, 'CLAUDE.md'));
+    const env = { CLAUDE_CONFIG_DIR: iso };
+    const p = W.plan(opts(f, { op: 'install', env }));
+    assert.strictEqual(p.file, f.file);
+    assert.strictEqual(p.pathAlias, '~/.claude/CLAUDE.md');
+    assert.strictEqual(p.linkedFrom, '${CLAUDE_CONFIG_DIR}/CLAUDE.md');
+    assert(p.warnings[0].includes('is a link to ~/.claude/CLAUDE.md'), p.warnings[0]);
+    const r = W.execute(p, { home: f.home });
+    assert.strictEqual(r.state, 'VERIFIED');
+    assert.strictEqual(r.target.linkedFrom, '${CLAUDE_CONFIG_DIR}/CLAUDE.md');
+    assert(fs.lstatSync(path.join(iso, 'CLAUDE.md')).isSymbolicLink(), 'the link itself is kept');
+    assert(fs.readFileSync(f.file, 'utf8').startsWith(PROSE) && fs.readFileSync(f.file, 'utf8').includes('notice v2'));
+    // Three runs, one hash: the second and third find the block already there.
+    const h = sha(fs.readFileSync(f.file));
+    for (let i = 0; i < 2; i++) assert.strictEqual(W.execute(W.plan(opts(f, { op: 'install', env })), { home: f.home }).state, 'UNCHANGED');
+    assert.strictEqual(sha(fs.readFileSync(f.file)), h);
+    // The same journal target as a run without the variable: one history per file.
+    assert.strictEqual(W.plan(opts(f, { op: 'install' })).action, 'unchanged');
+    // A link anywhere else, or to nothing, is refused and nothing is written.
+    const g = fixture(PROSE);
+    const other = path.join(g.home, 'elsewhere.md');
+    fs.writeFileSync(other, PROSE);
+    const iso2 = path.join(g.home, 'iso');
+    fs.mkdirSync(iso2);
+    fs.symlinkSync(other, path.join(iso2, 'CLAUDE.md'));
+    const before = tree(g.home);
+    assert.throws(() => W.plan(opts(g, { op: 'install', env: { CLAUDE_CONFIG_DIR: iso2 } })),
+      /TARGET_LINKED: \$\{CLAUDE_CONFIG_DIR\}\/CLAUDE\.md is a link to a file other than ~\/\.claude\/CLAUDE\.md.*env -u CLAUDE_CONFIG_DIR/);
+    fs.unlinkSync(path.join(iso2, 'CLAUDE.md'));
+    fs.symlinkSync(path.join(g.home, 'nowhere.md'), path.join(iso2, 'CLAUDE.md'));
+    assert.throws(() => W.plan(opts(g, { op: 'install', env: { CLAUDE_CONFIG_DIR: iso2 } })), /TARGET_LINKED: .* is a link to nothing/);
+    fs.unlinkSync(path.join(iso2, 'CLAUDE.md'));
+    fs.symlinkSync(other, path.join(iso2, 'CLAUDE.md'));
+    assert.deepStrictEqual(tree(g.home), before);
+  });
+
   t('an error under --apply answers in the JSON shape and names blocks resolve, without a stack trace', () => {
     const f = fixture(PROSE);
     const rename = fs.renameSync;

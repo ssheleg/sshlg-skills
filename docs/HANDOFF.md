@@ -8,7 +8,34 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 release 1.95.0 (the feedback line, English documentation wave 1)
+## Current: 2026-11-30 B-383 first part landed: `rule/1` records, the YAML subset, `rules export`
+
+**Objective:** the same unattended run (task cc24fc42), the next task the entry below names: land PR #394.
+**Done:** `main` (with 1.95.0 and B-393) merged into `feat/b383-rule-records`; `lib/rulerecords.js` (the strict YAML
+subset, `rule/1` and `home.yaml` guards, 31 fixtures) and `npx sshlg-skills rules export --home <path> [--json]`
+(`lib/rules-export.js`, 8 fixtures), README, help and CLI golden; DOCMAP 182 suites, 3800 fixtures. **Checks run:**
+`npm test` on the PR head, its exit code and SHA in the PR comment. **Open:** B-394 (Claude Code's PROTOCOL region
+stale after `update`), B-383 C2 and the staged write, B-364, B-381 (human gate: npm 2FA), B-368, B-369 after
+2026-12-03. **Next task:** B-394, then B-383 C2 (inventory and selection).
+
+## Previous: 2026-11-30 1.95.0 tagged and installed; B-393 fixed (a profile home's linked CLAUDE.md)
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the open steps the entry
+below names. **Done:** `npm test` exit 0 on the release head `a78274f2` (180 suites, 3760 fixtures, run alone 13:56 to
+14:11 UTC; PR comment 7280981054); PR #393 squash-merged as `d5c73ea3`; annotated tag `v1.95.0` pushed at `d5c73ea3`
+(the hosted `release` run fails with every job stepless, as for 1.92.9 to 1.94.0); this Mac updated from the tagged
+checkout with `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update` (exit 1, PARTIAL: Claude Code's 11 plugins
+verified, Codex 6 at the pin and 3 deferred while its app runs). B-393 fixed on branch `fix/b393-symlinked-claude-home`
+(PR #395): `lib/blockwriter.js` `linked()` follows only a profile home's link to the default home's instruction file.
+**Found:** B-394: the update refreshed the routing block in Codex, Gemini and Pi (each carries `feedback-protocol` once)
+but left `~/.claude/CLAUDE.md`'s PROTOCOL region stale, naming lines outside it, so Claude Code sessions do not yet
+read the feedback line or the em dash rule. **Checks run:** `node test/blockwriter_test.js` (38), `python3
+test/validate.py` exit 0; `npm test` on the PR head, its exit code and SHA in the PR comment. **Open:** B-394; PR #394
+(B-383 first part, draft, `992c3dd5`) needs `main` merged, a full `npm test` and its own entry; B-364 (the Codex app
+ran at 14:00 UTC), B-381 (human gate: npm 2FA), B-368, B-369 members after 2026-12-03. **Next task:** land PR #394,
+then B-394 (it blocks the feedback line reaching Claude Code), then B-383 C2 (inventory and selection).
+
+## Previous: 2026-11-30 release 1.95.0 (the feedback line, English documentation wave 1)
 
 **Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the next task the entry
 below names: release 1.95.0 carrying B-392 part (a) and PR #374. **Done:** on branch `release/1.95.0` from `main`
