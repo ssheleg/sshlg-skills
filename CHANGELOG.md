@@ -1,3 +1,61 @@
+## v1.94.0 (2026-11-30): `audit runner`, each runner's load and trigger check
+
+- **`npx sshlg-skills audit runner <id> [--json]`** (B-371 load half, PR #387): `runner-check/1` for one runner
+  (`claude-code`, `codex`, `hermes`, `pi`, `kimi`): every family member's skills against the copies the `audit skills`
+  walker reads for it. Exit 0 loaded or absent by design (Codex with an isolated `CODEX_HOME`), 1 missing, 3 not read.
+- **`audit runner <id> --probes | --grade <answers.json>`** (B-371 trigger half, PR #388): `runner-probes/1` prints one
+  probe per family skill, a trigger phrase from the skill's own `SKILL.md` description at the pin (never a refusal
+  phrase; otherwise its `Use when` clause); `--grade` reads `runner-answers/1` and answers `runner-trigger/1` (exit 0
+  routed, 1 misrouted or silent, 3 not all answered, 2 a file for another runner or shape), for the nightly runner
+  matrix.
+- **Kimi Code is read** (B-371, PR #388; B-376, PR #389): `audit skills` and `audit runner kimi` read Kimi Code's skill
+  roots as Kimi Code 2.1.1 discovers them (`<KIMI_CODE_HOME or ~/.kimi-code>/skills`, `~/.agents/skills`, and with
+  `--project` the Git root's `.kimi-code/skills` and `.agents/skills`), and the routing block in both files Kimi reads
+  for instructions by the block's own `SSHLG:ROUTERS:BEGIN` marker and the `SSHLG:ROUTERS:OPTOUT` line; an opted-out
+  entry reads `opted-out`, not present. No Kimi-only routing target: it would get round the operator's opt-out.
+- B-369 first step (PR #386): the places where a pinned member writes a report file, commit-addressed, and the
+  `artifacts.record` call each member owes once the adapter ships it. B-375 closed: the opt-out phrases ship in the
+  pinned task-pipeline 1.120.0.
+- Distribution: as for 1.93.0, an npm publish needs the owner's 2FA web approval (B-381), so hosts take this release
+  from the tagged checkout with `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update`.
+
+## v1.93.0 (2026-11-30): `audit skills` and `digest`, a read-only skills audit with the pins' digests
+
+- **`npx sshlg-skills audit skills [--json] [--project <dir>]`** (B-368, ST-18, PR #378): a read-only report of the
+  skills each runner loads (Claude Code, Codex, Pi, Hermes) with four hint kinds, `duplicate`, `shadowed`, `stale` and
+  `unused`, in the `skills-audit/1` shape whose items are the contract's `project-setup/1` skills items. Each hint names
+  its runner and the command a person or agent may run; the audit runs none.
+- **`npx sshlg-skills digest [<member>] [--json]`** (B-378, PR #379): the `skill-digest/1` values (fabric-agent-contract
+  DEC-0204, DEC-0206) of each pinned member and its skills, read from `claude-plugin-pins.json`, so a device baseline
+  can require "the family at this release" by digest.
+- **A `stale` finding cites the pin digest** (B-378, PR #384): the finding's evidence carries `pinned` (plugin, pinned
+  and installed version, plugin and skill digest per runner); the hint keeps the contract's shape.
+- The `labelled_secrets` B-250 property test no longer fails about once in 200 runs: its random draw skips the
+  scanner's accepted residue (a placeholder word between two base64url letters), and the trade is asserted on its own
+  (Fabric task 2783e720).
+- CONTRIBUTING: merging while hosted CI is unavailable (local checks on the PR head, merge pinned to the SHA) (#381).
+- Distribution: hosted Actions are locked for billing and an npm publish needs the owner's 2FA web approval (B-381), so
+  hosts take this release from the tagged checkout with `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update`.
+
+## v1.92.9 (2026-11-30): task-pipeline 1.120.0 pinned (the cycle guard, one run ledger per run)
+
+- **task-pipeline 1.120.0 pinned** (tag `v1.120.0` at `fa142f1`, ssheleg/task-pipeline main): 1.119.0 gives every run
+  one run ledger owned by one session (cycle v2 lane L1), and 1.120.0 adds `scripts/cycle_guard.py`, the cycle
+  watcher's rules W-1 to W-13 refused in code (every step marked `subscription` or `tokens` in advance, a budget per
+  step and per cycle, a journal of every call). Versions 1.115.0 to 1.119.0 were never released on their own; their
+  changes ship in 1.120.0. Its suite `npm run test:all` ran green on the Mac Studio.
+- B-380. The CLI golden and the ctx-04.06 receipt follow the pin.
+- Distribution: npm still serves `task-pipeline-skill` 1.114.0 and `sshlg-skills` 1.92.7, because an npm publish
+  needs the owner's 2FA web approval and hosted Actions are locked for billing. Hosts take this pin from the merged
+  checkout with `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update`.
+
+## v1.92.8 (2026-11-28): super-ux 0.69.1 pinned (AT-17, no devaluation in public text)
+
+- **super-ux 0.69.1 pinned** (tag `v0.69.1` at `ad65da1`, ssheleg/super-ux#71, on top of `v0.69.0` at `65b92c6`,
+  ssheleg/super-ux#70): the copywriting catalogue gains AT-17 "no devaluation in public text", the owner's rule of
+  2026-11-28 (Fabric board request 976e4a2f), and 0.69.1 names the exceptions its checker found.
+- B-379. The CLI golden and the ctx-04.06 receipt follow the pin.
+
 ## v1.92.7 (2026-11-25): super-ux 0.68.0 and sheleg-design 1.68.0 pinned (UI mechanics, the action map)
 
 - **super-ux 0.68.0 pinned** (tag `v0.68.0` at `e10cb7a`, ssheleg/super-ux#67): a screen's `Actions:` table (the action

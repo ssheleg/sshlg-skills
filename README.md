@@ -47,8 +47,8 @@ scripts. No services, no telemetry, no API keys.
 
 | Skill | Version | What it does |
 |---|---|---|
-| **[super-ux](https://github.com/ssheleg/super-ux)** | 0.68.0 | Scenario-driven UI development. A versioned design chain in `docs/ux/`: the product vision → personas and jobs → user flows → a screens-and-states map with Figma frames → traced scenarios → evidence-backed audits → fix plans, plus `docs/brand/` for how the product speaks. One `/ux` entry point that reaches every skill, two doc-drift linters and a contract doctor. |
-| **[task-pipeline](https://github.com/ssheleg/task-pipeline)** | 1.114.0 | Full-cycle delivery orchestrator. An intake grill interrogates the request into a complete brief, then **ten gated stages** carry it (docs, brainstorm and decompose, spec, plan, build, tests, deploy, post-deploy, wiki, acceptance), refusing to advance until each gate passes. Documentation is a deliverable with its own portable gate, and the retrospective it leaves behind is traceable to the commit that earned each lesson. Ships `project-audit`: a cold-start audit of a whole project: discovery, probes whose unmet needs read `blind` rather than clean, production evidence including one artefact served under two channels, and an HTML report beside a JSON sidecar that says what moved. |
+| **[super-ux](https://github.com/ssheleg/super-ux)** | 0.69.1 | Scenario-driven UI development. A versioned design chain in `docs/ux/`: the product vision → personas and jobs → user flows → a screens-and-states map with Figma frames → traced scenarios → evidence-backed audits → fix plans, plus `docs/brand/` for how the product speaks. One `/ux` entry point that reaches every skill, two doc-drift linters and a contract doctor. |
+| **[task-pipeline](https://github.com/ssheleg/task-pipeline)** | 1.120.0 | Full-cycle delivery orchestrator. An intake grill interrogates the request into a complete brief, then **ten gated stages** carry it (docs, brainstorm and decompose, spec, plan, build, tests, deploy, post-deploy, wiki, acceptance), refusing to advance until each gate passes. Documentation is a deliverable with its own portable gate, and the retrospective it leaves behind is traceable to the commit that earned each lesson. Ships `project-audit`: a cold-start audit of a whole project: discovery, probes whose unmet needs read `blind` rather than clean, production evidence including one artefact served under two channels, and an HTML report beside a JSON sidecar that says what moved. |
 | **[agent-sync](https://github.com/ssheleg/agent-sync)** | 1.23.7 | Several agents, one repository, no collisions. Leases with a TTL so two agents cannot claim the same work, race-free id reservation, a run journal and a generated board, over a pluggable knowledge cloud. The answer to "two sessions just committed over each other". |
 | **[make-skill](https://github.com/ssheleg/make-skill)** | 0.33.6 | A skill that builds skills. Create, retrofit, audit and publish agent skills and Claude Code plugins: conformance to the [Agent Skills](https://agentskills.io/specification) open standard, [Anthropic's platform rules](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) (per-surface runtime limits, the Skills API, evals) and the [Claude Code plugin reference](https://code.claude.com/docs/en/plugins-reference), marketplace layout, version sync, validator + CI, every distribution channel, the review checklist for third-party skills, and what a *skill author* must know about MCP and A2A (the protocols themselves live in `agent-stack`). |
 | **[sheleg-design](https://github.com/ssheleg/sheleg-design-skill)** | 1.68.0 | The taste layer. Cinematic scroll-driven landing pages (one scroll clock, motion that degrades to calm, WebGL particle formations), plus product-UI style packs each shipping a ready token layer, and the Figma border: tokens as variables, design to code without hand-copied values. |
@@ -1015,6 +1015,7 @@ npx sshlg-skills hooks recovery recover --expect <digest> --json  # retire only 
 # When `update` lists an event as not wired here, keep in mind that `hooks install` re-adds every removed family entry.
 npx sshlg-skills injectors                # who else speaks at SessionStart, and which MCP server instructions claim ground
 npx sshlg-skills conflicts                # installed skills that land on a router's ground
+npx sshlg-skills audit skills            # read-only: duplicate, shadowed, stale, unused skills (skills-audit/1 with --json)
 npx sshlg-skills toolkit                  # every skill this machine can reach, as an index
 npx sshlg-skills toolkit --for "<task>"   # ...narrowed to one task, as a shortlist
 npx sshlg-skills toolkit --find «pdf, xlsx, отчёт»  # by the concepts YOU read from the task; hidden skills included, with SKILL.md paths
@@ -1210,6 +1211,34 @@ above Claude Code's 200-line target or its 40,000-character warning. The rules b
 npx sshlg-skills list        # the family, versions and descriptions
 npx sshlg-skills agents      # supported agent ids
 npx sshlg-skills conflicts   # installed skills that land on ground a router owns
+npx sshlg-skills audit skills [--json] [--project <dir>]
+                             # read-only skills audit: duplicates, shadowed copies, installs
+                             # behind their pin, skills no route reaches; prints hints, runs none.
+                             # Reads Claude Code, Codex, Pi, Hermes (its profile folder, minus
+                             # skills.disabled) and Kimi Code (~/.kimi-code/skills or
+                             # $KIMI_CODE_HOME/skills, ~/.agents/skills; not its plugins); a part
+                             # not read is named in the report
+npx sshlg-skills audit runner <id> [--json]
+                             # runner-check/1 (B-371): every family member's skills load on one
+                             # runner (claude-code, codex, hermes, pi, kimi). Exit 0 loaded (or
+                             # absent by design: a Codex session with an isolated CODEX_HOME),
+                             # 1 a member skill missing, 3 the runner not read (no profile here;
+                             # for Kimi its routing block is reported: present, opted-out by the
+                             # SSHLG:ROUTERS:OPTOUT line, foreign-symlink or absent, read from
+                             # ~/.kimi-code/AGENTS.md and ~/.agents/AGENTS.md). A copy behind its
+                             # pin is listed as stale, not red. The trigger half runs in the
+                             # nightly runner matrix through the runner's model:
+npx sshlg-skills audit runner <id> --probes [--json]
+                             # runner-probes/1: one probe per family skill, a trigger phrase
+                             # from its own SKILL.md description at the pin (after its
+                             # "Triggers" label, never a refusal phrase; else its "Use when"
+                             # clause); a skill with neither is named. The matrix sends each
+                             # prompt to the runner and records the skills it loaded
+npx sshlg-skills audit runner <id> --grade <answers.json> [--json]
+                             # runner-trigger/1 from runner-answers/1 {runner, answers:[{id,
+                             # loaded:[skill names]}]}: exit 0 every probe routed, 1 one
+                             # misrouted or silent, 3 not all answered, 2 a file of another
+                             # runner or shape
 npx sshlg-skills toolkit     # every skill this machine can reach; the family is a fraction of it
 npx sshlg-skills pack        # curated recommendations, measured against this machine
 npx sshlg-skills humanizers  # anti-AI-writing skills this machine can reach, and the
@@ -1218,6 +1247,9 @@ npx sshlg-skills signature --used "<skill>=<what it did>,…"
                              # a report's one-line header and short footer: every
                              # address looked up from the manifest, never typed
 npx sshlg-skills enroll      # this repository's routes, written into its own CLAUDE.md
+npx sshlg-skills digest      # skill-digest/1 (fabric-agent-contract DEC-0204) of each pinned
+                             # member and each of its skills, read from claude-plugin-pins.json;
+                             # the digest a device baseline names; --json, or one member by name
 npx sshlg-skills rules --help   # any command's usage (also -h, or help <command>);
                                 # prints only: no backup, no install, no network
 npx sshlg-skills --version   # the package version (also -v)

@@ -8,7 +8,271 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-27 B-368: the ST-18 shape answered to the contract
+## Current: 2026-11-30 two stranded PRs landed: module 2 rows (B-383 to B-391) and the feedback line (B-392)
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session). B-364 still waits (the Codex
+app ran at 12:00 UTC), so the run took four PRs left open since 2026-11-27/28 while GitHub Actions was locked.
+**Done:** PR #375 (fabric-workspace request 343d8a19, module 2 rows and the
+[intake decisions](evidence/specs/2026-11-28-m2-rules-intake.md)) and PR #377 (request 4e606012, M13-06a: one
+protocol line naming fabric-workspace `knowledge/feedback-protocol.md`) cherry-picked onto `main` `4613e6d5` on branch
+`docs/m2-m13-intake-renumbered`. Their ids collided: they filed B-379 to B-388 while `main` took B-379 to B-382 for
+other rows, so they moved by four: M2-02 to M2-12 are now B-383 to B-391 and M13-06a is B-392 (rows, spec and test
+comment renamed). **Decisions:** PR #373 (the ST-18 answer to DEC-0199 against contract PR #365 `a7f5909d`) closed as
+superseded: the B-368 row and the inventory's section *Bound to the contract's shape (2026-11-27)* on `main` carry
+the later binding, built in 1.93.0; its branch archived under `refs/archive/2026-11-30/`. PR #374 (English docs, wave
+1, 22 files) stays open for its own run. The W0-7 run of 2026-11-28 (request a9fae523) left its finding on an
+unmerged branch with no PR (`docs/w0-7-rules-contradictions-studio`, `00396037`): `blocks install --agent claude` refuses
+in a Switchboard isolated home (`lib/blocks.js:78` still reads a symlinked `CLAUDE.md` as `UNSUPPORTED`); filed here
+as B-393, the branch archived. **Checks run:** `node test/protocol_test.js` (24), `node
+test/router_compaction_test.js` (8), `python3 test/doc_refs.py` exit 0, `python3 test/validate.py` exit 0; `npm
+test` on the PR head, its exit code and SHA in the PR comment. **Open:** B-393; the feedback line reaches sessions only after
+the next hub release (1.95.0) and `update`; B-383 (M2-02, due 2026-12-02) is the first build row; B-364, B-381 (human
+gate: npm 2FA), B-368, B-369 members after 2026-12-03. **Next task:** release 1.95.0 carrying B-392 (release PR,
+`scripts/tag.sh v1.95.0 --push`, update this Mac, read `~/.claude/CLAUDE.md` for `knowledge/feedback-protocol.md`);
+then B-383 (M2-02) starting with the `rule/1` schema and the YAML subset parser as a pure module with fixtures.
+
+## Previous: 2026-11-30 release 1.94.0 (`audit runner`: load, probes, grade, Kimi)
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the next task the entry
+below names: the B-373 release candidate's first part. **Done:** on branch `release/1.94.0` from `main` `3365aad2`:
+package 1.94.0 and the CHANGELOG entry for PRs #386 to #389. PR #390 squash-merged as `d908eca8` (`npm test` exit 0 on
+`83404ff7`, 180 suites, 3759 fixtures; PR comment 7277150955); annotated tag `v1.94.0` pushed at `d908eca8`; this Mac
+updated from the tagged checkout with `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update` (exit 1, PARTIAL only
+for Codex: Claude Code's 11 plugins verified, Codex 6 at the pin and 3 deferred while its app runs); readback:
+`version` 1.94.0, `audit runner claude-code` exit 0. **Checks run:** `npm test` on the release PR head. **Open:**
+B-364 (Codex plugins to pins), B-381 (npm publish needs the owner's 2FA web approval: a human gate), B-368 (contract
+PR for `runner`), B-369 members after 2026-12-03, the runner matrix's model calls (SD-ADP-06, fabric-agent-adapter).
+**Next task:** B-364 when no Codex process runs (one ran at 11:10 UTC), else B-374 (the family description total) or a
+B-372 intake row.
+
+## Previous: 2026-11-30 B-376 closed: Kimi's routing block read from both its files, the opt-out named
+
+**Objective:** the same unattended run, the next task the entry below names (B-376). **Done:** PR #388 (B-371 trigger
+half and the Kimi reader) squash-merged as `ca8da9e1` on local checks (`npm test` exit 0 on `ce5fb272`, 180 suites,
+3757 fixtures; PR comment 7275944589). On branch `feat/b376-kimi-block`, `audit runner kimi` reads both files Kimi
+Code reads for instructions (`<KIMI_CODE_HOME or ~/.kimi-code>/AGENTS.md`, `~/.agents/AGENTS.md`) by the block's own
+`SSHLG:ROUTERS:BEGIN` marker and the `SSHLG:ROUTERS:OPTOUT` line; on this Mac it answers `opted-out`, not red.
+**Decision:** no Kimi-only routing target: this machine's shared entry carries the operator's opt-out line (the
+2026-10-17 Kimi budget decision), and writing a block to `~/.kimi-code/AGENTS.md` would get round it; B-376 closed.
+**Checks run:** `node test/runnercheck_test.js` (23 checks); `npm test` on the PR head, its exit code and SHA in the
+PR comment. **Open:** the matrix sending the probes through each runner's model and calling `audit runner`
+(SD-ADP-06, fabric-agent-adapter); B-364 (Codex app running, 13 GB free at 10:15 UTC), B-381 (human gate: npm 2FA),
+B-368, B-369 members after 2026-12-03. **Next task:** the B-373 release candidate's first part: a release PR for
+1.94.0 carrying `audit runner` (load, probes, grade, Kimi reader) through the local-check route, then `scripts/tag.sh
+v1.94.0 --push`; npm publish still waits on B-381.
+
+## Previous: 2026-11-30 B-371 Kimi Code reader: `audit runner kimi` reads its skills
+
+**Objective:** the same unattended run, the next task the entry below names. **Done:** on branch
+`feat/b371-kimi-reader`, the `audit skills` walker reads Kimi Code's skill roots the way Kimi Code 2.1.1's own source
+discovers them (`@moonshot-ai/kimi-code` `dist/main.mjs` `userRoots`, `projectRoots`): `<KIMI_CODE_HOME or
+~/.kimi-code>/skills` and `~/.agents/skills`, and with `--project`, `.kimi-code/skills` and `.agents/skills` at the
+Git root ([lib/cli-audit.js](../lib/cli-audit.js) `kimiCopies`). Plugins, `--skills-dir` and configured extra dirs are
+named as not read. `audit runner kimi` on this Mac: `loaded`, every member (was `not-read`); the routing block stays
+`foreign-symlink`. Found on the way (B-376): Kimi Code also reads its own `~/.kimi-code/AGENTS.md` before
+`~/.agents/AGENTS.md`, a possible Kimi-only target for the block. **Checks run:** `node test/runnercheck_test.js` (21
+checks, 4 new); `npm test` on the PR head, its exit code and SHA in the PR comment. **Open:** the matrix sending the
+probes through each runner's model and calling `audit runner` (SD-ADP-06, fabric-agent-adapter); B-376's Kimi-only
+target; B-364 (Codex app running, 13 GB free at 10:15 UTC), B-381 (human gate: npm 2FA), B-368, B-369 members after
+2026-12-03. **Next task:** B-376: decide and build the Kimi-only routing target (`~/.kimi-code/AGENTS.md`) in
+`lib/instruction-targets.js` with its backup path, three-run idempotence and fixtures; then a release carrying `audit
+runner` (B-373 candidate due 2026-12-08).
+
+## Previous: 2026-11-30 B-371 trigger half: `audit runner <id> --probes | --grade`
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the next task the entry
+below names: the trigger half of B-371. **Done:** on branch `feat/b371-trigger-probes` from `main` `35c9919d`,
+`npx sshlg-skills audit runner <id> --probes [--json]` (`runner-probes/1`, [lib/runnerprobes.js](../lib/runnerprobes.js),
+wired in [lib/cli-audit.js](../lib/cli-audit.js)) prints one probe per family skill: a trigger phrase from the skill's
+own `SKILL.md` description at the pin (after its `Triggers` label, never a refusal phrase; otherwise its `Use when`
+clause). `--grade <answers.json>` reads `runner-answers/1` (`{runner, answers:[{id, loaded:[...]}]}`) and answers
+`runner-trigger/1`: exit 0 routed, 1 misrouted or silent, 3 not all answered, 2 a file for another runner or shape.
+At the pins: 39 probes, 36 from quoted phrases, 3 from `Use when` clauses (task-pipeline's evidence-docs, agent-sync,
+sheleg-design), none missing. Help, README and the CLI golden follow. **Checks run:** `node
+test/runnerprobes_test.js` (16 checks), `node test/runnercheck_test.js` (17); `npm test` on the PR head, its exit code
+and SHA in the PR comment. **Open:** sending the probes through each runner's model is the matrix's (SD-ADP-06); a
+Kimi skills reader; B-364 (Codex app running at 10:15 UTC, 13 GB free), B-381 (human gate: npm 2FA), B-368, B-369
+members after 2026-12-03. **Next task:** a Kimi Code skills reader for `audit skills` and `audit runner kimi`
+(where Kimi Code reads skills, with fixtures), so Kimi stops reading `not-read` before 2026-12-07.
+
+## Previous: 2026-11-30 B-371 load half: `audit runner <id>`
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the next task the entry
+below names: B-371, the per-runner load and trigger check runnable from the matrix. **Done:** on branch
+`feat/b371-runner-check` from `main` `d5374a71`, `npx sshlg-skills audit runner <id> [--json]` (`runner-check/1`,
+[lib/runnercheck.js](../lib/runnercheck.js), wired in [lib/cli-audit.js](../lib/cli-audit.js)): every member's
+`skillNames` against the copies the `audit skills` walker reads for that runner; exit 0 `loaded` (or `absent-by-design`
+for a Codex session with an isolated `CODEX_HOME`), 1 `missing`, 3 `not-read`. Help text, README and the CLI golden
+follow. On this Mac: claude-code, hermes and pi `loaded`; codex `missing` telegram-dev and xr-dev, with super-ux,
+task-pipeline and sheleg-design behind their pins (B-364); kimi `not-read` (no reader yet; its `~/.agents/AGENTS.md`
+is a foreign symlink, B-376). B-375 closed: task-pipeline answered on thread 182754fe that the opt-out phrases ship in
+`v1.120.0`, the pin since 1.92.9; `git grep` at the pinned gitlink finds all six. **Checks run:** `node test/runnercheck_test.js` (17 checks); `npm test` on the PR head,
+its exit code and SHA in the PR comment. **Open:** the trigger half (each member's trigger sentence through the
+runner's model, run by the matrix); a Kimi skills reader; B-364, B-381 (human gate: npm 2FA), B-368, B-369
+members after 2026-12-03. **Decision:** the matrix's invocation shape could not be asked: the board refused both a new
+thread to fabric-agent-adapter and a message on the iteration thread 93e9c6d3 (`not_authorized`: ssheleg and
+PassionCode.ai are kept apart). The interface the matrix reads is therefore this command's exit code and `--json`, as
+the README states. **Next task:** the trigger half without waiting: `audit runner <id> --probes` prints one probe per
+member (a trigger phrase from its own `SKILL.md` description) and `--grade <answers.json>` grades which skill each
+answer loaded; then a Kimi skills reader.
+
+## Previous: 2026-11-30 B-369 first step: the family's report write points
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session); the entry below left B-369 or
+B-371 by the board's order, and B-369's first step is dated today. **Done:** on branch `docs/b369-report-points` from
+`main` `d7047786`, [the report write points](evidence/specs/2026-11-30-b369-report-write-points.md): nine places where a
+pinned member writes a report file (task-pipeline six, super-ux one, seo-aeo-audit two), each commit-addressed; the
+places that are not write points; the call shape each member owes once `artifacts.record` exists. Sent to task-pipeline
+and super-ux on the board (thread a32db889); the board refused seo-aeo-audit (another business). Release 1.93.0 below:
+tagged, npm publish still waits on B-381. **Checks run:** `npm test` on the PR head, its exit code and SHA in the PR
+comment. **Open:** B-364, B-375, B-381 (human gate: npm 2FA), B-368 (contract PR #365), B-369 members after
+2026-12-03. **Next task:** B-371, the per-runner load and trigger check runnable from the matrix (Claude Code, Codex,
+Hermes due 2026-12-02), in a worktree from merged `main`.
+
+## Previous: 2026-11-30 release 1.93.0 (`audit skills`, `digest`, the stale digest)
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session); release what the entry below
+merged. **Done:** PR #384 (B-378 last part) merged as `c1a5d6fb` on local checks (`npm test` exit 0 on `102cda00`, 178
+suites, 3719 fixtures; PR comment 7273589629). On branch `release/1.93.0`: package 1.93.0, the CHANGELOG entry, and
+B-382 closed (Fabric task 2783e720: the `labelled_secrets` B-250 property test skips the scanner's accepted residue and
+asserts the trade on its own fixture). **Checks run:** `npm test` on the release PR head, its exit code and SHA in the
+PR comment. **Open:** B-364 (Codex app-server still running at 08:52 UTC, 16 GB free), B-375, B-381 (npm publish needs
+the owner's 2FA web approval: a human gate), B-368 (contract PR #365 for `runner`, due 2026-12-03). **Next task:** after
+the release PR merges, `scripts/tag.sh v1.93.0 --push` from a clean checkout of merged main, then `env -u
+CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update` on this Mac and a readback; then B-369 or B-371 by the board's order.
+
+## Previous: 2026-11-30 B-378 closed: a stale finding cites the pin digest
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the next task the entry
+below names. **Done:** on branch `feat/b368-stale-digest` from `main` `007ff0d2`, `audit skills` puts the pin's
+`skill-digest/1` values beside a `stale` hint, in the finding's evidence as `pinned` (`plugin`, `version`, `installed`,
+`pluginDigest`, `skillDigest`, one entry per runner); the hint keeps the contract's closed item. The walker reads the
+digests from [claude-plugin-pins.json](../claude-plugin-pins.json) through `memberDigests`, the same values `npx
+sshlg-skills digest` prints; the text report prints a `pin:` line. 8 fixtures in
+[test/skillsaudit_test.js](../test/skillsaudit_test.js); [spec section](evidence/specs/2026-11-26-st18-skills-audit-inventory.md#built-the-pin-digest-in-a-stale-finding-2026-11-30).
+B-378 closed; B-368 stays open for its release and the contract's PR #365. **Checks run:** `node
+test/skillsaudit_test.js` (40 checks); `audit skills` on this Mac shows Codex's super-ux 0.67.1 copies with the digests
+`digest super-ux` prints; `npm test` on the PR head, its exit code in the PR comment. **Open:** B-364, B-375, B-381 as
+below; Fabric task 2783e720 (the `labelled_secrets` flake). **Next task:** a release PR for 1.93.0 (`audit skills`,
+`digest`, the stale digest) through the local-check route, then `scripts/tag.sh v1.93.0 --push`.
+
+## Previous: 2026-11-30 B-368 and B-378 merged on local checks (PR #378, #379)
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 after the 08:00 UTC recheck of the billing lock (no
+person in the session). **Done:** hosted Actions are still locked (scheduled `validate` 46345273196, 2026-11-30 03:09
+UTC, "account is locked due to a billing issue"), and `main` `96b8f999` (#381) added the rule
+[Merging while hosted CI is unavailable](../CONTRIBUTING.md#merging-while-hosted-ci-is-unavailable): local checks on
+the PR head, recorded in the PR, merge pinned with `--match-head-commit`. This supersedes the 2026-11-28 decision
+below to wait for hosted `validate`. PR #378 (B-368, `audit skills`): `origin/main` merged in (HANDOFF and backlog
+conflicts), `npm test` exit 0 on head `3a269f3d` (177 suites, 3641 fixtures), squash-merged as `a1fb7a6c`. PR #379
+(B-378, `digest`): `origin/main` `a1fb7a6c` merged in (DOCMAP, HANDOFF, backlog and CLI golden conflicts; golden
+re-recorded), DOCMAP's ratchet set to the sum of both PRs' additions (178 suites, 3711 fixtures); its `npm test` and
+head SHA are in the PR comment. **Open:** `audit skills` cites the pin digest in a `stale` hint (B-368/B-378 last
+part); B-364 (no Codex process, disk above 12 GB: 16 GB free now, Codex app-server running); B-375 (task-pipeline's
+answer to 83d4356c); B-381 (npm publish waits on the owner's sign-in or the GitLab lane). **Next task:** in a worktree
+from merged `main`, add the pin digest to `audit skills` stale hints with fixtures, then a release PR for 1.93.0
+(`audit skills`, `digest`) through the same local-check route; tag with `scripts/tag.sh`.
+
+## Previous: 2026-11-30 task-pipeline 1.120.0 pinned (1.92.9, B-380)
+
+**Objective:** pin task-pipeline 1.120.0 (the cycle guard, W-1 to W-13 in code; one run ledger per run) so
+`sshlg-skills update` installs it on the MacBook and the Mac Studio without hosted Actions and without npm. **Done:**
+on branch `chore/pin-task-pipeline-1.120.0` the `skills/task-pipeline` gitlink moved from `14a6cf07` (1.114.0) to
+`fa142f13` (tag `v1.120.0`); `skills.json` version by hand and commit by `scripts/sync-member-pins.js --write`,
+`claude-plugin-pins.json` by `scripts/sync-claude-pins.js --write` (11 match; one new file pinned,
+`references/cycle-guard.md`), the README row, the CLI golden (`SSHLG_GOLDEN_WRITE=1 node test/cli_surface_golden_test.js`,
+61 cases), `ctx-04.06.json` (`python3 test/audit_regressions/ctx-04.06.py --emit`), package 1.92.9, the CHANGELOG entry
+and the closed row B-380 (lease taken with `agent_sync.py acquire B-380`, released after the edit). **Checks run:** on
+the Mac Studio, on the PR head: `python3 test/validate.py` and `npm test`; their exit codes and the head SHA are in the
+PR comment (hosted CI is off since 2026-11-29 and the PR has no required checks). **Prerequisites:** hosted Actions are
+locked for billing, so the tag's release run cannot publish; npm keeps `sshlg-skills` 1.92.7 and `task-pipeline-skill`
+1.114.0 until the owner gives the npm 2FA web approval (a human gate, not waited on). **Next task:** after merge,
+`scripts/tag.sh v1.92.9 --push`, then `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update` from a clean checkout of
+merged main on each host and a readback of `~/.claude/plugins/cache/task-pipeline/task-pipeline/`; then the B-368 task
+below.
+
+## Previous: 2026-11-28 B-378: skill-digest/1 from the pins, with Claude Code's runtime state excluded
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 twice today. The first run ported the contract's
+DEC-0204 `skill-digest/1` (reply 0e28c9f1, vectors at `bcd30b99`) and found that the folder route over Claude Code's
+plugin cache never equals the pin: Claude Code writes `.in_use/<pid>` into every used plugin version, skill scripts
+leave `__pycache__/*.pyc`, and a version marked for removal carries `.orphaned_at` (request 6418d31f, thread
+5ab6b6a2). The second run took the contract's answer. **Done:**
+[lib/skilldigest.js](../lib/skilldigest.js) ports `src/skill-digest.ts` at fabric-agent-contract `711929e2`
+(DEC-0206, reply 93a0a793): any `__pycache__` segment for both kinds, and at a plugin's root only the `.in_use` folder
+and the `.orphaned_at` file, are excluded; a host-specific list was refused by the contract. `npx sshlg-skills digest
+[<member>] [--json]` prints the plugin and per-skill digests from [claude-plugin-pins.json](../claude-plugin-pins.json).
+[test/skilldigest_test.js](../test/skilldigest_test.js) runs the 37 vendored vectors
+([test/fixtures/contract/skill-digest.json](../test/fixtures/contract/skill-digest.json), unchanged from `711929e2`)
+through both routes, plus a fixture that adds Claude Code's state to an installed copy and reads the printed digest.
+Measured on this Mac: all 11 members in the default home's Claude Code cache give the pinned digest by the folder route
+(make-skill, agent-sync and task-pipeline did not before). Branch `feat/b378-skill-digest` (PR #379), main 1.92.8
+merged into it. **Decision:** PR #378 and #379 still wait for hosted `validate`: "missing or billing-locked CI is not
+passing CI" (the operator's machine rules), and no recorded operator order lets the local suite stand in for these two
+PRs (the 1.92.8 entry below cites one for its own PR without a source). **Not done:** GitHub Actions is billing-locked
+(run 46167064201, 2026-11-28 16:47 UTC, "account is locked due to a billing issue"); B-364 waits for free disk above
+12 GB (read 11 GB). **Checks run:** `node test/skilldigest_test.js` (67 checks); `python3 test/validate.py` exit 0 (11 skills, 11 submodules, materialized at their pins); `npm test` with main 1.92.8 merged: every one of 177 suites green, the run failing only on DOCMAP's stated ratchet (176 suites, 3606 fixtures) against the measured 177 and 3676, so the ratchet was raised to the measured figures and `npm test` re-run: exit 0, `PASS: 177 checks green (validate.py + 11 python + 134 node suites)`, 3676 fixtures; the folder route over the 11 installed plugin caches against `memberDigests` of the pins (11 match). **Next task:** when the billing lock lifts, merge PR #378
+(B-368) first, then merge main into this branch (both touch the usage block, `lib/cli-flags.js` and the CLI golden:
+regenerate it with `SSHLG_GOLDEN_WRITE=1 node test/cli_surface_golden_test.js`), full `npm test`, raise DOCMAP's
+ratchet, merge; then let `audit skills` add the pin digest to a `stale` hint's evidence. The B-368 entries of
+2026-11-28 live on `feat/b368-audit-skills` until that PR merges.
+
+## Previous: 2026-11-28 super-ux 0.69.1 pinned (1.92.8, B-379)
+
+**Objective:** pin super-ux 0.69.1 (AT-17 "no devaluation in public text", the owner's rule of 2026-11-28, Fabric board
+request 976e4a2f) so `sshlg-skills update` installs it. **Done:** on branch `chore/pin-super-ux-0.69.1` the
+`skills/super-ux` gitlink moved from `e10cb7a` (0.68.0) to `ad65da1` (tag `v0.69.1`); `skills.json` version by hand and
+commit by `scripts/sync-member-pins.js --write`, `claude-plugin-pins.json` by `scripts/sync-claude-pins.js --write`
+(11 match), the README row, the CLI golden (`SSHLG_GOLDEN_WRITE=1 node test/cli_surface_golden_test.js`, 61 cases),
+`ctx-04.06.json` (`python3 test/audit_regressions/ctx-04.06.py --emit`), package 1.92.8, the CHANGELOG entry and the
+closed row B-379 (lease taken with `agent_sync.py acquire B-379`). **Checks run:** `python3 test/validate.py` exit 0 (PASS, 11 skills, 11 submodules); `npm test` exit 0 (176 suites, 3606 fixtures, all green); `node scripts/sync-member-pins.js --check` and `node scripts/sync-claude-pins.js --check` exit 0 (11 match); `python3 test/doc_refs.py` exit 0; `python3 test/check_pins.py` read super-ux "ok 0.68.0" before the move because npm still serves 0.68.0 (the member's publish run is blocked by the same billing lock).
+**Prerequisite:** hosted Actions do not start (the account is locked for billing), so the PR's `validate` cannot run;
+the local suite stands in for it, by the operator's order. **Next task:** after merge, `scripts/tag.sh v1.92.8 --push`
+(the release run fails on the billing lock, so npm keeps 1.92.7 until billing is restored and the run re-runs), then
+`env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update` from the merged checkout; then the B-368 task below.
+
+## Previous: 2026-11-28 B-368 second cut: `audit skills` reads Pi and Hermes too
+
+**Objective:** the previous entry's next step that does not wait on CI (a second Fabric board supervisor run for the
+refactor task, no person in the session). **Done:** Pi is read from its user roots and, with `--project` in a project Pi
+trusts, its project roots (`lib/pi.js` discovery and trust); Hermes from `<HERMES_HOME or ~/.hermes>/skills` walked as
+Hermes walks it, named by front matter, minus `skills.disabled` in its `config.yaml` (`hermesDisabled`). New rule: two
+different plain directories of one skill in one runner are a `duplicate` (only copies carrying `real` are compared, so
+Claude Code and Codex results are unchanged). [Second cut](evidence/specs/2026-11-26-st18-skills-audit-inventory.md#built-second-cut-pi-and-hermes-2026-11-28).
+**Decisions:** Hermes `external_dirs`, `create_dir`, plugin and project skills are not read and the runner's note says
+so (PS-1), rather than guessing their precedence. **Checks run:** `node test/skillsaudit_test.js` (32);
+`node bin/sshlg-skills.js audit skills --json` on the operator machine (claude-code, codex, pi, hermes read, none
+degraded; duplicate 8); the full `npm test` result is in the commit's receipt below. **Blocked (human gate, unchanged):**
+GitHub Actions is still locked over billing (run 46147269053 on `main`, 2026-11-28 12:58 UTC, not started); Fabric
+question da2f2e56. **Next task:** once the billing lock is lifted, mark PR #378 draft and ready again (one `validate`
+run) and squash-merge it when green; read the contract's answer to 1b589f2a (B-378, due 2026-12-03); B-364 when free
+disk is above 12 GB and no Codex process runs (14 GB free at 14:00 UTC today).
+
+## Previous: 2026-11-28 B-368 first cut: `audit skills` reads Claude Code and Codex, read-only
+
+**Objective:** the previous entry's next task (Fabric board supervisor run for the refactor task, no person in the
+session). **Done:** `npx sshlg-skills audit skills [--json] [--project <dir>] [--days 60] [--full]`: the pure decision
+module `lib/skillsaudit.js` (21 fixtures in `test/skillsaudit_test.js`, no `HOME`), the walker `lib/cli-audit.js`, the
+flag table entry, the usage line, README and the CLI golden. The `skills` array is the contract's `project-setup/1`
+item exactly (PR #365 head `6e7c5c5a` took the `runner` per hint and `maxItems: 16` this hub asked for). Codex is read
+from its plugin cache and `skills` folder, skipping plugins `config.toml` disables; on this machine it shows super-ux
+and sheleg-design behind their pins (8 stale, B-364). Hermes and Pi are named in `degraded` as not read. [Built section](evidence/specs/2026-11-26-st18-skills-audit-inventory.md#built-first-cut-2026-11-28).
+B-378: the contract answered 026a47d7 (reply de611df5): it has no skill digest algorithm and asks this hub to propose
+one; proposed as `skill-digest/1` (request 1b589f2a, due 2026-12-03, Fabric wait b0fb3e6f). **Decisions:** `expected` left out (no project manifest read here); `shadowed.other` names the hiding copy.
+**Checks run:** `node test/skillsaudit_test.js` (21), `test/cli_help_test.js` (78), `test/cli_surface_golden_test.js`
+(62, fixture re-recorded for the new usage line), `test/cli_unknown_flag_test.js` (52), `test/conflicts_test.js` (21);
+`node bin/sshlg-skills.js audit skills --json` on the operator machine (609 skills across Claude Code and Codex,
+parsed as JSON). The full suite is
+the PR's `validate` (this worktree has no materialized submodules; disk 9.8 GB free). **Blocked (human gate):** GitHub Actions started no job on PR #378 (run 46145255524, 2026-11-28 12:33 UTC: "your
+account is locked due to a billing issue"), and `main` requires `validate`; billing-blocked CI is not passing CI, so
+the PR is not merged. Asked of the owner as Fabric question da2f2e56 (payment, https://github.com/settings/billing).
+Instead the full `npm test` ran locally on this branch with submodules materialized: `PASS: 177 checks green
+(validate.py + 11 python + 134 node suites)`, exit 0, 3630 fixtures (DOCMAP ratchet moved 176/3606 to 177/3630).
+**Next task:** once the billing lock is lifted, mark PR #378 draft and ready again (one `validate` run under the
+nightly-CI policy) and squash-merge it when green; then Hermes and Pi in the audit (B-368, due
+2026-12-03); read the contract's answer to 1b589f2a (B-378); B-364 when free disk is above 12 GB.
+
+## Previous: 2026-11-27 B-368: the ST-18 shape answered to the contract
 
 **Objective:** Fabric's wait supervisor resumed this project for fabric-agent-contract's request 7a893a3d (thread
 1580e344, due 2026-12-02): do the DEC-0199 hint kinds suffice for ST-18, and what is the audit report called. **Done:**

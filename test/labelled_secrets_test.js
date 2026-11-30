@@ -704,10 +704,27 @@ it('B-250: an ascending run of 7 inside a 600-character token is noise, of 10 an
 it('B-250: a short documented example key keeps the substring rule', () => {
   assert.deepStrictEqual(labels(L.scanLabelled('AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY')), []);
 });
+// Fabric task 2783e720: base64url spells a placeholder word between two of its own letters
+// `-` and `_` (`…-fake_…`) about 3 times in 1,260,809 drawn tokens, and the boundary rule
+// above reads that as a placeholder by design (it keeps `REDACTED-` runs and `_example_`
+// silent). That residue is the accepted trade of B-250, not luck this fixture may hit: the
+// draw below skips such a token, as `randomValue` does, and the trade is asserted on its own.
 it('B-250: 2,000 random 600-character bearer tokens are all reported', () => {
   let missed = 0;
-  for (let i = 0; i < 2000; i += 1) if (!labels(L.scanLabelled(`Authorization: Bearer ${jwtOf(600)}`)).includes('Authorization')) missed += 1;
+  let skipped = 0;
+  for (let i = 0; i < 2000; i += 1) {
+    let t = jwtOf(600);
+    while (L.isPlaceholder(t)) { skipped += 1; t = jwtOf(600); }
+    if (!labels(L.scanLabelled(`Authorization: Bearer ${t}`)).includes('Authorization')) missed += 1;
+  }
   assert.strictEqual(missed, 0);
+  assert.ok(skipped <= 2, `the draw skipped ${skipped} of 2,000; the measured rate is about 1 in 400,000`);
+});
+it('B-250: the accepted trade, a word bounded by base64url letters in a long token stays silent (2783e720)', () => {
+  const t = jwtOf(600);
+  const planted = t.slice(0, 300) + '-fake_' + t.slice(306);
+  assert.strictEqual(planted.length, 600);
+  assert.ok(L.isPlaceholder(planted));
 });
 
 if (failures.length) {

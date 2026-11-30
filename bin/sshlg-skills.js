@@ -33,9 +33,10 @@ const { cmdConfig } = require('../lib/cli-config.js');
 const { runDomainsLocked } = require('../lib/cli-domains.js');
 const { cmdEnroll } = require('../lib/cli-enroll.js');
 const { cmdHooks } = require('../lib/cli-hooks.js');
+const { cmdAudit } = require('../lib/cli-audit.js');
 const { cmdHosts } = require('../lib/cli-hosts.js');
 const {
-  cmdAgents, cmdConflicts, cmdContext, cmdHumanizers, cmdInjectors, cmdList, cmdMaterialised,
+  cmdAgents, cmdConflicts, cmdContext, cmdDigest, cmdHumanizers, cmdInjectors, cmdList, cmdMaterialised,
   cmdPack, cmdSettings, cmdSignature, cmdToolkit
 } = require('../lib/cli-info.js');
 const {
@@ -144,6 +145,15 @@ Usage:
                                                       # duplicates; local MCP servers that do not answer
   npx sshlg-skills injectors                          # who else speaks at SessionStart
   npx sshlg-skills conflicts                          # installed skills on a router's ground
+  npx sshlg-skills audit skills [--json] [--project <dir>] [--days 60] [--full]
+                                                      # read-only: duplicate, shadowed, stale and
+                                                      # unused skills, with hints it never runs
+  npx sshlg-skills audit runner <id> [--json]         # does every family member load on one runner
+                                                      # (claude-code, codex, hermes, pi, kimi);
+                                                      # exit 0 loaded, 1 missing, 3 not read
+  npx sshlg-skills audit runner <id> --probes | --grade <answers.json>
+                                                      # trigger half: one probe per skill from its
+                                                      # own description; grade what the runner loaded
   npx sshlg-skills humanizers                         # anti-AI-writing skills this machine can reach
   npx sshlg-skills signature --used "<skill>[=what it did],…"
                                                       # report header + footer, links looked up
@@ -164,6 +174,8 @@ Usage:
   npx sshlg-skills pack [<name>] [--lane <id>] [--check]
                                                       # curated recommendations, measured here
   npx sshlg-skills materialised                       # routers this project says live in its tree
+  npx sshlg-skills digest [<member>] [--json]         # skill-digest/1 of each pinned member and its skills
+                                                      # (DEC-0204), read from the pins; no network
   npx sshlg-skills enroll [--root DIR] [--dry-run] [--json] [--surface public-web|app-text|internal]
                                                       # this repository's routes: SSHLG:PROJECT block in its
                                                       # CLAUDE.md/AGENTS.md, routers.json for existing material
@@ -293,11 +305,13 @@ function main(argv) {
   if (cmd === 'injectors') { cmdInjectors(); return 0; }
   if (cmd === 'context') return cmdContext(rest);
   if (cmd === 'conflicts') { cmdConflicts(); return 0; }
+  if (cmd === 'audit') return cmdAudit(rest);
   if (cmd === 'toolkit') { return cmdToolkit(argv) || 0; }
   if (cmd === 'visibility') return cmdVisibility(argv);
   if (cmd === 'domains') return runDomainsLocked(argv);
   if (cmd === 'pack' || cmd === 'packs') { return cmdPack(argv); }
   if (cmd === 'materialised' || cmd === 'materialized') { return cmdMaterialised(argv); }
+  if (cmd === 'digest') { return cmdDigest(argv); }
   if (cmd === 'enroll') { return cmdEnroll(argv); }
   if (cmd === 'signature') { return cmdSignature(argv); }
   if (cmd === 'humanizers') { return cmdHumanizers(argv); }
