@@ -1214,14 +1214,16 @@ npx sshlg-skills conflicts   # installed skills that land on ground a router own
 npx sshlg-skills audit skills [--json] [--project <dir>]
                              # read-only skills audit: duplicates, shadowed copies, installs
                              # behind their pin, skills no route reaches; prints hints, runs none.
-                             # Reads Claude Code, Codex, Pi and Hermes (Hermes: its profile folder,
-                             # minus skills.disabled); a part not read is named in the report
+                             # Reads Claude Code, Codex, Pi, Hermes (its profile folder, minus
+                             # skills.disabled) and Kimi Code (~/.kimi-code/skills or
+                             # $KIMI_CODE_HOME/skills, ~/.agents/skills; not its plugins); a part
+                             # not read is named in the report
 npx sshlg-skills audit runner <id> [--json]
                              # runner-check/1 (B-371): every family member's skills load on one
                              # runner (claude-code, codex, hermes, pi, kimi). Exit 0 loaded (or
                              # absent by design: a Codex session with an isolated CODEX_HOME),
-                             # 1 a member skill missing, 3 the runner not read (Kimi: no reader
-                             # yet; its ~/.agents/AGENTS.md state is reported). A copy behind its
+                             # 1 a member skill missing, 3 the runner not read (no profile here;
+                             # for Kimi its ~/.agents/AGENTS.md state is reported). A copy behind its
                              # pin is listed as stale, not red. The trigger half runs in the
                              # nightly runner matrix through the runner's model:
 npx sshlg-skills audit runner <id> --probes [--json]

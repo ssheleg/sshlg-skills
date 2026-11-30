@@ -8,7 +8,24 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 B-371 trigger half: `audit runner <id> --probes | --grade`
+## Current: 2026-11-30 B-371 Kimi Code reader: `audit runner kimi` reads its skills
+
+**Objective:** the same unattended run, the next task the entry below names. **Done:** on branch
+`feat/b371-kimi-reader`, the `audit skills` walker reads Kimi Code's skill roots the way Kimi Code 2.1.1's own source
+discovers them (`@moonshot-ai/kimi-code` `dist/main.mjs` `userRoots`, `projectRoots`): `<KIMI_CODE_HOME or
+~/.kimi-code>/skills` and `~/.agents/skills`, and with `--project`, `.kimi-code/skills` and `.agents/skills` at the
+Git root ([lib/cli-audit.js](../lib/cli-audit.js) `kimiCopies`). Plugins, `--skills-dir` and configured extra dirs are
+named as not read. `audit runner kimi` on this Mac: `loaded`, every member (was `not-read`); the routing block stays
+`foreign-symlink`. Found on the way (B-376): Kimi Code also reads its own `~/.kimi-code/AGENTS.md` before
+`~/.agents/AGENTS.md`, a possible Kimi-only target for the block. **Checks run:** `node test/runnercheck_test.js` (21
+checks, 4 new); `npm test` on the PR head, its exit code and SHA in the PR comment. **Open:** the matrix sending the
+probes through each runner's model and calling `audit runner` (SD-ADP-06, fabric-agent-adapter); B-376's Kimi-only
+target; B-364 (Codex app running, 13 GB free at 10:15 UTC), B-381 (human gate: npm 2FA), B-368, B-369 members after
+2026-12-03. **Next task:** B-376: decide and build the Kimi-only routing target (`~/.kimi-code/AGENTS.md`) in
+`lib/instruction-targets.js` with its backup path, three-run idempotence and fixtures; then a release carrying `audit
+runner` (B-373 candidate due 2026-12-08).
+
+## Previous: 2026-11-30 B-371 trigger half: `audit runner <id> --probes | --grade`
 
 **Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the next task the entry
 below names: the trigger half of B-371. **Done:** on branch `feat/b371-trigger-probes` from `main` `35c9919d`,
