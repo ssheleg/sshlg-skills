@@ -18,7 +18,7 @@ the space's side; one etalon per live `template-repo/1` repository, only on that
 with the intake's reason until studio-agent and fabric-agents-database agree a shape; the session combinations (runtimes
 x projects of the side x roles of the side's records), each a valid `rules select` combination. `npx sshlg-skills rules
 inventory` (`rules-inventory/1`, exit 0, 1 anything omitted or refused, 2 usage) writes nothing; 19 fixtures in
-`test/rulesinventory_test.js`; README, help, CLI golden. **Checks run:** full `npm test` on this Mac on the PR head,
+`test/rulesinventory_test.js`; README, help, CLI golden; DOCMAP 184 suites, 3842 fixtures. **Checks run:** full `npm test` on this Mac on the PR head,
 its exit code and SHA in the PR comment. **Open:** B-383's staged write protocol through `protect()`; B-364, B-381
 (human gate: npm 2FA, question e3f6084f), B-368, B-369 after 2026-12-03. **Next task:** B-383 staged write (C2 "Write
 protocol": per-view lock, generation test, staged view and sidecar, `render-receipt/1`, recovery by hash), then the
