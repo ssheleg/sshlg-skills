@@ -889,8 +889,20 @@ in that file's outbox under the event id `rules-render-<view>-<reason>-<opened a
 same failure on later runs adds nothing. The view's next `ok` render closes it, and so
 does the view leaving the inventory (`removed-from-inventory`). The outbox names the
 view, the reason and the snapshot, never a local path. An unreadable incidents file is
-left as it is and the run says `incidents: not updated`. Filing the outbox on the board
-is the next step of B-383 and is not built yet.
+left as it is and the run says `incidents: not updated`.
+
+```bash
+npx sshlg-skills rules incidents [--json]          # the open incidents and the outbox; writes nothing
+npx sshlg-skills rules incidents --file [--json]   # file the outbox on the Fabric board
+```
+
+`--file` starts Fabric's `fabric-mcp` from the current folder (`SSHLG_RULES_BOARD_CWD`
+names another; `SSHLG_RULES_FABRIC_MCP` another binary), files each outbox entry as a
+`ceo.task` request to the one Project `com.directory` lists for that capability, with
+the entry's event id as the idempotency key, and removes from the outbox only what the
+board took. None or two such Projects, a refusal or a board that cannot be reached
+leave the entries for the next `--file`, under the same keys. Exit 0 nothing waits, 1
+entries still wait, 2 a bad flag or an unreadable incidents file.
 
 ### Inspect an interrupted wait-rule change
 
