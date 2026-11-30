@@ -8,7 +8,20 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 B-383 C2: `rules render` writes each passed view as its file's block
+## Current: 2026-11-30 B-383 C2: the render's incidents
+
+**Objective:** the same unattended run (task cc24fc42), the next task the entry below names, after its full gate.
+**Done:** `rules render` (without `--check`) records incidents: [lib/rulesincidents.js](../lib/rulesincidents.js), pure,
+one per view and reason, opened at the first `failed` with one `ceo.task` in the outbox, closed at the view's next `ok`
+or its removal from the inventory; stored in `~/.local/state/rules/incidents.json` (mode 600) under its own lock.
+Fixtures: 10 in `test/rulesincidents_test.js`, 20 in `test/rulescheck_test.js`. Branch `agent/b383-incidents`, stacked
+on #404. **Checks run:** the changed suites and their neighbours (rulesincidents 10, rulescheck 20, ruleswrite 40,
+apply 21). **Open:** filing the outbox on the board (fabric-mcp over stdio), the PreToolUse hand-edit deny, the hub
+release (operator in the session); B-364, B-381 (human gate, question e3f6084f), B-368, B-369 after 2026-12-03.
+**Next task:** full `npm test` on this branch's head once #404 is merged and the branch rebased, merge, then the
+outbox's board filing.
+
+## Previous: 2026-11-30 B-383 C2: `rules render` writes each passed view as its file's block
 
 **Objective:** the same unattended run (task cc24fc42), the next task the entries below name: the render's write.
 **Done:** `npx sshlg-skills rules render` (without `--check`) checks the snapshot, then writes each `global-file` view

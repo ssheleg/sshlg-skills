@@ -882,6 +882,16 @@ next run, and a reader never takes a view whose generation differs from its side
 A shared file the owner edited while the render ran is never overwritten: the write stops
 `write-error` before its renames, and the next run renders against the new bytes.
 
+Each failure of a view is an incident, recorded in `~/.local/state/rules/incidents.json`
+(`rules-incidents/1`, mode 600) by `rules render` without `--check`. One view and one
+reason open one incident at their first failure, with one `ceo.task` for the Fabric CEO
+in that file's outbox under the event id `rules-render-<view>-<reason>-<opened at>`; the
+same failure on later runs adds nothing. The view's next `ok` render closes it, and so
+does the view leaving the inventory (`removed-from-inventory`). The outbox names the
+view, the reason and the snapshot, never a local path. An unreadable incidents file is
+left as it is and the run says `incidents: not updated`. Filing the outbox on the board
+is the next step of B-383 and is not built yet.
+
 ### Inspect an interrupted wait-rule change
 
 A backup referenced by an unfinished wait-rule operation stays protected from
