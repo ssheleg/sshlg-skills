@@ -8,7 +8,24 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 task-pipeline 1.120.0 pinned (1.92.9, B-380)
+## Current: 2026-11-30 B-368 and B-378 merged on local checks (PR #378, #379)
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 after the 08:00 UTC recheck of the billing lock (no
+person in the session). **Done:** hosted Actions are still locked (scheduled `validate` 46345273196, 2026-11-30 03:09
+UTC, "account is locked due to a billing issue"), and `main` `96b8f999` (#381) added the rule
+[Merging while hosted CI is unavailable](../CONTRIBUTING.md#merging-while-hosted-ci-is-unavailable): local checks on
+the PR head, recorded in the PR, merge pinned with `--match-head-commit`. This supersedes the 2026-11-28 decision
+below to wait for hosted `validate`. PR #378 (B-368, `audit skills`): `origin/main` merged in (HANDOFF and backlog
+conflicts), `npm test` exit 0 on head `3a269f3d` (177 suites, 3641 fixtures), squash-merged as `a1fb7a6c`. PR #379
+(B-378, `digest`): `origin/main` `a1fb7a6c` merged in (DOCMAP, HANDOFF, backlog and CLI golden conflicts; golden
+re-recorded), DOCMAP's ratchet set to the sum of both PRs' additions (178 suites, 3711 fixtures); its `npm test` and
+head SHA are in the PR comment. **Open:** `audit skills` cites the pin digest in a `stale` hint (B-368/B-378 last
+part); B-364 (no Codex process, disk above 12 GB: 16 GB free now, Codex app-server running); B-375 (task-pipeline's
+answer to 83d4356c); B-381 (npm publish waits on the owner's sign-in or the GitLab lane). **Next task:** in a worktree
+from merged `main`, add the pin digest to `audit skills` stale hints with fixtures, then a release PR for 1.93.0
+(`audit skills`, `digest`) through the same local-check route; tag with `scripts/tag.sh`.
+
+## Previous: 2026-11-30 task-pipeline 1.120.0 pinned (1.92.9, B-380)
 
 **Objective:** pin task-pipeline 1.120.0 (the cycle guard, W-1 to W-13 in code; one run ledger per run) so
 `sshlg-skills update` installs it on the MacBook and the Mac Studio without hosted Actions and without npm. **Done:**
@@ -25,6 +42,32 @@ locked for billing, so the tag's release run cannot publish; npm keeps `sshlg-sk
 `scripts/tag.sh v1.92.9 --push`, then `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update` from a clean checkout of
 merged main on each host and a readback of `~/.claude/plugins/cache/task-pipeline/task-pipeline/`; then the B-368 task
 below.
+
+## Previous: 2026-11-28 B-378: skill-digest/1 from the pins, with Claude Code's runtime state excluded
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 twice today. The first run ported the contract's
+DEC-0204 `skill-digest/1` (reply 0e28c9f1, vectors at `bcd30b99`) and found that the folder route over Claude Code's
+plugin cache never equals the pin: Claude Code writes `.in_use/<pid>` into every used plugin version, skill scripts
+leave `__pycache__/*.pyc`, and a version marked for removal carries `.orphaned_at` (request 6418d31f, thread
+5ab6b6a2). The second run took the contract's answer. **Done:**
+[lib/skilldigest.js](../lib/skilldigest.js) ports `src/skill-digest.ts` at fabric-agent-contract `711929e2`
+(DEC-0206, reply 93a0a793): any `__pycache__` segment for both kinds, and at a plugin's root only the `.in_use` folder
+and the `.orphaned_at` file, are excluded; a host-specific list was refused by the contract. `npx sshlg-skills digest
+[<member>] [--json]` prints the plugin and per-skill digests from [claude-plugin-pins.json](../claude-plugin-pins.json).
+[test/skilldigest_test.js](../test/skilldigest_test.js) runs the 37 vendored vectors
+([test/fixtures/contract/skill-digest.json](../test/fixtures/contract/skill-digest.json), unchanged from `711929e2`)
+through both routes, plus a fixture that adds Claude Code's state to an installed copy and reads the printed digest.
+Measured on this Mac: all 11 members in the default home's Claude Code cache give the pinned digest by the folder route
+(make-skill, agent-sync and task-pipeline did not before). Branch `feat/b378-skill-digest` (PR #379), main 1.92.8
+merged into it. **Decision:** PR #378 and #379 still wait for hosted `validate`: "missing or billing-locked CI is not
+passing CI" (the operator's machine rules), and no recorded operator order lets the local suite stand in for these two
+PRs (the 1.92.8 entry below cites one for its own PR without a source). **Not done:** GitHub Actions is billing-locked
+(run 46167064201, 2026-11-28 16:47 UTC, "account is locked due to a billing issue"); B-364 waits for free disk above
+12 GB (read 11 GB). **Checks run:** `node test/skilldigest_test.js` (67 checks); `python3 test/validate.py` exit 0 (11 skills, 11 submodules, materialized at their pins); `npm test` with main 1.92.8 merged: every one of 177 suites green, the run failing only on DOCMAP's stated ratchet (176 suites, 3606 fixtures) against the measured 177 and 3676, so the ratchet was raised to the measured figures and `npm test` re-run: exit 0, `PASS: 177 checks green (validate.py + 11 python + 134 node suites)`, 3676 fixtures; the folder route over the 11 installed plugin caches against `memberDigests` of the pins (11 match). **Next task:** when the billing lock lifts, merge PR #378
+(B-368) first, then merge main into this branch (both touch the usage block, `lib/cli-flags.js` and the CLI golden:
+regenerate it with `SSHLG_GOLDEN_WRITE=1 node test/cli_surface_golden_test.js`), full `npm test`, raise DOCMAP's
+ratchet, merge; then let `audit skills` add the pin digest to a `stale` hint's evidence. The B-368 entries of
+2026-11-28 live on `feat/b368-audit-skills` until that PR merges.
 
 ## Previous: 2026-11-28 super-ux 0.69.1 pinned (1.92.8, B-379)
 
