@@ -142,8 +142,23 @@ nested copy of itself (`avoid-ai-writing`, `computer-use`, `docx`, `llm-wiki`, `
 `~/.hermes/skills/avoid-ai-writing/plugins/avoid-ai-writing/skills/avoid-ai-writing`). The audit names them; it
 removes nothing.
 
+## Built: the pin digest in a stale finding (2026-11-30)
+
+B-378 printed the pins' `skill-digest/1` values (`npx sshlg-skills digest`); this cut lets a
+`stale` finding cite them. The hint keeps the contract's closed item (`kind`, `latest`,
+`runner`); the digests sit beside it in the finding's evidence as `pinned`, one entry per
+runner: `plugin`, `version` (the pin), `installed`, `pluginDigest`, `skillDigest`. The walker
+([lib/cli-audit.js](../../../lib/cli-audit.js) `collect`) reads them from
+[claude-plugin-pins.json](../../../claude-plugin-pins.json) through `memberDigests`, so they are
+the values `digest` prints; unreadable pins or a value that is not `sha256:` plus 64 hex give
+`null`, never a guessed digest. The text report prints a `pin:` line under the finding.
+Fixtures: 8 in [test/skillsaudit_test.js](../../../test/skillsaudit_test.js) (40 in the suite),
+one of them comparing `collect` with `memberDigests` over the real pins. Measured on this Mac
+(2026-11-30): Codex's super-ux 0.67.1 copies (B-364) report `pin: super-ux 0.69.1 [codex]` with
+the same skill and plugin digests `npx sshlg-skills digest super-ux` prints.
+
 ## Next
 
 1. Done early (2026-11-27, section above); re-read PR #365 when it merges (planned 2026-12-03) for the `runner` answer.
-2. Done 2026-11-28 for Claude Code and Codex, then for Pi and Hermes (sections above). Next: `--out <file>` if the harness asks for one; the digest once B-378 lands; Hermes `external_dirs`, `create_dir`, plugin and project skills if the harness needs them (named in the runner note until then).
+2. Done 2026-11-28 for Claude Code and Codex, then for Pi and Hermes (sections above). Next: `--out <file>` if the harness asks for one; the digest done 2026-11-30 (section above); Hermes `external_dirs`, `create_dir`, plugin and project skills if the harness needs them (named in the runner note until then).
 3. Hosts: Claude Code, Codex, Hermes, Pi; others deferred past 1.0 as the row says.
