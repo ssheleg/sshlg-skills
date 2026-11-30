@@ -13,10 +13,12 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 **Objective:** the same unattended run (task cc24fc42), the next task the entry below names: land PR #394.
 **Done:** `main` (with 1.95.0 and B-393) merged into `feat/b383-rule-records`; `lib/rulerecords.js` (the strict YAML
 subset, `rule/1` and `home.yaml` guards, 31 fixtures) and `npx sshlg-skills rules export --home <path> [--json]`
-(`lib/rules-export.js`, 8 fixtures), README, help and CLI golden; DOCMAP 182 suites, 3800 fixtures. **Checks run:**
-`npm test` on the PR head, its exit code and SHA in the PR comment. **Open:** B-394 (Claude Code's PROTOCOL region
-stale after `update`), B-383 C2 and the staged write, B-364, B-381 (human gate: npm 2FA), B-368, B-369 after
-2026-12-03. **Next task:** B-394, then B-383 C2 (inventory and selection).
+(`lib/rules-export.js`, 8 fixtures), README, help and CLI golden; DOCMAP 182 suites, 3802 fixtures. B-394 landed first as PR #397 (`ea5d860b`, the
+1.55.x refusal paragraph joins the PROTOCOL region's known lines; Studio `npm test` exit 0 on `a09d5497`, 180 suites,
+3762 fixtures). **Checks run:** `npm test` on the PR head on the Mac Studio clone (hosted Actions locked for
+billing), its exit code and SHA in the PR comment. **Open:** B-383 C2 and the staged write, B-364, B-381 (human gate:
+npm 2FA, question e3f6084f), B-368, B-369 after 2026-12-03. **Next task:** release 1.95.1 (B-394 and B-383's first
+part) and update this Mac, so `~/.claude/CLAUDE.md` gets the feedback line; then B-383 C2 (inventory and selection).
 
 ## Previous: 2026-11-30 B-381 npm publish without GitHub: four tags verified, waiting on an npm token that bypasses 2FA
 
