@@ -10,6 +10,8 @@
   reason per glob in `.cyrillic-allow` for dated records and router input fixtures.
 - Backlog: the module 2 rows of the reliability program (B-383 to B-391), the feedback row (B-392) and B-393 (`blocks
   install --agent claude` in a Switchboard isolated home) land from stranded PRs #375 and #377 (PR #392).
+- `test/runtime_recovery_test.js` gives its launcher calls 60 s instead of 15: on a machine at load average 60 one call
+  took longer and the suite failed while the code was correct (Fabric task ec2f32be).
 - Distribution: as for 1.94.0, an npm publish needs the owner's 2FA web approval (B-381), so hosts take this release
   from the tagged checkout with `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update`.
 
