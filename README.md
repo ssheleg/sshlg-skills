@@ -1216,6 +1216,14 @@ npx sshlg-skills audit skills [--json] [--project <dir>]
                              # behind their pin, skills no route reaches; prints hints, runs none.
                              # Reads Claude Code, Codex, Pi and Hermes (Hermes: its profile folder,
                              # minus skills.disabled); a part not read is named in the report
+npx sshlg-skills audit runner <id> [--json]
+                             # runner-check/1 (B-371): every family member's skills load on one
+                             # runner (claude-code, codex, hermes, pi, kimi). Exit 0 loaded (or
+                             # absent by design: a Codex session with an isolated CODEX_HOME),
+                             # 1 a member skill missing, 3 the runner not read (Kimi: no reader
+                             # yet; its ~/.agents/AGENTS.md state is reported). A copy behind its
+                             # pin is listed as stale, not red. The trigger half runs in the
+                             # nightly runner matrix through the runner's model
 npx sshlg-skills toolkit     # every skill this machine can reach; the family is a fraction of it
 npx sshlg-skills pack        # curated recommendations, measured against this machine
 npx sshlg-skills humanizers  # anti-AI-writing skills this machine can reach, and the

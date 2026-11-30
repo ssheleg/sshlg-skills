@@ -8,7 +8,27 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-11-30 B-369 first step: the family's report write points
+## Current: 2026-11-30 B-371 load half: `audit runner <id>`
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session) at the next task the entry
+below names: B-371, the per-runner load and trigger check runnable from the matrix. **Done:** on branch
+`feat/b371-runner-check` from `main` `d5374a71`, `npx sshlg-skills audit runner <id> [--json]` (`runner-check/1`,
+[lib/runnercheck.js](../lib/runnercheck.js), wired in [lib/cli-audit.js](../lib/cli-audit.js)): every member's
+`skillNames` against the copies the `audit skills` walker reads for that runner; exit 0 `loaded` (or `absent-by-design`
+for a Codex session with an isolated `CODEX_HOME`), 1 `missing`, 3 `not-read`. Help text, README and the CLI golden
+follow. On this Mac: claude-code, hermes and pi `loaded`; codex `missing` telegram-dev and xr-dev, with super-ux,
+task-pipeline and sheleg-design behind their pins (B-364); kimi `not-read` (no reader yet; its `~/.agents/AGENTS.md`
+is a foreign symlink, B-376). **Checks run:** `node test/runnercheck_test.js` (17 checks); `npm test` on the PR head,
+its exit code and SHA in the PR comment. **Open:** the trigger half (each member's trigger sentence through the
+runner's model, run by the matrix); a Kimi skills reader; B-364, B-375, B-381 (human gate: npm 2FA), B-368, B-369
+members after 2026-12-03. **Decision:** the matrix's invocation shape could not be asked: the board refused both a new
+thread to fabric-agent-adapter and a message on the iteration thread 93e9c6d3 (`not_authorized`: ssheleg and
+PassionCode.ai are kept apart). The interface the matrix reads is therefore this command's exit code and `--json`, as
+the README states. **Next task:** the trigger half without waiting: `audit runner <id> --probes` prints one probe per
+member (a trigger phrase from its own `SKILL.md` description) and `--grade <answers.json>` grades which skill each
+answer loaded; then a Kimi skills reader.
+
+## Previous: 2026-11-30 B-369 first step: the family's report write points
 
 **Objective:** Fabric's board supervisor resumed task cc24fc42 (no person in the session); the entry below left B-369 or
 B-371 by the board's order, and B-369's first step is dated today. **Done:** on branch `docs/b369-report-points` from
