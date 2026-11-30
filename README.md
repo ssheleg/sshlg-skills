@@ -816,6 +816,23 @@ parser knows one, and the reasons), 2 on usage or a missing or malformed `home.y
 It writes nothing; `retired.yaml` and `gold/` hold other schemas and are named as not
 read.
 
+Which of those rules one session loads, and how each reaches it, is the effective
+selection (module 2, C2):
+
+```bash
+npx sshlg-skills rules select --home <path> --side personal --runtime claude \
+  --machine macbook --space sshlg [--project <p>] [--role <r>] [--org-space] [--json]
+```
+
+It keeps the `active` records whose every scope dimension holds the session's value (an
+empty list means all; a `projects` or `roles` list never matches a session without
+one), drops a record another selected record validly narrows (same topic, strictly
+smaller scope), and names each record's route: the global file, the owner's pinned
+section, a path-scoped `~/.claude/rules/<project>.md` or Codex's prompt hook in an
+organisation space, the role's etalon, or the topic hook. A home on another side is
+refused. Exit 0 when every selected record has a route, 1 when one is `undeliverable`
+or the home holds a refused record, 2 on usage or an unreadable home. It writes nothing.
+
 ### Inspect an interrupted wait-rule change
 
 A backup referenced by an unfinished wait-rule operation stays protected from
