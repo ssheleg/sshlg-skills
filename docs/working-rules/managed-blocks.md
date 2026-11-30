@@ -21,7 +21,13 @@ is `lib/blocks.js` (reading) and `lib/blockwriter.js` (writing); the tests are
 rule file per block, so there is no shared file to manage. A host directory that is a
 symlink (a dotfiles checkout) is read and written through; the link stays a link. The
 instruction file itself must be a regular file, never a link. A host directory that is a
-link to nothing is refused as `HOST_ABSENT` and says so.
+link to nothing is refused as `HOST_ABSENT` and says so. One link is followed (B-393): when
+the host's variable names a profile home (a Switchboard isolated home sets
+`CLAUDE_CONFIG_DIR`) and that home's instruction file is a link to the default home's file
+(`${CLAUDE_CONFIG_DIR}/CLAUDE.md` to `~/.claude/CLAUDE.md`), the writer targets the default
+file itself, as a run without the variable would; the preview warns, and the journal record
+names both paths (`target.linkedFrom`). A link to any other file, or to nothing, is refused
+as `TARGET_LINKED` with the remedy (`env -u CLAUDE_CONFIG_DIR`).
 
 ## The fence
 
