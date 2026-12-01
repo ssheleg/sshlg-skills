@@ -857,12 +857,30 @@ source read, 1 otherwise, 2 on usage. It writes nothing. A viewed file also read
 coherence: `coherent` when the generation id in its header equals its sidecar's
 (`<view>.rules.json`), `incoherent` otherwise, `absent` before the first render.
 
-A view is written by the C2 write protocol in `lib/ruleswrite.js` (the render that drives
-it is the next part of module 2): under `<view>.lock`, a generation test per home, the
+The render checks a snapshot, every home's commit taken together, then writes:
+
+```bash
+npx sshlg-skills rules render --check --machine macbook --space sshlg [inventory flags] [--json]
+npx sshlg-skills rules render --machine macbook --space sshlg [inventory flags] [--json]
+```
+
+`--check` fails a view on overflow (over 200 lines, or bytes / 3.5 over 6,000 tokens),
+a conflict, an undeliverable record or an unreadable source (exit 3), names a view whose
+bytes differ from its sidecar (exit 1), and writes only the check receipt
+`~/.local/state/rules/checked/<snapshot id>` when nothing failed. Without `--check`,
+each `global-file` view that passed is written as the block `SSHLG:RULES:VIEW` of its
+file (`~/.claude/CLAUDE.md` and the other global files): only that block's span is
+replaced, or the block is appended, and every byte outside it stays as it was. A failed
+view keeps its last render while the others proceed; exit 0 every view written or
+already current, 1 a hand edit found and repaired, 3 a view failed its check or write.
+
+A view is written by the C2 write protocol in `lib/ruleswrite.js`: under `<view>.lock`, a generation test per home, the
 old view backed up through `protect()`, `<view>.new` and its sidecar staged with fsync,
 a `render-receipt/1` receipt `pending` under `~/.local/state/rules/receipts/`, the two
 renames, then `ok`. A run killed at any step is finished or abandoned by hash at the
 next run, and a reader never takes a view whose generation differs from its sidecar's.
+A shared file the owner edited while the render ran is never overwritten: the write stops
+`write-error` before its renames, and the next run renders against the new bytes.
 
 ### Inspect an interrupted wait-rule change
 
