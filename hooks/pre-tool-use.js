@@ -363,8 +363,8 @@ process.stdin.on('end', () => {
         const text = typeof file === 'string' && path.isAbsolute(file) && fs.existsSync(file) && fs.statSync(file).size < 4 * 1024 * 1024
           ? fs.readFileSync(file, 'utf8') : null;
         if (text && text.includes('SSHLG:RULES:VIEW:BEGIN')) {
-          const why = require(path.join(LIB, 'rulesdeny.js')).decide(data, text, file);
-          if (why) { say('deny', why); return process.exit(0); }
+          const viewDeny = require(path.join(LIB, 'rulesdeny.js')).decide(data, text, file);
+          if (viewDeny) { say('deny', viewDeny); return process.exit(0); }
         }
       } catch (e) { /* an unreadable file or payload passes silently: hooks never break a session */ }
     }
