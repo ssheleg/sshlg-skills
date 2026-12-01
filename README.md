@@ -882,6 +882,34 @@ next run, and a reader never takes a view whose generation differs from its side
 A shared file the owner edited while the render ran is never overwritten: the write stops
 `write-error` before its renames, and the next run renders against the new bytes.
 
+Each failure of a view is an incident, recorded in `~/.local/state/rules/incidents.json`
+(`rules-incidents/1`, mode 600) by `rules render` without `--check`. One view and one
+reason open one incident at their first failure, with one `ceo.task` for the Fabric CEO
+in that file's outbox under the event id `rules-render-<view>-<reason>-<opened at>`; the
+same failure on later runs adds nothing. The view's next `ok` render closes it, and so
+does the view leaving the inventory (`removed-from-inventory`). The outbox names the
+view, the reason and the snapshot, never a local path. An unreadable incidents file is
+left as it is and the run says `incidents: not updated`.
+
+```bash
+npx sshlg-skills rules incidents [--json]          # the open incidents and the outbox; writes nothing
+npx sshlg-skills rules incidents --file [--json]   # file the outbox on the Fabric board
+```
+
+`--file` starts Fabric's `fabric-mcp` from the current folder (`SSHLG_RULES_BOARD_CWD`
+names another; `SSHLG_RULES_FABRIC_MCP` another binary), files each outbox entry as a
+`ceo.task` request to the one Project `com.directory` lists for that capability, with
+the entry's event id as the idempotency key, and removes from the outbox only what the
+board took. None or two such Projects, a refusal or a board that cannot be reached
+leave the entries for the next `--file`, under the same keys. Exit 0 nothing waits, 1
+entries still wait, 2 a bad flag or an unreadable incidents file.
+
+The block is not edited by hand. The `PreToolUse` hook refuses an `Edit`, `MultiEdit` or
+`Write` that touches the `SSHLG:RULES:VIEW` span of a file and names the remedy (change
+the record in its home, commit, `rules render`); an edit elsewhere in the same file
+passes, and so does a `Write` that keeps the block byte for byte. A shell write is not
+judged by the hook: `render --check` names it (exit 1) and the next render repairs it.
+
 ### Inspect an interrupted wait-rule change
 
 A backup referenced by an unfinished wait-rule operation stays protected from

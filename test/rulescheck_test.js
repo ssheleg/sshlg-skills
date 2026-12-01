@@ -292,6 +292,56 @@ it('cli render: a hand edit in the block exits 1 and is repaired; a conflict exi
   assert.strictEqual(fs.readFileSync(view, 'utf8'), good, 'a failed view must keep its last render');
 });
 
+it('cli render: a failed view opens one incident with one ceo.task, a repeat adds none, the next ok closes it; --check records none', (dir) => {
+  const h = gitHome(dir, [record(1)]);
+  const view = path.join(dir, '.claude', 'CLAUDE.md');
+  fs.mkdirSync(path.dirname(view));
+  fs.writeFileSync(view, '# Owner\n');
+  const file = path.join(dir, '.local', 'state', 'rules', 'incidents.json');
+  assert.strictEqual(launch(dir, h, [], []).status, 0);
+  fs.writeFileSync(path.join(h, `${record(2).id}.yaml`), R.dump(record(2, { topic: 'test.r1', values: { n: 9 } })));
+  git(h, 'add', '.');
+  git(h, 'commit', '-q', '-m', 'conflict');
+  const checkOnly = launch(dir, h);
+  assert.strictEqual(checkOnly.status, 3);
+  const before = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).open.length : 0;
+  assert.strictEqual(before, 0, '`render --check` must not open an incident');
+  const bad = launch(dir, h, [], []);
+  assert.strictEqual(bad.status, 3, bad.stdout);
+  assert.match(bad.stdout, /incident opened: macbook:sshlg:global-file:claude conflict/);
+  let st = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.strictEqual(st.schema, 'rules-incidents/1');
+  assert.strictEqual(st.open.length, 1);
+  assert.strictEqual(st.outbox.length, 1);
+  assert.strictEqual(st.outbox[0].capability, 'ceo.task');
+  assert.strictEqual(fs.statSync(file).mode & 0o777, 0o600);
+  const again = launch(dir, h, [], []);
+  assert.strictEqual(again.status, 3);
+  assert.doesNotMatch(again.stdout, /incident opened/);
+  st = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.strictEqual(st.outbox.length, 1, 'a repeated failure filed a second task');
+  git(h, 'rm', '-q', `${record(2).id}.yaml`);
+  git(h, 'commit', '-q', '-m', 'fix');
+  const fixed = launch(dir, h, [], []);
+  assert.strictEqual(fixed.status, 0, fixed.stdout);
+  assert.match(fixed.stdout, /incident closed: macbook:sshlg:global-file:claude conflict \(ok\)/);
+  st = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.strictEqual(st.open.length, 0);
+  assert.strictEqual(st.closed.length, 1);
+  assert.ok(!fs.existsSync(`${file}.lock`), 'the incidents lock was left behind');
+});
+it('cli render: an unreadable incidents file is left as it is and named', (dir) => {
+  const h = gitHome(dir, [record(1)]);
+  const file = path.join(dir, '.local', 'state', 'rules', 'incidents.json');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, '{ not json');
+  fs.mkdirSync(path.join(dir, '.claude'));
+  const r = launch(dir, h, [], []);
+  assert.strictEqual(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /incidents: not updated \(incidents.json unreadable\)/);
+  assert.strictEqual(fs.readFileSync(file, 'utf8'), '{ not json');
+});
+
 fs.rmSync(tmp, { recursive: true, force: true });
 if (failures.length) {
   console.error(`FAIL: rules check, ${failures.length} of ${checks}`);

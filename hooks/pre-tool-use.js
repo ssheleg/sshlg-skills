@@ -352,6 +352,23 @@ process.stdin.on('end', () => {
     //    ~/.claude/CLAUDE.md took a backup copy and said "copy taken before the write"
     //    (found measuring B-236). A payload with no tool name keeps the old path.
     if (READ_ONLY.has(data.tool_name)) return process.exit(0);
+
+    // 2c. B-383: a rendered rule view's block is not edited by hand. The file is read
+    //     only for Edit, MultiEdit and Write, and the decider loads only when the file
+    //     holds the block, so an ordinary edit pays one small read.
+    if (data.tool_name === 'Edit' || data.tool_name === 'MultiEdit' || data.tool_name === 'Write') {
+      try {
+        const f = data.tool_input && data.tool_input.file_path;
+        const file = typeof f === 'string' && f.startsWith('~/') ? path.join(home, f.slice(2)) : f;
+        const text = typeof file === 'string' && path.isAbsolute(file) && fs.existsSync(file) && fs.statSync(file).size < 4 * 1024 * 1024
+          ? fs.readFileSync(file, 'utf8') : null;
+        if (text && text.includes('SSHLG:RULES:VIEW:BEGIN')) {
+          const viewDeny = require(path.join(LIB, 'rulesdeny.js')).decide(data, text, file);
+          if (viewDeny) { say('deny', viewDeny); return process.exit(0); }
+        }
+      } catch (e) { /* an unreadable file or payload passes silently: hooks never break a session */ }
+    }
+
     const guard = require(path.join(LIB, 'guard.js'));
     const target = guard.decide(data, home, process.env);
     if (!target) return routeGate(data, home);
