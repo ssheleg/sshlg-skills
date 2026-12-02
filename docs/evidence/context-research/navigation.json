@@ -17,7 +17,8 @@
       "path": "docs/HANDOFF-2026-11-11-archive.md",
       "source_path": "docs/HANDOFF.md",
       "source_commit": "16e1a555778a671a167d03aee01bb54e3cf6c24f",
-      "sha256": "f24c4128c3626733bcd86a05b45691bac7aef4db385d422e4e73236a89477206"
+      "sha256": "6dd48447bb33001c27a9c3324987d29566d1811a86730c31e4adfdb198c2073b",
+      "redacted": "2026-12-02: project names neutralised for isolation; content otherwise as frozen"
     }
   ]
 }

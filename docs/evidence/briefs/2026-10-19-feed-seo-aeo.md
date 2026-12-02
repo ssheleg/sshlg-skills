@@ -9,7 +9,7 @@ Study the feed for three months, read every post, classify, separate what is use
 for our skills from what is not, with emphasis on mobile development, SEO, AEO,
 marketing and interesting tools. Then read research-agent's SEO and traffic research
 and, from it, work out a detailed strategy for improving the SEO/AEO skill: a quality
-audit, sites and landing pages built right for SEO/AEO from the start, and Copylot set
+audit, sites and landing pages built right for SEO/AEO from the start, and the copy agent set
 up correctly. After the skills are updated, set up every project that works with
 texts and layouts with the base skills, so this is applied everywhere. Write the plan
 and move along it.
@@ -26,7 +26,7 @@ and move along it.
 | research-agent MCP `research.tasks.list` | the daily web-growth task is `paused` in the service; the worker in the growth-reports checkout runs it |
 | `skills/seo-aeo-audit` | 0.26.4, ten tracks, 25 references; earlier channel correction `docs/evidence/channel-digest-20261009` |
 | Routing block, `~/.claude/CLAUDE.md` | "seo-llmo is a standing rule in no pack": the design-time rule has no home skill |
-| `copylot-agent` | the Tone-of-Voice writing service (MCP `copylot.*`) |
+| `the copy agent` | the Tone-of-Voice writing service (MCP `the copy agent.*`) |
 | `docs/evidence/retro.md` | standing instructions read in full; #4, #8, #11 bind this run's measurements |
 | `docs/evidence/backlog.md` | 28 open rows; `verification.md` 91 rows at `never` |
 | Wiki, code graph | wiki present (`~/.obsidian-wiki/config`); `graphify-out/` present in hub and member |
@@ -44,7 +44,7 @@ The operator's rule of 2026-10-17 is to decide as the operator would and record 
    (mobile, SEO/AEO, marketing, tools), each record marking whether an earlier wave
    already decided it. DealPad funding announcements (686) are classified mechanically
    as `noise_offtopic`: they carry no skill action.
-3. **"к пилоту" means Copylot.** Copylot is the estate's text-writing service with
+3. **"к пилоту" means the copy agent.** the copy agent is the estate's text-writing service with
    saved voices and rule checks; the request is about texts. Recorded as an
    interpretation; if the operator meant another tool the REQ row is re-pointed, not
    dropped.
@@ -55,8 +55,8 @@ The operator's rule of 2026-10-17 is to decide as the operator would and record 
    synthesis and inventory (both running now), and written into the plan.
 6. **Releases** are the agent's (operator, 2026-10-11): member PR, read checks, tag,
    watch the release, pin in the umbrella, update local installs.
-7. **Product separation.** PrivatePhoneBot / sms-activate.app and the Appvillis
-   products are rolled out separately, with no shared data, text or links.
+7. **Product separation.** Separate businesses' products are rolled out separately, with no shared data, text or
+   links.
 
 ## REQ table
 
@@ -65,11 +65,11 @@ The operator's rule of 2026-10-17 is to decide as the operator would and record 
 | R1 | Every post of the export classified (category, usefulness, target skill, action, prior decision) | `classification/*.jsonl` union = 2900 unique ids, script output in the report |
 | R2 | Report: useful vs not useful per skill, focus mobile / SEO / AEO / marketing / tools | report README with `report:` header, `reports.py check` exit 0 |
 | R3 | Status of every earlier application decision (landed / not / superseded) | `synthesis/prior-decisions-status.md` with commit or file:line per row |
-| R4 | SEO research digest and strategy (audit quality, build-time, landings, Copylot) | `synthesis/seo-research-digest.md`, `synthesis/seo-aeo-gap-analysis.md` |
+| R4 | SEO research digest and strategy (audit quality, build-time, landings, the copy agent) | `synthesis/seo-research-digest.md`, `synthesis/seo-aeo-gap-analysis.md` |
 | R5 | seo-aeo-audit: audit quality upgraded with verified findings | member tests green, released tag, umbrella pin, installed bytes |
 | R6 | Build-time mode: new sites and landings built right for SEO/AEO from the start, with a home skill | shipped doctrine + test that the route resolves; routing block no longer says "no pack" |
 | R7 | One landing-page checklist shared by copywriting, sheleg-design and seo-aeo-audit, one home | DOCMAP single home, cross-references resolve (`doc_refs.py`) |
-| R8 | Copylot configured for SEO/AEO texts | Copylot change with its own test; `copylot.check` run on a sample |
+| R8 | the copy agent configured for SEO/AEO texts | the copy agent change with its own test; `the copy agent.check` run on a sample |
 | R9 | Other skills updated from the feed (mobile, copy, Telegram, make-skill security, agent tools) | per-target diff and gate output |
 | R10 | Every active text/layout project set up with the base skills | inventory + per-project commits + `npx sshlg-skills materialised` / setup check |
 | R11 | research-agent seo pack sources adjusted from the evidence | pack diff in research-agent |

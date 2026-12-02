@@ -22,8 +22,8 @@ the brand agent write a large announcement for LinkedIn and Telegram in Russian 
   with a paired evaluation, +1 in both pairs and no regression.
 - passioncode board request `c33f4d8b`: `backup` with nothing to archive exits 0 (B-335, closed);
   `schedule` without a graphical login is B-334; answered on thread `b8d56e6f`.
-- Asked sshlg-analytics-agent for the `actor` event properties (thread `63189199`, B-333) and
-  sshlg-brand-agent for the announcement, the operator's words relayed verbatim (thread `6e5f9fb8`).
+- Asked an analytics project-agent for the `actor` event properties (thread `63189199`, B-333) and
+  the brand agent for the announcement, the operator's words relayed verbatim (thread `6e5f9fb8`).
 - Branch `feat/ai-native-1109-pins`: the three pins, `PENDING` emptied, the rewording, the pilot, the
   two fixes, CHANGELOG 1.87.0, the release card
   [`2026-11-09-v1870-release-impact.md`](evidence/specs/2026-11-09-v1870-release-impact.md).
@@ -50,7 +50,7 @@ flags, the argv probe recipe, the enroll `internal` profile), B-334 (`schedule` 
 login, promised to passioncode by 2026-11-16).
 
 **Waits:**
-- B-333: sshlg-analytics-agent's answer on thread `63189199` (none by 2026-11-10 22:15 UTC).
+- B-333: an analytics project-agent's answer on thread `63189199` (none by 2026-11-10 22:15 UTC).
 - The brand agent's posts for plan item I-20261109-1 on thread `6e5f9fb8`.
 - Codex picks up the nine deferred plugins when its active sessions end (the updater's watcher).
 - Carried from 2026-11-07: close B-323 after its second night; B-326 (branch
@@ -92,7 +92,7 @@ The Fabric board request `36d586e2` (item 5, deadline 2026-11-11) asked for sche
 
 **sshlg-skills 1.86.1 shipped (2026-11-07):**
 - PR #299 squash `a840b5eb`, tag `v1.86.1`, release run 42388089144 success (release and publish), `npm view sshlg-skills version` 1.86.1.
-- `npx --yes sshlg-skills@latest update` on the operator Mac: the first run failed at agent-stack because another session wrote `cleanupPeriodDays` mid-run (B-326), and the next run refused with `incomplete Claude transaction`. After a manual recovery of the journal, the third run verified all eleven Claude members, task-pipeline at `1f500a2` (1.103.1). It still ends partial for two standing reasons: telegram-dev is blocked by a local scope under the missing `/Users/sshlg/DATA/tg_boutique_bot`, and Codex defers its nine plugins as before.
+- `npx --yes sshlg-skills@latest update` on the operator Mac: the first run failed at agent-stack because another session wrote `cleanupPeriodDays` mid-run (B-326), and the next run refused with `incomplete Claude transaction`. After a manual recovery of the journal, the third run verified all eleven Claude members, task-pipeline at `1f500a2` (1.103.1). It still ends partial for two standing reasons: telegram-dev is blocked by a local scope under the missing `/Users/sshlg/DATA/a bot project`, and Codex defers its nine plugins as before.
 - The nightly job's runner copy is at 1.86.1 (`~/.sshlg-skills/scheduler/package.json`).
 
 **Next task:** close B-323 after the second night (below), then B-326, the highest-priority open row this session found.
@@ -249,13 +249,13 @@ after the tag; then the highest open board row (B-265, B-268, B-289 and B-200 le
 ## Previous: 2026-10-26 the remaining tails of the context audit (1.79.1, 1.80.0)
 
 **Objective (operator, 2026-10-26, «давай доделаем»):** close what the context audit left open:
-the duplicate copylot registration, B-257, and stage 8 of the 1.79.0 card when its window ends.
+the duplicate the copy agent registration, B-257, and stage 8 of the 1.79.0 card when its window ends.
 
-**Done:** `copylot-cloud` removed from the user-scope Claude Code config
-(`claude mcp remove copylot-cloud -s user`, private backup under
-`~/.sshlg-skills/backups/claude-json-before-copylot-cloud-removal-*.json`): copylot-agent's own
-handoff says the local `copylot` (127.0.0.1:8793) is the cloud's edge with no database of its own,
-so both reached one service; `claude mcp list` reads `copylot` Connected and its
+**Done:** `the copy agent-cloud` removed from the user-scope Claude Code config
+(`claude mcp remove the copy agent-cloud -s user`, private backup under
+`~/.sshlg-skills/backups/claude-json-before-the copy agent-cloud-removal-*.json`): the copy agent's own
+handoff says the local `the copy agent` (127.0.0.1:8793) is the cloud's edge with no database of its own,
+so both reached one service; `claude mcp list` reads `the copy agent` Connected and its
 `/.well-known/fabric-service` reads ready, degraded []. Answer on board thread 18a30fdb.
 B-257 closed: make-skill 0.33.3 pinned here (1.79.1).
 
@@ -279,7 +279,7 @@ with project rows; `visibility` prints `cannot hide on goose`.
 
 **Then B-237 (retro floors):** sheleg-design-skill (58,392 to 8,544 B, PR #61) and super-ux (16,476 to
 6,555 B, PR #62) migrated with `retro_budget.py`, rows the tool mis-shortened rebuilt from the verbatim
-archive; fabric, research-agent, nicegramappbot and mobile-publisher-agent told on board thread fb5d5d5b;
+archive; fabric, research-agent, a client bot and the store publishing agent told on board thread fb5d5d5b;
 the tool defect is B-258 (owner task-pipeline).
 
 **2026-10-27 (operator, «проверь пул реквесты и доску»):** stage 8 read for 1.79.0 and 1.79.1, both held
@@ -294,7 +294,7 @@ hook cost; then the P 2.0 rows B-214, B-184, B-162, B-146, B-84). B-258 waits on
 ## Previous: 2026-10-26 family descriptions within 300 characters (1.79.0)
 
 **Objective (operator, 2026-10-25):** finish the context audit: move the deferred Codex plugins,
-close both release cards, ask copylot-agent about its duplicate registration, trim every family
+close both release cards, ask the copy agent about its duplicate registration, trim every family
 description to about 300 characters with the trigger suites as the guard; the routing block stays.
 
 **Done:** Codex plugins on their pins (2026-10-25T20:26Z, backup under
@@ -302,7 +302,7 @@ description to about 300 characters with the trigger suites as the guard; the ro
 and hub v1.78.0; eleven member patch releases and their pins here (B-255 closed; B-256 closed by
 operator decision; B-257 opened for make-skill's canon).
 
-**Open:** copylot-agent has not yet answered why `copylot` and `copylot-cloud` are both
+**Open:** the copy agent has not yet answered why `the copy agent` and `the copy agent-cloud` are both
 registered (board thread 18a30fdb, asked 2026-10-25T20:28Z); the operator wants the duplicate
 removed if nothing depends on it.
 
@@ -312,7 +312,7 @@ removed if nothing depends on it.
 logged `Skill listing over budget: 131 skills, 47297 chars` (61,725 before 1.78.0, 51,178 after it).
 
 **Exact next bounded task:** on or after 2026-10-27T01:43Z, stage 8 for
-`docs/evidence/specs/2026-10-26-v1790-release-impact.md`; the copylot answer on board thread
+`docs/evidence/specs/2026-10-26-v1790-release-impact.md`; the copy agent answer on board thread
 18a30fdb; then B-257.
 
 ## Previous: 2026-10-24 context audit: where always-loaded text exceeds what is needed (1.78.0)
@@ -327,18 +327,18 @@ costs more tokens than needed, and optimize where we can.
   2026-10-24). Fixed in part here (B-254); the rest is B-255. The routing block, 15,410
   characters in each of five host files, is B-256.
 - Project instruction files over budget. Done in the operator's own repositories:
-  `ssheleg/nicegramappbot` PR #6 (chain 262,677 to 21,588 characters, lossless line check),
-  `ssheleg/x-pay-crypto-processing` PR #61 into the branch of its open PR #56
+  `ssheleg/a client bot` PR #6 (chain 262,677 to 21,588 characters, lossless line check),
+  `ssheleg/a payments project` PR #61 into the branch of its open PR #56
   (`feat/agent-native-settlement`, CLAUDE.md 155,586 to 34,662 bytes; main was already 8,323
-  and gets the split when #56 merges) and `ssheleg/vitrual-phone-number-bot` PR #7 (68,189 to
+  and gets the split when #56 merges) and a separate project's repository, PR #7 (68,189 to
   19,324 bytes; its size test now caps CLAUDE.md at 40,000 characters). Each moved rules
   verbatim into reference files behind explicit load triggers and passed a line-by-line
   lossless check.
-  Given to the owning projects as Fabric board findings (2026-10-24): nicegram-ad-manager-bot
-  (CLAUDE.md 181,363 characters), nicegram-business (AGENTS.md 53,428 bytes, Codex truncates),
-  sasai (60,405), project-observatory-open-source (AGENTS.md 40,488 bytes), and copylot-agent
+  Given to the owning projects as Fabric board findings (2026-10-24): a client project
+  (CLAUDE.md 181,363 characters), a client project (AGENTS.md 53,428 bytes, Codex truncates),
+  a product repository (60,405), project-observatory-open-source (AGENTS.md 40,488 bytes), and the copy agent
   (two MCP registrations repeat 2,400 characters of instructions). Not on the board:
-  checkmydata-ai (136,051) and the PROWL-AI repositories (prowl-app 51,904). Third-party
+  an internal project (136,051) and the market-data product's repositories (51,904). Third-party
   checkouts (claude-skills, openclaw) are left alone.
 
 **Shipped and read back:** v1.78.0 tagged on `9a9b25bc`, release run success, npm 1.78.0;
@@ -348,7 +348,7 @@ costs more tokens than needed, and optimize where we can.
 
 **Stage 8 closed 2026-10-25:** the card's Outcome is `held` (release green, npm 1.78.0, update
 verified, no issue, no alert). Codex plugins moved to their pins at 2026-10-25T20:26Z after the
-operator closed Codex. nicegram-ad-manager-bot and copylot-agent acted on their findings
+operator closed Codex. a client project and the copy agent acted on their findings
 (CLAUDE.md 199,620 bytes to 38,380 characters; MCP instructions 2,836 to 1,361 characters).
 
 **Exact next bounded task:** the operator decided on 2026-10-25: B-255 (a) family descriptions
@@ -445,8 +445,8 @@ reports Codex `9 already at it ... 0 deferred ... overall current`.
 **Leak sweep:** 12 public repositories scanned for private project, product and repository
 names, the operator's paths and addresses. Shipped skills cleaned in five member releases and
 this one (see CHANGELOG v1.73.2). Left, each with a board row: dated records and history
-(B-247), the site's Asset Foundry announcement (B-248), and two shipped mentions that ride the
-next releases of super-ux (Copylot in `copywriting`) and task-pipeline (a comment citing a
+(B-247), the site's the media agent announcement (B-248), and two shipped mentions that ride the
+next releases of super-ux (the copy agent in `copywriting`) and task-pipeline (a comment citing a
 private repository).
 
 **Exact next bounded task:** after merge, tag `v1.73.2`, watch the release, `npx --yes
