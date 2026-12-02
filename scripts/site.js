@@ -681,34 +681,6 @@ const JS = `
     document.body.removeChild(ta);
   });
 
-  /* The X follow intent, in the popup X sizes it for.
-     The anchor already carries the full intent URL, so with JS off, on a narrow
-     screen, or if the popup is blocked, the click is a normal navigation and the
-     follow dialog still opens. \`original_referer\` is added here because only
-     the browser knows which page the reader clicked from. */
-  document.addEventListener("click", function(e){
-    var a = e.target.closest("[data-x-follow]");
-    if (!a) return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    if (window.innerWidth < 600) return;          /* phones: let it navigate */
-
-    var w = 550, h = 620;
-    var dx = (window.screenX || window.screenLeft || 0);
-    var dy = (window.screenY || window.screenTop || 0);
-    var vw = window.outerWidth || document.documentElement.clientWidth;
-    var vh = window.outerHeight || document.documentElement.clientHeight;
-    var left = Math.max(0, Math.round(dx + (vw - w) / 2));
-    var top  = Math.max(0, Math.round(dy + (vh - h) / 2));
-
-    var url = a.href + (a.href.indexOf("?") === -1 ? "?" : "&")
-            + "original_referer=" + encodeURIComponent(location.href);
-
-    var win = window.open(url, "x-follow",
-      "width=" + w + ",height=" + h + ",left=" + left + ",top=" + top +
-      ",resizable=yes,scrollbars=yes,status=yes,toolbar=no,menubar=no,location=no");
-
-    if (win) { e.preventDefault(); try { win.focus(); } catch (err) {} }
-  });
 })();
 `.trim();
 
@@ -728,7 +700,7 @@ const NPM_ICON = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 3.5h16
 
 function xFollowBtn(cls = 'btn btn--x') {
   return `<a class="${cls}" data-x-follow rel="noopener noreferrer" target="_blank"
-   href="https://x.com/intent/follow?screen_name=${X_HANDLE}"
+   href="https://x.com/${X_HANDLE}"
    >${X_ICON}<span>Follow @${X_HANDLE} on X</span></a>`;
 }
 
@@ -827,7 +799,7 @@ ${o.body}
   <div>MIT · <a href="https://github.com/${GH_OWNER}/${GH_REPO}" rel="noopener"
     target="_blank">${GH_OWNER}/${GH_REPO}</a> v${esc(pkg.version)}
     · built by <a data-x-follow rel="noopener noreferrer" target="_blank"
-    href="https://x.com/intent/follow?screen_name=${X_HANDLE}">@${X_HANDLE}</a></div>
+    href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a></div>
   <nav>
     <a href="${rel}agents/">Agents</a>
     <a href="${rel}routing/">Routing</a>

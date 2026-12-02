@@ -17,7 +17,7 @@ Verify the resolved family: `npx --yes sshlg-skills@latest list`.
 
 **[Detailed docs →](https://skills.sshlg.me/)** · one page per skill,
 every routing rule verbatim, and [`llms.txt`](https://skills.sshlg.me/llms.txt)
-for the machines. · **[Follow @sshlg93 on X](https://x.com/intent/follow?screen_name=sshlg93)**
+for the machines. · **[Follow @sshlg93 on X](https://x.com/sshlg93)**
 
 Works with **Claude Code** (as plugins) and **DeepSeek Harness** (`dsh`), plus
 Cursor, OpenCode, Codex, Kilo, Kimi, Hermes, Gemini CLI, Windsurf, Zed
@@ -1585,7 +1585,7 @@ classified with `npx sshlg-skills blocks resolve <operation-id>`. The convention
 Built by ssheleg: [sshlg.me](https://sshlg.me)
 
 - X / Twitter: [@sshlg93](https://x.com/sshlg93) ·
-  [follow in one click](https://x.com/intent/follow?screen_name=sshlg93)
+  [follow in one click](https://x.com/sshlg93)
 - Telegram: [@sshlg](https://t.me/sshlg)
 
 ## License
