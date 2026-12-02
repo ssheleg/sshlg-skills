@@ -3430,8 +3430,8 @@
     {
       "name": "agent-stack",
       "repo": "ssheleg/agent-stack",
-      "commit": "841bd00d5f2a226cf1a0d2344c4d666fcbafdb9a",
-      "version": "0.33.4",
+      "commit": "3d9e2ced3858e9cbb032ad16d5065ddcf0a52725",
+      "version": "0.33.5",
       "pluginInstall": "agent-stack@agent-stack",
       "pluginPath": "plugins/agent-stack",
       "entry": {
@@ -3439,7 +3439,7 @@
         "displayName": "Agent Stack",
         "source": "./plugins/agent-stack",
         "description": "Four skills: agent-orchestrator — tool-calling loops, pipelines with checkpoints, provider routing with fallback, memory architecture, plus the wallet side of reselling LLM access; agent-evals — run/trace/thread evals, LLM judges, and fixtures grown from production; agent-interop — MCP servers and clients, A2A agent cards, the MCP Registry, and gateways; agent-harness — system prompts, tool shaping, workflow-vs-agent, and auditing an agent system.",
-        "version": "0.33.4",
+        "version": "0.33.5",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -3464,7 +3464,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "ded367ccc09fdea0c653e8055bd577f5558834b4c9baea4d4f916c1be5a0d5ca",
+          "sha256": "43f7ce2fa287d2cfcf6698f3334e494d99f1945bf8866e0e7fed5c8e49855a3b",
           "bytes": 1081
         },
         {
@@ -3677,15 +3677,15 @@
     {
       "name": "telegram-dev",
       "repo": "ssheleg/telegram-dev",
-      "commit": "23103a39d777f2a4520fc884c45d00c2a1c321dd",
-      "version": "0.5.5",
+      "commit": "f8c7b44e3b2d3e939f1d0478630a20c0bfe74bb3",
+      "version": "0.5.6",
       "pluginInstall": "telegram-dev@telegram-dev",
       "pluginPath": "plugins/telegram-dev",
       "entry": {
         "name": "telegram-dev",
         "displayName": "Telegram Dev",
         "description": "Telegram development, split by the API each surface actually speaks. telegram-bots covers the official HTTP Bot API — update_id as the only idempotency key, the allowed_updates default that drops three types in silence, the webhook secret header, rate limits as a design constraint, and Telegram Stars with its ten-second pre-checkout window. telegram-userbots covers MTProto and Telethon — the session file as a credential equal to the password, FloodWaitError as the API working rather than failing, and the account-ban risk a bot token does not carry. telegram-miniapps covers initData verification, the algorithm shipped as a runnable fixture, and the SDK package whose name moved.",
-        "version": "0.5.5",
+        "version": "0.5.6",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -3717,7 +3717,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "cafd1333179dfcb41ffb79f7d417a646bd1237b8facc251f3c9d2e29b576028c",
+          "sha256": "d736b8250245e19423b69b90bf630c09d3ab5d315bf7a17950d9110cb411f8b8",
           "bytes": 1375
         },
         {

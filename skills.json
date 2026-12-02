@@ -205,13 +205,13 @@
         "agent-interop",
         "agent-harness"
       ],
-      "version": "0.33.4",
+      "version": "0.33.5",
       "entry": null,
       "role": "orchestration, prompts, evals, protocols, and the LLM wallet",
       "npm": "@ssheleg/agent-stack",
       "shape": "static",
       "shapeWhy": "Reference material, not a run. What varies is which reference a task loads, which the SKILL.md table decides in advance.",
-      "commit": "841bd00d5f2a226cf1a0d2344c4d666fcbafdb9a"
+      "commit": "3d9e2ced3858e9cbb032ad16d5065ddcf0a52725"
     },
     {
       "name": "telegram-dev",
@@ -225,13 +225,13 @@
         "telegram-userbots",
         "telegram-miniapps"
       ],
-      "version": "0.5.5",
+      "version": "0.5.6",
       "entry": null,
       "role": "which Telegram API each surface speaks, and what each one costs",
       "npm": "@ssheleg/telegram-dev",
       "shape": "static",
       "shapeWhy": "Three fixed surfaces with fixed seams; the only branch is which of the three a task is on, and the first table in each SKILL.md decides that before any code.",
-      "commit": "23103a39d777f2a4520fc884c45d00c2a1c321dd"
+      "commit": "f8c7b44e3b2d3e939f1d0478630a20c0bfe74bb3"
     },
     {
       "name": "xr-dev",

@@ -8,7 +8,24 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-01 B-383 C2: the render's incidents, their filing on the board, the hand-edit deny
+## Current: 2026-12-02 1.97.0: direct X profile links across the family
+
+**Objective:** the owner's order of 2026-12-02, relayed by the Fabric CEO: every link to X in the family opens the profile
+`https://x.com/sshlg93`, not the follow intent, visible text unchanged; release through the family path and update the
+install. **Done:** hub `scripts/site.js` writes the profile URL and no longer opens a popup; `test/site_test.js` asserts
+the profile URL and refuses any `x.com/intent/` link or `window.open(` (negative control: the old href fails it); README
+lines 20 and 1588. Members: telegram-dev `v0.5.6` (#28) and agent-stack `v0.33.5` (#83) tagged; task-pipeline 1.121.1
+(#222), super-ux 0.69.2 (#74), seo-aeo-audit 0.33.1 (#75), sheleg-design 1.68.1 (#74), agent-sync 1.23.8 (#57),
+sheleg-dev 0.16.5 (#46) and make-skill 0.33.7 (#56) open, each waiting on its full suite on the Mac Studio. **Decisions:**
+full suites no longer run on the MacBook (Fabric CEO, 2026-12-02: load 283, 11 GB free); they go through
+`studio slot build`. The CHANGELOG line that quotes the old intent URL is history and stays. **Open:** the Studio's stop
+crane (engaged 12:42 UTC for a managed reboot) refuses new slots; the member suites, then the hub suite, run when it is
+released. [B-395](evidence/backlog.md): skills.sshlg.me keeps the old links until a Pages run can deploy (billing lock).
+npm stays at 1.92.7 (B-381, question e3f6084f), so the install goes from the GitHub tag. **Next task:** merge each green
+member PR with `--match-head-commit`, tag it, re-pin the hub to the tags, run the hub suite on the Studio, merge and tag
+`v1.97.0`, then `npx --yes github:ssheleg/sshlg-skills#v1.97.0 update`.
+
+## Previous: 2026-12-01 B-383 C2: the render's incidents, their filing on the board, the hand-edit deny
 
 **Objective:** the same unattended run (task cc24fc42): merge #404 after its full gate, then the rest of B-383's C2.
 **Done:** #404 (`rules render` writes each passed view as its file's block) squash-merged as `12244a35` after its full

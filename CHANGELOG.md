@@ -1,3 +1,22 @@
+## v1.97.0 (2026-12-02): direct X profile links; `rules select`, `inventory`, `render` and `incidents`
+
+- **Every link to @sshlg93 is the profile itself** (owner order of 2026-12-02, relayed by the Fabric CEO): README,
+  the site's follow button and footer (`scripts/site.js`) and nine member READMEs point at `https://x.com/sshlg93`
+  instead of `x.com/intent/follow`, with the visible text unchanged. The site's popup script for the follow intent is
+  gone, so the link is an ordinary new tab. `test/site_test.js` asserts the profile URL on every follow control, that
+  no page links to `x.com/intent/`, and that no popup script is left. History entries below stay as written.
+- **Members re-pinned for that link:** agent-stack 0.33.5, agent-sync 1.23.8, make-skill 0.33.7, seo-aeo-audit
+  0.33.1, sheleg-design 1.68.1, sheleg-dev 0.16.5, super-ux 0.69.2, task-pipeline 1.121.1 (it also carries 1.121.0),
+  telegram-dev 0.5.6. web3d-dev and xr-dev keep their pins.
+- **B-383 C2, the rule registry's delivery** (PRs #400 to #405, merged on `main` after their full gates):
+  `npx sshlg-skills rules select` (the effective `rule/1` records for one combination, `lib/rulesselect.js`),
+  `rules inventory` (the rule views per installed runtime and etalon, `lib/rulesinventory.js`), `rules render --check`
+  (the candidate check, `lib/rulescheck.js`), `rules render` (writes each passed global-file view as the managed block
+  `SSHLG:RULES:VIEW` through the staged write protocol, `lib/ruleswrite.js`, every byte outside the block kept) and
+  `rules incidents [--file]` (one incident per view and reason, filed as `ceo.task` on the board,
+  `lib/rulesincidents.js`, `lib/rulesboard.js`). The `PreToolUse` hook denies an edit that touches the
+  `SSHLG:RULES:VIEW` span (`lib/rulesdeny.js`). Nothing renders until `rules render` is run.
+
 ## v1.96.0 (2026-11-30): `rules export`, the rule registry's first reader; Claude Code's PROTOCOL region refreshes
 
 - **`npx sshlg-skills rules export --home <path> [--json]`** (B-383 first part, M2-02, PR #394): the rule registry's one
