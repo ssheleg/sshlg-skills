@@ -233,7 +233,9 @@ jobs:
     # suites behind that report run on windows-latest, nightly and on ready_for_review.
     # A called workflow sees its caller's event, so naming the two events keeps it out of
     # release.yml's call: a Windows runner cannot hold a publish.
-    if: github.event_name == 'schedule' || github.event_name == 'pull_request'
+    # GitHub only: Forgejo reads this file too (order 722) and has Linux runners only
+    # (ubuntu-latest, ubuntu-24.04), so there the job would wait forever (B-403).
+    if: github.server_url == 'https://github.com' && (github.event_name == 'schedule' || github.event_name == 'pull_request')
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
