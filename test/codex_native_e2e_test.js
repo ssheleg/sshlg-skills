@@ -143,14 +143,32 @@ t('Codex held back beside another failing step is not "only Codex" (B-323)', () 
   const job = { darwin: path.join(sb.home, 'Library', 'LaunchAgents', 'me.sshlg.skills.update.plist'),
     linux: path.join(sb.home, '.config', 'systemd', 'user', 'sshlg-skills-update.service') }[process.platform];
   if (!job) return;
-  fs.mkdirSync(path.dirname(job), { recursive: true });
-  fs.writeFileSync(job, 'not ours\n'); // a foreign file at the job's path: the schedule step fails
+  // A folder where the job file goes: the schedule step cannot read it (EISDIR) and fails.
+  // Until B-399 this case used a foreign FILE, which no longer fails install or update.
+  fs.mkdirSync(job, { recursive: true });
   const outcome = path.join(sb.home, 'outcome.json');
   const r = runUpdate(sb, ['--agent', 'codex'], { SSHLG_SKILLS_OUTCOME: outcome });
   assert.strictEqual(r.status, 1, r.out.slice(-1500));
   assert.ok(r.out.includes('DEFERRED_ACTIVE_GENERATION_SAFETY'));
-  assert.ok(/not scheduled: .*not written by sshlg-skills/.test(r.out), r.out.slice(-1500));
+  assert.ok(/not scheduled: .*EISDIR/.test(r.out), r.out.slice(-1500));
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(outcome, 'utf8')), { ok: false, codexDeferredOnly: false });
+  assert.ok(fs.statSync(job).isDirectory());
+});
+
+t('B-399 (c): a foreign job file is said and left, and Codex holding back stays "only Codex"', () => {
+  const sb = sandbox();
+  const job = { darwin: path.join(sb.home, 'Library', 'LaunchAgents', 'me.sshlg.skills.update.plist'),
+    linux: path.join(sb.home, '.config', 'systemd', 'user', 'sshlg-skills-update.service') }[process.platform];
+  if (!job) return;
+  fs.mkdirSync(path.dirname(job), { recursive: true });
+  fs.writeFileSync(job, 'not ours\n');
+  const outcome = path.join(sb.home, 'outcome.json');
+  const r = runUpdate(sb, ['--agent', 'codex'], { SSHLG_SKILLS_OUTCOME: outcome });
+  assert.strictEqual(r.status, 1, r.out.slice(-1500)); // Codex held back: the run is still not green
+  assert.ok(r.out.includes('DEFERRED_ACTIVE_GENERATION_SAFETY'));
+  assert.ok(/not scheduled: .*not written by sshlg-skills/.test(r.out), r.out.slice(-1500));
+  assert.ok(/warning: the nightly job at that path is not this launcher's/.test(r.out), r.out.slice(-1500));
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(outcome, 'utf8')), { ok: false, codexDeferredOnly: true });
   assert.strictEqual(fs.readFileSync(job, 'utf8'), 'not ours\n');
 });
 

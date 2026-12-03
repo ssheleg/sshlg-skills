@@ -1,5 +1,20 @@
-## Unreleased
+## v1.97.3 (2026-12-03): the nightly job logs, stays ours without its comment, and a stale run keeps newer launchers
 
+- **The LaunchAgent logs** (B-399 (a), `lib/updatesched.js`): `StandardOutPath` and `StandardErrorPath` are
+  `~/Library/Logs/sshlg-skills/update.log` in the template and in `schedule --daemon`'s file; the folder is made before
+  registration. A hand fix for the harness registry's `no-log` finding was undone by the next `update`, which rewrites
+  the plist from the template.
+- **Ownership by what the job does** (B-399 (b)): a plist without the ownership comment is ours when its top-level
+  `Label` is `me.sshlg.skills.update` and `ProgramArguments` is exactly `[<node>, <runner copy>, --scheduled]` (a binary
+  plist: those strings). It is rewritten from the template (copy first) with a line saying so; `schedule --revert`
+  removes it. Cause: a writer that drops XML comments rewrote a Studio space's plist at 11:28 UTC, so 1.97.1 called its
+  own job a `conflict` (Fabric CEO, studio-agent board request 24a69387).
+- **A foreign job file does not fail install or update** (B-399 (c), decision): it is still left alone and reported,
+  now with a warning; `restOk` stays true, so a run where only Codex held its plugins back records
+  `codexDeferredOnly: true` rather than a family failure. `schedule --apply` and `config set update.mode` still fail on it.
+- **Launcher copies are pruned by version** (task 310c26a9, `lib/selfcopy.js` `pruneList`): a copy newer than the
+  running package is never removed, older ones are ranked by version, not write time; a folder that is not
+  `<X.Y.Z>-<digest>` is left alone.
 - **MCP schema bridge exits cleanly** (B-398, `scripts/host-compat/mcp_schema_bridge.py`): it no longer aborts with `Fatal Python error: _enter_buffered_busy` (SIGABRT, a "Python quit unexpectedly" report on macOS) when the server exits while the host keeps stdin open. It flushes and leaves through `os._exit`, so stdin is never finalized under the daemon reader, and a host that closes stdout first ends the session without a traceback. Exit codes are unchanged. The bridge is not in the npm package; installed copies are refreshed by copying the file.
 
 ## v1.97.2 (2026-12-03): `install` and `update` refuse to move a machine back to an older set

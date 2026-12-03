@@ -62,6 +62,42 @@ it('old copies beyond KEEP are removed, the current one never', () => {
   assert.deepStrictEqual(left.length, SC.KEEP, left.join());
   assert.ok(left.includes('0.0.3-cccccccccccc'), 'the newest older copy is the one kept: ' + left.join());
 });
+it('310c26a9: a stale run never deletes a newer launcher, even one written earlier', () => {
+  // A newer copy written first (1.97.1 at 11:00), then an older run makes its own copy later:
+  // pruning by write time removed the newer one; pruning keeps by version.
+  const h = path.join(tmp, 'home4');
+  const base = path.join(h, '.sshlg-skills', 'launcher');
+  const mine = require('../package.json').version.split('.').map(Number);
+  const newer = `${mine[0]}.${mine[1] + 1}.0-dddddddddddd`;
+  const newest = `${mine[0] + 1}.0.0-eeeeeeeeeeee`;
+  ['0.0.1-aaaaaaaaaaaa', '0.0.9-bbbbbbbbbbbb', newer, newest].forEach((n, i) => {
+    fs.mkdirSync(path.join(base, n), { recursive: true });
+    fs.writeFileSync(path.join(base, n, '.complete'), 'x\n');
+    // The newer copies are the OLDEST written.
+    const t = new Date(Date.now() - (n === newer || n === newest ? 100 - i : 10 - i) * 60000);
+    fs.utimesSync(path.join(base, n), t, t);
+  });
+  const kept = SC.stableCopy({ root: ROOT, home: h });
+  const left = fs.readdirSync(base).sort();
+  assert.ok(left.includes(path.basename(kept)), left.join());
+  assert.ok(left.includes(newer) && left.includes(newest), `a newer launcher was deleted: ${left.join()}`);
+  assert.ok(left.includes('0.0.9-bbbbbbbbbbbb'), `the newest older copy (by version) is the one kept: ${left.join()}`);
+  assert.ok(!left.includes('0.0.1-aaaaaaaaaaaa'), left.join());
+});
+it('310c26a9: among older copies the version decides, not the write time; an unparsed name is left alone', () => {
+  const h = path.join(tmp, 'home5');
+  const base = path.join(h, '.sshlg-skills', 'launcher');
+  ['0.0.10-aaaaaaaaaaaa', '0.0.9-bbbbbbbbbbbb', 'notes'].forEach((n, i) => {
+    fs.mkdirSync(path.join(base, n), { recursive: true });
+    const t = new Date(Date.now() - (n === '0.0.10-aaaaaaaaaaaa' ? 50 : 5 + i) * 60000); // 0.0.10 written first
+    fs.utimesSync(path.join(base, n), t, t);
+  });
+  SC.stableCopy({ root: ROOT, home: h });
+  const left = fs.readdirSync(base).sort();
+  assert.ok(left.includes('0.0.10-aaaaaaaaaaaa'), `0.0.10 is newer than 0.0.9 by version: ${left.join()}`);
+  assert.ok(!left.includes('0.0.9-bbbbbbbbbbbb'), left.join());
+  assert.ok(left.includes('notes'), 'a folder that is not a launcher copy was removed');
+});
 
 fs.rmSync(tmp, { recursive: true, force: true });
 if (failures.length) { failures.forEach((f) => console.log('FAIL: ' + f)); console.log(`${failures.length} failure(s) out of ${checks} checks`); process.exit(1); }

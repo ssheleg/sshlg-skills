@@ -255,6 +255,12 @@ adds `--allow-downgrade`, which runs as before and names what moves back. The gu
 package npm serves, so it protects a machine only once npm's `latest` is v1.97.2 or newer: a run of
 1.92.7 itself has no guard.
 
+The launcher keeps its own copies in `~/.sshlg-skills/launcher/`: this run's and the newest older one
+by version. Since v1.97.3 a copy newer than the running package is never removed, and older ones are
+ranked by version, not by when they were written, so a stale run that writes its copy last cannot
+delete the newer launcher the machine moved to (task 310c26a9). A folder there whose name is not
+`<X.Y.Z>-<digest>` is left alone.
+
 ### On its own: nightly and when you go idle
 
 ```bash
@@ -276,9 +282,11 @@ By default (`update.mode auto`) the set installs itself twice over: when a Claud
 goes idle (the `Notification` hook), and from 1.86.0 at night, by a job `install` and `update`
 register (B-323), so a machine whose agents run headless or whose sessions never sit idle moves
 too. On macOS it is a LaunchAgent, `~/Library/LaunchAgents/me.sshlg.skills.update.plist`, loaded
-with `launchctl bootstrap gui/<uid>`; a night missed while the Mac slept runs on wake. On Linux it
+with `launchctl bootstrap gui/<uid>`; a night missed while the Mac slept runs on wake. Since v1.97.3 its output (the
+runner's stdout and stderr) goes to `~/Library/Logs/sshlg-skills/update.log`, a folder the write makes because
+launchd does not (B-399); the LaunchDaemon form below logs to the same file. On Linux it
 is a user timer, `~/.config/systemd/user/sshlg-skills-update.{service,timer}` with
-`Persistent=true`, which catches up a missed night when the user's systemd manager next starts;
+`Persistent=true` (its output is in the user journal), which catches up a missed night when the user's systemd manager next starts;
 that manager runs while nobody is logged in only with `loginctl enable-linger`, so a headless
 Linux machine needs lingering on. On Windows it is a daily task `sshlg-skills-update` (`schtasks`); a command
 longer than `schtasks /TR` takes (261 characters) is reported, not scheduled. The time is 04:MM
@@ -295,8 +303,15 @@ started in the last 20 hours (the job's own period is a day, so last night's run
 did is said once at the next session start; a run where only Codex held its plugins back (below)
 is reported as that, not as FAILED. `notify` writes nothing and removes the job: the session-start
 line says a set is out and what to run. `off` says nothing and asks the registry nothing. The job
-files carry an ownership line, are written through the same backup-first writer as the routing
-block, and a file of the same name without that line is left alone and reported. The OS is touched
+files carry an ownership line and are written through the same backup-first writer as the routing
+block. On macOS a plist without that line is still ours when launchd's own fields say so: the top-level
+`Label` is `me.sshlg.skills.update` and `ProgramArguments` is exactly `[<node>, ~/.sshlg-skills/scheduler/lib/updaterun.js,
+--scheduled]` (a binary plist: those three strings), because every plist writer but this one (plistlib,
+`plutil -convert`, `defaults`) drops comments (B-399). Such a file is rewritten from the template (a copy
+first) and said. Any other file of the same name is left alone and reported. In `install` and `update`
+that report is a warning and does not fail the run, because the set itself installed and the file is
+another owner's job; `schedule --apply` and `config set update.mode` exist to make the job, so there it
+fails the command (decision recorded in B-399). The OS is touched
 only when `HOME` is the account's own home, so a test or sandbox `HOME` gets the files and no job;
 a machine with no user scheduler reachable (a container, WSL without systemd) is told so, and
 `update` keeps its exit code.

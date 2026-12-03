@@ -8,7 +8,25 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-03 release 1.97.2: `install` and `update` refuse a downgrade (B-397)
+## Current: 2026-12-03 release 1.97.3: the nightly job logs and stays ours without its comment (B-399, B-400)
+
+**Objective:** Fabric CEO relaying studio-agent board request 24a69387 (2026-12-03 15:48 UTC, due 2026-12-04 12:00 UTC):
+a space's plist rewritten at 11:28 UTC by a comment-dropping writer (log paths added) made 1.97.1 call its own job a
+`conflict`, so `restOk` was false and the unattended record read `family 1, family_deferred 0`. **Done:** branch
+`fix/b398-schedule-ownership` (from `origin/main` `f3038b0`): (a) LaunchAgent and LaunchDaemon templates log to
+`~/Library/Logs/sshlg-skills/update.log`; (b) `updatesched.owned` recognises the job by the mark or by `Label` +
+`ProgramArguments`; (c) decision: a foreign job file is a warning in `install`/`update`, an error in `schedule --apply`
+and `config set` (`countsAsOk`); task 310c26a9: `selfcopy.pruneList` prunes launcher copies by version and never a
+newer one. Docs: README (nightly job, launcher copies), SCN line, CHANGELOG 1.97.3, backlog B-399 and B-400. The release also carries B-398 (#386, the MCP schema bridge's clean exit), merged to `main` by another session while this ran; its row id is why this work is B-399 and B-400.
+**Checks run (focused, Studio load high):** `updatesched_owner_test` 10, `updatesched_test` 43, `selfcopy_test` 7,
+`codex_native_e2e_test` 13, `downgradeguard_test` 16, `apply_test` 21, `cli_config_test` 27, `hermes_plugin_test` 12;
+template `plutil -lint` OK and equal in content (`plutil -convert json`) to the space's hand-fixed plist; this Mac's live
+plist plans as `update` (adopted), read only. **Not done here:** no reinstall in the space (studio-agent owns it; its
+default if nothing ships by 2026-12-05 12:00 UTC is restoring the comment by hand with the log paths). **Open:** npm
+publish waits on B-381's token (question 0ce725d4); npm `latest` stays 1.92.7 until then. **Next task:** when the vault
+slot holds a token, `npm run publish:npm -- v1.97.3` from a clean checkout of the tag.
+
+## Previous: 2026-12-03 release 1.97.2: `install` and `update` refuse a downgrade (B-397)
 
 **Objective:** Fabric CEO, board thread 024b9d27 (message b1c1bb2e), due 2026-12-03 17:00 UTC: at 12:59 UTC
 `npx --yes sshlg-skills@latest update` ran npm's stale 1.92.7 in a Studio space that held launcher 1.97.1 and moved
