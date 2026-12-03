@@ -8,7 +8,20 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-03 release 1.97.0 and the npm publish route without GitHub Actions (B-381)
+## Current: 2026-12-03 release 1.97.1: agent-sync 1.23.11 pinned
+
+**Objective:** Fabric CEO board request cc7979b0 (thread 4f9c4333, due 2026-12-10 18:00 UTC; source fabric-agent-contract
+0305d6d0): fix agent-sync's two keys for one guarded register and ship it through the family route. **Done:** agent-sync
+PR #56 on Forgejo squash-merged as `1e17e2b2`, annotated tag `v1.23.11`; race test
+`test/audit_regressions/fix-sy-04.03.py` 7 of 10 red on 1.23.10 (`e0a3ca7`), 10 of 10 green; agent-sync `npm test` on
+the Studio at the merged tree: 27 suites pass. This branch `pin/agent-sync-1.23.11` moves the gitlink and follows it in
+`skills.json`, `claude-plugin-pins.json` (`scripts/sync-member-pins.js --write`, `scripts/sync-claude-pins.js
+--write`), the README row, `test/fixtures/cli-surface.json` (`SSHLG_GOLDEN_WRITE=1`) and `ctx-04.06` (`--emit`); version
+1.97.1. **Checks run:** recorded in the hub PR. **Next task:** after the merge, tag `v1.97.1`, publish with
+`npm run publish:npm -- v1.97.1` from a clean checkout of the tag, run `npx --yes sshlg-skills@latest update`, reply on
+board thread 4f9c4333 with the version and commit.
+
+## Previous: 2026-12-03 release 1.97.0 and the npm publish route without GitHub Actions (B-381)
 
 **Objective:** Fabric CEO board request 4f7225de (studio-agent, thread 5546052e, due 2026-12-05 10:00 UTC): cut the next
 hub release from Forgejo `main` with task-pipeline `0d94e8c5` pinned, restore a publish route that needs no GitHub

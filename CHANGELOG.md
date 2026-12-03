@@ -1,3 +1,11 @@
+## v1.97.1 (2026-12-03): agent-sync 1.23.11, one key per guarded register
+
+- **agent-sync 1.23.11** (`1e17e2b2`, tag `v1.23.11`): `acquire` of a guarded path also takes that register's resource
+  key and gives the path key back when another run holds it, naming the holder and the two commands; `status` flags a
+  path key held without its resource key. Before it, a run holding `docs/backlog.md` and a run holding
+  `res--<repo>--docs-backlog-md` both won one register (defect from fabric-agent-contract, board request cc7979b0).
+  Pinned in `skills.json`, `claude-plugin-pins.json`, the README row, the CLI golden and `ctx-04.06`.
+
 ## v1.97.0 (2026-12-03): `rules select`, `inventory`, `render` and `incidents`; task-pipeline 1.129.1; a publish route without GitHub Actions
 
 - **The rule registry renders its views** (B-383 C2, PRs #400 to #405): `npx sshlg-skills rules select` (the rules one session

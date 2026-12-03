@@ -94,13 +94,13 @@
       "skillNames": [
         "agent-sync"
       ],
-      "version": "1.23.7",
+      "version": "1.23.11",
       "entry": "/agent-sync",
       "role": "who is holding this file right now",
       "npm": "@ssheleg/agent-sync",
       "shape": "static",
       "shapeWhy": "Leases, ids and the journal are a fixed protocol; what varies is who holds what, which is state rather than shape.",
-      "commit": "0e9eb5fd00e9cd82f54266bf792c7fe14d2778f9"
+      "commit": "1e17e2b230d575b05dc1ca093233c8b1874dd55e"
     },
     {
       "name": "make-skill",
