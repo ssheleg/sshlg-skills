@@ -19,8 +19,11 @@ v1.121.0 plan, for the next hub release. **Done:** branch `pin/task-pipeline-1.1
 https://github.com/ssheleg/task-pipeline.git` showed `main` at `885c3da` (v1.121.2) and no `v1.129.0`, because the
 Studio mirror's IP gate holds them (the mirror's fix goes through the Fabric CEO; task-pipeline posts in the thread when
 they arrive). Until then the structural validator refuses the pin ("no remote ref contains it"), which is correct:
-every clone of the HTTPS GitHub submodule URL would fail. **Checks run:** `npm test` on the branch: the structural
-validator fails only on that line (log in the PR). **Next task:** when `git ls-remote` on GitHub shows `v1.129.0^{}` =
+every clone of the HTTPS GitHub submodule URL would fail. **Checks run:** full `npm test` on the pin (189 suites, 4
+failed): `audit_regressions/ctx-04.06.py` (receipt re-emitted with `--emit`, then OK 6 checks) and
+`cli_surface_golden_test.js` (fixture rewritten with `SSHLG_GOLDEN_WRITE=1`, only the task-pipeline version moved, then
+PASS 63 cases) follow the pin; `validate.py` and `host_env_leak_test.js` (which runs `validate.py` under its trap) fail
+only on the remote-ref line above. No PR is open: this unattended run had no Forgejo API token. **Next task:** when `git ls-remote` on GitHub shows `v1.129.0^{}` =
 `6206a2a`, run `git -C skills/task-pipeline fetch origin`, re-run `npm test` on the branch head, fix the receipts it
 names, merge, cut the next hub release with B-383 (operator in the session), reply in thread 182754fe with the hub
 commit and the install command (tagged checkout, `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update`; npm stays
