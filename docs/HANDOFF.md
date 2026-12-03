@@ -8,7 +8,24 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-03 task-pipeline pin to v1.129.1 (replaces the held 1.129.0 pin)
+## Current: 2026-12-03 release 1.97.0 and the npm publish route without GitHub Actions (B-381)
+
+**Objective:** Fabric CEO board request 4f7225de (studio-agent, thread 5546052e, due 2026-12-05 10:00 UTC): cut the next
+hub release from Forgejo `main` with task-pipeline `0d94e8c5` pinned, restore a publish route that needs no GitHub
+Actions, publish so `npm view sshlg-skills dist-tags` answers the new version. **Done:** branch `release/1.97.0` (from
+`origin/main` `8caee94`): version 1.97.0, its CHANGELOG section, `scripts/publish-npm.js` + `lib/npmpublish.js` +
+`test/npmpublish_test.js` (17 cases; a mutated tag guard turns it red), the DOCMAP publish section, the B-381 row.
+**Decision:** a local publish through Observatory's vault (`use_secret.py run --vault-only`), not a Forgejo runner:
+npm's trusted publishing accepts no Forgejo runner, so either lane needs the same token, and the local one exists today.
+**Open (human gate):** the vault slot `sshlg-skills/prod/NPM_TOKEN` is empty; Observatory's request door refused
+(`no-agent-binding`); Fabric question 0ce725d4 asks the owner for a granular token with *Bypass two-factor
+authentication* (https://www.npmjs.com/settings/ssheleg/tokens/granular-access-tokens/new). **Delivery without npm (Fabric CEO, 2026-12-03):** the 1.97.0 launcher goes into each Studio space's
+`~/.sshlg-skills/launcher/` by `lib/selfcopy.js` `stableCopy` from the tag's clean checkout; studio-agent (waiver STU-1030) places it
+in the spaces it runs and checks the task-pipeline 1.129.1 bytes. **Next task:** when the slot holds a value, run the B-381 row's
+pending command (`npm run publish:npm -- v1.97.0` in a clean checkout of the tag), then `npx --yes sshlg-skills@latest update`, and
+post the npm evidence on board thread 5546052e.
+
+## Previous: 2026-12-03 task-pipeline pin to v1.129.1 (replaces the held 1.129.0 pin)
 
 **Objective:** the Fabric CEO's order of 2026-12-03 (question 41a92406, the redact route): v1.129.0's tag stays on
 Forgejo, task-pipeline ships v1.129.1, the hub pins 1.129.1. **Done:** branch `pin/task-pipeline-1.129.1` (from

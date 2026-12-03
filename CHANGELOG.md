@@ -1,3 +1,21 @@
+## v1.97.0 (2026-12-03): `rules select`, `inventory`, `render` and `incidents`; task-pipeline 1.129.1; a publish route without GitHub Actions
+
+- **The rule registry renders its views** (B-383 C2, PRs #400 to #405): `npx sshlg-skills rules select` (the rules one session
+  combination loads, and each one's route), `rules inventory` (every rule view and its coherence), `rules render --check` (the
+  candidate check: exit 0, 1 when a view's bytes changed, 3 on overflow, conflict, an undeliverable or mixed-side
+  record), `rules render` (writes each passed view as the `SSHLG:RULES:VIEW` block of its file through the staged write
+  protocol, every byte outside the block kept) and `rules incidents [--file]` (one incident per view and reason, filed
+  to the board's `ceo.task` Project). The `PreToolUse` hook denies a hand edit inside the block's span.
+- **task-pipeline 1.129.1** (`0d94e8c5`): pinned in `skills.json`, `claude-plugin-pins.json`, the README row and the
+  CLI golden; 1.129.0 stays on Forgejo only.
+- **`npm run publish:npm -- vX.Y.Z [--dry-run]`** (B-381, `scripts/publish-npm.js`, `lib/npmpublish.js`): publishes
+  a tagged release from a clean checkout of its annotated tag with the token in Project Observatory's vault slot
+  `sshlg-skills/prod/NPM_TOKEN`, through `use_secret.py run --vault-only`; the value is in no file, argv or log. It
+  refuses a lightweight tag, a HEAD off the tag, a dirty tree, a version or CHANGELOG mismatch and a version older than
+  npm's `latest`, runs `test/validate.py`, then waits until the registry serves the version. GitHub Actions are off
+  since order 722, so `release.yml`'s OIDC publish no longer runs; this is the route until a Forgejo lane exists.
+- Four archived documents name no other project (isolation, PR #407).
+
 ## v1.96.0 (2026-11-30): `rules export`, the rule registry's first reader; Claude Code's PROTOCOL region refreshes
 
 - **`npx sshlg-skills rules export --home <path> [--json]`** (B-383 first part, M2-02, PR #394): the rule registry's one

@@ -165,6 +165,21 @@ stderr's own tails, then the `python3` the suite's PATH resolves (B-363).
 `test/release_member_test.js` runs every branch against a bare remote.
 
 ```bash
+npm run publish:npm -- vX.Y.Z [--dry-run]   # B-381: the HUB's npm publish, no GitHub Actions
+```
+
+The hub's own npm publish since order 722 switched GitHub Actions off (`release.yml`'s OIDC
+`publish` job no longer runs, and npm's trusted publishing accepts no Forgejo runner). Run it in a
+clean checkout of the pushed annotated tag. `scripts/publish-npm.js` refuses a lightweight or
+missing tag, a HEAD off the tag, a dirty tree, a version or CHANGELOG mismatch and a version older
+than npm's `latest`; runs `test/validate.py`; packs; publishes through
+`use_secret.py run --vault-only` with the vault slot `sshlg-skills/prod/NPM_TOKEN` (a granular
+token with *Bypass two-factor authentication*; the throwaway userconfig names `${NPM_TOKEN}`, never
+the value); then waits until the registry serves the version and prints `latest`. A failure is
+named by cause (`needs-2fa-bypass`, `no-token`, `auth-refused`, `forbidden`, `already-published`)
+and never retried. `test/npmpublish_test.js` covers the decisions and every pre-network refusal.
+
+```bash
 python3 test/check_pins.py --self-test   # pure, offline, in CI's blocking path
 python3 test/check_pins.py               # 0 fresh · 1 never published · 2 behind · 3 own tag unshipped
 pip install tiktoken && python3 test/audit_bundle.py
@@ -195,8 +210,8 @@ plus the routing block, paid in every session of every project), bodies against
 the 5000-token cap, two skills competing for one trigger phrase, and the
 installed block against the registry.
 
-<!-- ratchets: suites=189 fixtures=3929 members=11 -->
-**Ratchets.** 189 suites, 3929 fixtures, 11 pinned members; these three numbers are
+<!-- ratchets: suites=190 fixtures=3946 members=11 -->
+**Ratchets.** 190 suites, 3946 fixtures, 11 pinned members; these three numbers are
 now **read out of the marker above by `test/run.js`, which re-derives all three from the
 run it just did and fails when a stated figure and the measured one disagree, and this
 sentence is checked against the same run, not against the marker.** It quoted the marker
