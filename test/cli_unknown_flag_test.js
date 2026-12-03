@@ -159,8 +159,8 @@ const own = (cmd, ...rest) => assert.strictEqual(F.foreignFamilyFlag(cmd, rest),
 const foreign = (want, cmd, ...rest) => assert.strictEqual(F.foreignFamilyFlag(cmd, rest), want, `${cmd} ${rest.join(' ')}`);
 
 it('an install-family command accepts the flags it reads', () => {
-  for (const cmd of ['install', 'i']) own(cmd, '--agent', 'cursor,zed', '-a', 'codex', '--all', '--no-claude', '--dry-run', '--routers', 'yes', '--member', 'make-skill');
-  for (const cmd of ['update', 'up']) own(cmd, '--agent', 'codex', '--all', '--claude-only', '--bump-pins', '--dry-run', '--member', 'make-skill');
+  for (const cmd of ['install', 'i']) own(cmd, '--agent', 'cursor,zed', '-a', 'codex', '--all', '--no-claude', '--dry-run', '--routers', 'yes', '--member', 'make-skill', '--allow-downgrade');
+  for (const cmd of ['update', 'up']) own(cmd, '--agent', 'codex', '--all', '--claude-only', '--bump-pins', '--dry-run', '--member', 'make-skill', '--allow-downgrade');
   for (const cmd of ['uninstall', 'un']) own(cmd, '--no-claude', '--dry-run', '--agent', 'codex', '--claude-only', '--member', 'make-skill');
   own('backup'); own('wipe', '--dry-run');
   own('routers', '--member', 'make-skill', '--update', '--dry-run', '--agent', 'codex', '--no-claude', '--routers', 'no');
@@ -172,6 +172,8 @@ it('a flag only another install-family command reads is foreign here', () => {
   foreign('--diff', 'update', '--diff', 'task-pipeline'); foreign('--update', 'up', '--update');
   foreign('--all', 'uninstall', '--all'); foreign('--bump-pins', 'un', '--dry-run', '--bump-pins');
   foreign('--routers', 'uninstall', '--routers', 'yes');
+  foreign('--allow-downgrade', 'uninstall', '--allow-downgrade'); foreign('--allow-downgrade', 'routers', '--allow-downgrade');
+  foreign('--allow-downgrade', 'wipe', '--allow-downgrade');
   for (const flag of ['--dry-run', '--all', '--no-claude', '--claude-only', '--bump-pins', '--update']) foreign(flag, 'backup', flag);
   foreign('--agent', 'backup', '--agent', 'codex'); foreign('-a', 'backup', '-a', 'codex');
   foreign('--no-claude', 'wipe', '--no-claude'); foreign('--member', 'wipe', '--dry-run', '--member', 'x');

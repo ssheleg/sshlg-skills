@@ -12,8 +12,8 @@
  * lives in the `lib/cli-*.js` module of its area (cut on 2026-11-17, B-357), with
  * the state they share in `lib/cli-core.js`.
  *
- *   npx sshlg-skills install [--agent a,b | --all] [--no-claude] [--claude-only] [--dry-run] [--routers yes|no]
- *   npx sshlg-skills update  [--agent a,b | --all] [--no-claude] [--claude-only] [--bump-pins] [--dry-run]
+ *   npx sshlg-skills install [--agent a,b | --all] [--no-claude] [--claude-only] [--dry-run] [--routers yes|no] [--allow-downgrade]
+ *   npx sshlg-skills update  [--agent a,b | --all] [--no-claude] [--claude-only] [--bump-pins] [--dry-run] [--allow-downgrade]
  *   npx sshlg-skills list
  *   npx sshlg-skills agents
  *   npx sshlg-skills hosts
@@ -26,7 +26,7 @@ const os = require('os');
 
 const {
   ROOT, SKILLS, cliSpec, frozenOperations, log, manifest, pinnedArgv, plan, resolvePayloads,
-  resolveProviders
+  resolveProviders, claudeRoot
 } = require('../lib/cli-core.js');
 const { CODEX_READ_TIMEOUT_MS, refreshCodexPlugins } = require('../lib/cli-codex.js');
 const { cmdConfig } = require('../lib/cli-config.js');
@@ -59,6 +59,7 @@ function parseFlags(argv) {
     else if (a === '--no-claude') f.claude = false;
     else if (a === '--claude-only') f.claudeOnly = true;
     else if (a === '--bump-pins') f.bumpPins = true;
+    else if (a === '--allow-downgrade') f.allowDowngrade = true;
     else if (a === '--dry-run') f.dryRun = true;
     else if (a === '--update') f.mode = 'update';
     else if (a === '--diff') {
@@ -107,8 +108,8 @@ function usageText() {
 Skills: ${SKILLS.map(s => s.name).join(', ')}
 
 Usage:
-  npx sshlg-skills install [--agent a,b | --all] [--no-claude] [--claude-only] [--dry-run] [--routers yes|no]
-  npx sshlg-skills update  [--agent a,b | --all] [--no-claude] [--claude-only] [--bump-pins] [--dry-run]
+  npx sshlg-skills install [--agent a,b | --all] [--no-claude] [--claude-only] [--dry-run] [--routers yes|no] [--allow-downgrade]
+  npx sshlg-skills update  [--agent a,b | --all] [--no-claude] [--claude-only] [--bump-pins] [--dry-run] [--allow-downgrade]
   npx sshlg-skills uninstall [--no-claude] [--dry-run]
                                                       # the reverse of install: family skills out of
                                                       # every channel, plugins, routing block, hooks
@@ -215,6 +216,13 @@ Defaults:
   - --claude-only install/update only the Claude plugins.
   - --bump-pins  (update only) also fast-forward the pinned submodules to their
                  upstream tips (off by default so pins stay reproducible).
+  - install and update exit 3 and change nothing when this machine already
+                holds a newer set: a complete launcher copy in
+                ~/.sshlg-skills/launcher/ or a user-scope Claude plugin newer
+                than this package pins. They name each and the newer
+                launcher's route; no network is read.
+  - --allow-downgrade  (install/update) a deliberate rollback: run anyway,
+                 naming what moves back.
   - --dry-run    (install/update) build the full operation plan (every
                  subprocess, prune, router, runtime and settings.json hook-wiring
                  action), render it, and execute NOTHING. The receipt is
@@ -324,6 +332,14 @@ function main(argv) {
   // `restore` takes a positional archive name.
   if (cmd === 'restore') return cmdRestoreAll(rest) ? 0 : 1;
   const f = parseFlags(rest);
+  if (['install', 'i', 'update', 'up'].includes(cmd)) {
+    // B-397: never move this machine back to an older set by accident. Before the stable copy
+    // below, which would add this older launcher and prune a newer one.
+    const dg = require('../lib/downgradeguard.js');
+    const d = dg.check({ root: ROOT, home: os.homedir(), claudeRoot: claudeRoot(), allow: f.allowDowngrade });
+    for (const line of dg.report(d, { cmd: ['install', 'i'].includes(cmd) ? 'install' : 'update' })) log(line);
+    if (d.refuse) return dg.DOWNGRADE_EXIT;
+  }
   if (['install', 'i', 'update', 'up'].includes(cmd) && !f.dryRun) {
     // B-359: a run from the npx cache moves to a copy npm cannot prune mid-run, then runs there.
     const sc = require('../lib/selfcopy.js');

@@ -236,6 +236,25 @@ npx --yes sshlg-skills@latest list    # what the current release of each member 
 there and behind, `list` to see what the current release of each member is. A member updated on its
 own leaves the bundle in a combination nobody tested, which is why `update` takes no member argument.
 
+### `@latest` never moves a machine back
+
+`npx --yes sshlg-skills@latest update` runs whatever npm's `latest` holds, and npm can lag the released
+tags (on 2026-12-03 npm held 1.92.7 while v1.97.1 was tagged and already installed in a Studio space;
+the run put task-pipeline, super-ux and agent-sync back to older versions). Since v1.97.2, `install`
+and `update` (with `--dry-run` too) first compare the running package with two facts of this machine
+and refuse with **exit 3**, changing nothing, when either is newer:
+
+- the newest complete launcher copy in `~/.sshlg-skills/launcher/<version>-<digest>` (a copy without
+  its `.complete` marker is not counted);
+- a user-scope Claude Code plugin in `installed_plugins.json` newer than this package pins.
+
+The refusal names each newer version and where it is, and the newer launcher's own route, for example
+`node ~/.sshlg-skills/launcher/1.97.1-03d9dd5d72d2/bin/sshlg-skills.js update` (printed as an absolute path). It reads no
+network, so an unreachable registry gives the same answer; equal versions pass. A deliberate rollback
+adds `--allow-downgrade`, which runs as before and names what moves back. The guard ships in the
+package npm serves, so it protects a machine only once npm's `latest` is v1.97.2 or newer: a run of
+1.92.7 itself has no guard.
+
 ### On its own: nightly and when you go idle
 
 ```bash

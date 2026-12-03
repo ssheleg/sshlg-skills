@@ -1,3 +1,15 @@
+## v1.97.2 (2026-12-03): `install` and `update` refuse to move a machine back to an older set
+
+- **Downgrade guard** (B-397, `lib/downgradeguard.js`): before anything changes, and before the launcher copies itself
+  (which also prunes older copies), `install` and `update` compare the running package with the newest complete
+  launcher copy in `~/.sshlg-skills/launcher/` and with the user-scope Claude Code plugins in `installed_plugins.json`.
+  Anything newer refuses the run with exit 3, naming each newer version, where it is and the newer launcher's route
+  (`node <launcher>/bin/sshlg-skills.js update`). No network is read; equal versions pass; `--dry-run` shows the same
+  refusal. `--allow-downgrade` keeps the old behaviour for a deliberate rollback and names what moves back. Cause:
+  on 2026-12-03 at 12:59 UTC `npx --yes sshlg-skills@latest update` ran npm's stale `latest` (1.92.7) in a Studio space
+  that held launcher 1.97.1 and moved task-pipeline, super-ux and agent-sync back (Fabric CEO, board thread 024b9d27).
+  The guard protects a machine once npm's `latest` carries it; 1.92.7 itself has none.
+
 ## v1.97.1 (2026-12-03): agent-sync 1.23.11, one key per guarded register
 
 - **agent-sync 1.23.11** (`1e17e2b2`, tag `v1.23.11`): `acquire` of a guarded path also takes that register's resource

@@ -8,7 +8,26 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-03 release 1.97.1: agent-sync 1.23.11 pinned
+## Current: 2026-12-03 release 1.97.2: `install` and `update` refuse a downgrade (B-397)
+
+**Objective:** Fabric CEO, board thread 024b9d27 (message b1c1bb2e), due 2026-12-03 17:00 UTC: at 12:59 UTC
+`npx --yes sshlg-skills@latest update` ran npm's stale 1.92.7 in a Studio space that held launcher 1.97.1 and moved
+task-pipeline, super-ux and agent-sync back; guard the family updater. **Done:** branch `fix/update-downgrade-guard`
+(from `origin/main` `09f7fee`): [lib/downgradeguard.js](../lib/downgradeguard.js), called in `bin/sshlg-skills.js`
+before the launcher's stable copy; exit 3 and nothing changed when a complete launcher copy or a user-scope Claude plugin
+is newer than the running package, each named with its place and the newer launcher's route; `--allow-downgrade`
+for a deliberate rollback. Docs: README "`@latest` never moves a machine back", SCN-012, usage text, CHANGELOG 1.97.2,
+backlog B-397. **Decisions:** the guard covers `install` as well as `update` (the same pins, the same harm); it reads
+no network (an unreachable registry gives the same answer); project- and local-scope plugin records are not read
+(they belong to their project). **Checks run (focused, the Studio under load emergency):** `test/downgradeguard_test.js`
+16 checks (two mutations of the decision turn it red: 3 and 5 failures), `selfcopy_test`, `updatecheck_test`,
+`cli_unknown_flag_test` (53), `cli_surface_golden_test` (63, rewritten for the usage lines), `no_em_dash_test`,
+`test/validate.py` exit 0. The full `npm test` was not run. **Open:** npm publish waits on B-381's token (Fabric
+question 0ce725d4); until npm's `latest` is 1.97.2 the guard does not run under `@latest`, and spaces keep studio-agent's
+`FAMILY_UPDATE_SAFE` route. **Next task:** when the vault slot holds a token, `npm run publish:npm -- v1.97.2` from a
+clean checkout of the tag, then `npx --yes sshlg-skills@latest update`.
+
+## Previous: 2026-12-03 release 1.97.1: agent-sync 1.23.11 pinned
 
 **Objective:** Fabric CEO board request cc7979b0 (thread 4f9c4333, due 2026-12-10 18:00 UTC; source fabric-agent-contract
 0305d6d0): fix agent-sync's two keys for one guarded register and ship it through the family route. **Done:** agent-sync
