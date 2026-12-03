@@ -1,3 +1,7 @@
+## Unreleased
+
+- **MCP schema bridge exits cleanly** (B-398, `scripts/host-compat/mcp_schema_bridge.py`): it no longer aborts with `Fatal Python error: _enter_buffered_busy` (SIGABRT, a "Python quit unexpectedly" report on macOS) when the server exits while the host keeps stdin open. It flushes and leaves through `os._exit`, so stdin is never finalized under the daemon reader, and a host that closes stdout first ends the session without a traceback. Exit codes are unchanged. The bridge is not in the npm package; installed copies are refreshed by copying the file.
+
 ## v1.97.2 (2026-12-03): `install` and `update` refuse to move a machine back to an older set
 
 - **Downgrade guard** (B-397, `lib/downgradeguard.js`): before anything changes, and before the launcher copies itself

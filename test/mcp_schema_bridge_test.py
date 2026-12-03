@@ -67,6 +67,49 @@ class SchemaBridgeTests(unittest.TestCase):
         self.assertEqual(r.returncode, 7)
         self.assertEqual(r.stdout, b'')
 
+    def test_child_exit_while_host_keeps_stdin_open(self):
+        # B-398: the host (Kimi Code) keeps the bridge's stdin open after the server exits. The
+        # forward_input daemon thread then sits in readline() holding stdin's buffer lock, and the
+        # interpreter's finalization aborted with "Fatal Python error: _enter_buffered_busy"
+        # (SIGABRT, a "Python quit unexpectedly" report on macOS). The bridge must end with the
+        # child's code and no fatal error, every time.
+        for _ in range(5):
+            p = subprocess.Popen([sys.executable, str(SCRIPT), '--', sys.executable, '-c', 'raise SystemExit(3)'],
+                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            try:
+                code = p.wait(timeout=10)
+                stderr = p.stderr.read()
+            finally:
+                p.stdin.close()
+                p.stdout.close()
+                p.stderr.close()
+                if p.poll() is None:
+                    p.kill()
+                    p.wait()
+            self.assertNotIn(b'Fatal Python error', stderr)
+            self.assertEqual(code, 3, stderr)
+
+    def test_host_closes_stdout_first(self):
+        # The host closing its read end first is the end of the session, not a traceback.
+        server = ('import sys,time\nfor i in range(200):\n'
+                  ' print(\'{"id":%d,"result":{}}\' % i, flush=True); time.sleep(0.005)\n')
+        p = subprocess.Popen([sys.executable, str(SCRIPT), '--', sys.executable, '-u', '-c', server],
+                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            p.stdout.readline()
+            p.stdout.close()
+            code = p.wait(timeout=10)
+            stderr = p.stderr.read()
+        finally:
+            p.stdin.close()
+            p.stderr.close()
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+        self.assertNotIn(b'Fatal Python error', stderr)
+        self.assertNotIn(b'Traceback', stderr)
+        self.assertGreaterEqual(code, 0, stderr)
+
 
 if __name__ == '__main__':
     result = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(SchemaBridgeTests))

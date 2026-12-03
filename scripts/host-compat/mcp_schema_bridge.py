@@ -5,6 +5,10 @@ Only outputSchema in tools/list responses changes. Schema true becomes {};
 false, defaults, examples, tool inputs/results and all other messages stay intact.
 The host and upstream server still negotiate their own protocol revision.
 Usage: python3 mcp_schema_bridge.py -- SERVER [ARG ...]
+
+The process ends through os._exit after an explicit flush: the stdin reader is a
+daemon thread blocked in readline() while it holds stdin's buffer lock, and a
+normal interpreter shutdown aborts on that lock (SIGABRT, B-398).
 """
 import json
 import os
@@ -12,6 +16,7 @@ import signal
 import subprocess
 import sys
 import threading
+import traceback
 
 MAPS = ('properties', 'patternProperties', '$defs', 'definitions', 'dependentSchemas')
 SINGLES = ('items', 'contains', 'additionalProperties', 'unevaluatedProperties',
@@ -139,8 +144,13 @@ def main(argv):
             if len(line) > LIMIT:
                 failed.set()
                 break
-            sys.stdout.buffer.write(bridge.response(line))
-            sys.stdout.buffer.flush()
+            try:
+                sys.stdout.buffer.write(bridge.response(line))
+                sys.stdout.buffer.flush()
+            except (BrokenPipeError, OSError):
+                # The host closed its end: the session is over. Stop the server, no traceback.
+                stop()
+                break
     finally:
         try:
             child.wait(timeout=2)
@@ -149,5 +159,26 @@ def main(argv):
     return 1 if failed.is_set() else (128 - child.returncode if child.returncode < 0 else child.returncode)
 
 
+def flush_quietly():
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.flush()
+        except (BrokenPipeError, OSError, ValueError):
+            pass
+
+
+def run(argv):
+    """Run main and leave without interpreter finalization (see the module note)."""
+    try:
+        code = main(argv)
+    except SystemExit as exc:
+        code = exc.code if isinstance(exc.code, int) else (0 if exc.code is None else 1)
+    except BaseException:
+        traceback.print_exc()
+        code = 1
+    flush_quietly()
+    os._exit(code)
+
+
 if __name__ == '__main__':
-    raise SystemExit(main(sys.argv[1:]))
+    run(sys.argv[1:])
