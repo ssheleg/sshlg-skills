@@ -8,26 +8,21 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-03 task-pipeline pin to v1.129.0 prepared, held until GitHub carries the commit
+## Current: 2026-12-03 task-pipeline pin to v1.129.1 (replaces the held 1.129.0 pin)
 
-**Objective:** board request d9bc3bc0 (task-pipeline, thread 182754fe, board task 7bdcb5b9): pin `skills/task-pipeline`
-to v1.129.0 (`6206a2a3f387d195daf7d1368ed59f1706b3e6fc`, annotated tag object `dcee09aa`) instead of the earlier
-v1.121.0 plan, for the next hub release. **Done:** branch `pin/task-pipeline-1.129.0` moves the gitlink from
-`fa142f13` (1.120.0) to `6206a2a`; `skills.json` and `claude-plugin-pins.json` regenerated with
-`scripts/sync-member-pins.js --write` and `scripts/sync-claude-pins.js --write`; README row reads 1.129.0.
-**Open:** the commit and tag are on Forgejo only; at 05:03 UTC on 2026-12-03 `git ls-remote
-https://github.com/ssheleg/task-pipeline.git` showed `main` at `885c3da` (v1.121.2) and no `v1.129.0`, because the
-Studio mirror's IP gate holds them (the mirror's fix goes through the Fabric CEO; task-pipeline posts in the thread when
-they arrive). Until then the structural validator refuses the pin ("no remote ref contains it"), which is correct:
-every clone of the HTTPS GitHub submodule URL would fail. **Checks run:** full `npm test` on the pin (189 suites, 4
-failed): `audit_regressions/ctx-04.06.py` (receipt re-emitted with `--emit`, then OK 6 checks) and
-`cli_surface_golden_test.js` (fixture rewritten with `SSHLG_GOLDEN_WRITE=1`, only the task-pipeline version moved, then
-PASS 63 cases) follow the pin; `validate.py` and `host_env_leak_test.js` (which runs `validate.py` under its trap) fail
-only on the remote-ref line above. No PR is open: this unattended run had no Forgejo API token. **Next task:** when `git ls-remote` on GitHub shows `v1.129.0^{}` =
-`6206a2a`, run `git -C skills/task-pipeline fetch origin`, re-run `npm test` on the branch head, fix the receipts it
-names, merge, cut the next hub release with B-383 (operator in the session), reply in thread 182754fe with the hub
-commit and the install command (tagged checkout, `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update`; npm stays
-behind B-381). The B-383 entry below keeps its next task.
+**Objective:** the Fabric CEO's order of 2026-12-03 (question 41a92406, the redact route): v1.129.0's tag stays on
+Forgejo, task-pipeline ships v1.129.1, the hub pins 1.129.1. **Done:** branch `pin/task-pipeline-1.129.1` (from
+`pin/task-pipeline-1.129.0` at `bf6e812`, whose receipt and golden fixes it keeps) moves the gitlink to
+`0d94e8c5b3a8cddce65b0b8f2ea0a8318d3cf21b` (tag `v1.129.1`, object `2b608fba`), which GitHub carries (`git ls-remote
+https://github.com/ssheleg/task-pipeline.git refs/tags/v1.129.1^{}` = `0d94e8c`, 06:38 UTC). `skills.json`,
+`claude-plugin-pins.json` (`scripts/sync-member-pins.js --write`, `scripts/sync-claude-pins.js --write`), the README row,
+`test/fixtures/cli-surface.json` (`SSHLG_GOLDEN_WRITE=1`) and `ctx-04.06` (`--emit`) follow the pin.
+**Why 1.129.0 never shipped:** the Studio mirror's IP gate held the diff to GitHub, because backlog rows already public
+next to the new ones match its private store; v1.129.1 rewords and moves the new rows (task-pipeline CHANGELOG).
+**Checks run:** recorded in the hub PR (`npm test` on the Studio). **Open:** the next hub release with B-383 (tag) and
+npm behind B-381; until then machines install from a hub checkout (`env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js
+update`), never `npx sshlg-skills@latest update` (npm 1.92.7 pins task-pipeline 1.114.0). Branch
+`pin/task-pipeline-1.129.0` is superseded and may be deleted.
 
 ## Previous: 2026-12-01 B-383 C2: the render's incidents, their filing on the board, the hand-edit deny
 
