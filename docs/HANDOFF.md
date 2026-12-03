@@ -17,8 +17,15 @@ PR #56 on Forgejo squash-merged as `1e17e2b2`, annotated tag `v1.23.11`; race te
 the Studio at the merged tree: 27 suites pass. This branch `pin/agent-sync-1.23.11` moves the gitlink and follows it in
 `skills.json`, `claude-plugin-pins.json` (`scripts/sync-member-pins.js --write`, `scripts/sync-claude-pins.js
 --write`), the README row, `test/fixtures/cli-surface.json` (`SSHLG_GOLDEN_WRITE=1`) and `ctx-04.06` (`--emit`); version
-1.97.1. **Checks run:** recorded in the hub PR. **Next task:** after the merge, tag `v1.97.1`, publish with
-`npm run publish:npm -- v1.97.1` from a clean checkout of the tag, run `npx --yes sshlg-skills@latest update`, reply on
+1.97.1, merged as `03d9dd5d` (PR #383), annotated tag `v1.97.1`. **Checks run:** recorded in PR #383. **State at 10:21 UTC:**
+`npm run publish:npm -- v1.97.0` on the Studio answered `needs-2fa-bypass` (the vault slot was copied there by stdin, the
+move recorded in Observatory); nothing is on npm, `latest` is still 1.92.7, so the owner's token (Fabric questions
+0ce725d4, e3f6084f) still gates npm. The Studio mirror holds `main` and `v1.97.0` on its IP gate, which scans unchanged
+diff context (added lines pass); relayed to fabric-workspace through the Fabric CEO (board request cdd56518). This Mac
+runs agent-sync 1.23.11 from a clean `git archive v1.97.1` (`node bin/sshlg-skills.js update`; installed
+`agent_sync.py` sha256 equals the tag's). **Next task:** after the merge, tag `v1.97.1`, publish with
+`npm run publish:npm -- v1.97.0`, then `-- v1.97.1`, each from a clean checkout of its tag, once the slot holds a token
+that bypasses 2FA, run `npx --yes sshlg-skills@latest update`, reply on
 board thread 4f9c4333 with the version and commit.
 
 ## Previous: 2026-12-03 release 1.97.0 and the npm publish route without GitHub Actions (B-381)
