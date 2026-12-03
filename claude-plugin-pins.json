@@ -1093,8 +1093,8 @@
     {
       "name": "task-pipeline",
       "repo": "ssheleg/task-pipeline",
-      "commit": "fa142f1342352caccdabe7b3ad469e3a55cd70bb",
-      "version": "1.120.0",
+      "commit": "6206a2a3f387d195daf7d1368ed59f1706b3e6fc",
+      "version": "1.129.0",
       "pluginInstall": "task-pipeline@task-pipeline",
       "pluginPath": "plugins/task-pipeline",
       "entry": {
@@ -1102,7 +1102,7 @@
         "displayName": "Task Pipeline",
         "source": "./plugins/task-pipeline",
         "description": "Runs a substantial task through a mandatory built-in intake grill, then 10 gated stages (docs, brainstorm+decompose, spec, plan, subagent build, tests, lint/deploy, post-deploy, docs/wiki, acceptance). Every stage's doctrine is built into the skill — no companion plugin required — with typed auto/judgment/manual gates, a frozen requirement spine that closes with evidence, a work board and a verification ledger that outlive a run, an exposure line naming what shipped unconfirmed, a progress rail computed from the project's own config, a proportional short path for small changes, a loop guard whose ceilings stop and record a blocker, and stage-3 tracks for what a product does, how it sounds and how it looks. Two modes need no task: `checkup` (what is unverified) and `setup` (audit existing docs); a third, `waves`, takes the whole board and closes it in waves that each finish in one pass. Retro insights can publish upstream as issues, opt-in and redacted.",
-        "version": "1.120.0",
+        "version": "1.129.0",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -1125,7 +1125,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "43ab35ffdc616fbfc61cdbcb0b7a48cd558d8527c66df4f8de7693010459c606",
+          "sha256": "7f0123ab0861eb58554eb3d52061497da55e444ca0a000e7664ff73e11f25d81",
           "bytes": 1529
         },
         {
@@ -1430,8 +1430,8 @@
         },
         {
           "path": "skills/task-pipeline/references/continuity.md",
-          "sha256": "fb1d665ebaecd659ab2315dab4068c8d18a27bde0d331c0058c6f8f25002cedb",
-          "bytes": 31309
+          "sha256": "f08fc4640bfd2da83d7e6927b52c2ca3ca3d5fa05f1227026aa8737f3186b9fb",
+          "bytes": 31232
         },
         {
           "path": "skills/task-pipeline/references/conventions.md",
@@ -1440,8 +1440,8 @@
         },
         {
           "path": "skills/task-pipeline/references/cycle-guard.md",
-          "sha256": "05da5c489c384930bdfb745340337008549f3bfa31db0fab3131c137cc6a7483",
-          "bytes": 5531
+          "sha256": "38d100cfdbde133e6622a098210811a5ea122497dbe98d4e846d6e4f241c146b",
+          "bytes": 5669
         },
         {
           "path": "skills/task-pipeline/references/decomposition.md",
@@ -1555,8 +1555,8 @@
         },
         {
           "path": "skills/task-pipeline/references/progress.md",
-          "sha256": "87f8abfb4e12e4883575bf8e25ece674bdad4721ef89b6c7c492ff48e26d565a",
-          "bytes": 25857
+          "sha256": "0cdfbb407c686eeb1ad2a18831a5b5896b434c97f7800efa49127b8ac92bc8c4",
+          "bytes": 25911
         },
         {
           "path": "skills/task-pipeline/references/release-impact.md",
@@ -1585,8 +1585,8 @@
         },
         {
           "path": "skills/task-pipeline/references/spec-protocol.md",
-          "sha256": "b29f1d428ff5db4d56fea6074cbc8aa4c948cf1d1bcbbee2260f8defc38261d6",
-          "bytes": 6143
+          "sha256": "9eeb17ddb5f12668e02def5aa8ccce839ed666948454de08fcc748faaaf5f3b6",
+          "bytes": 6684
         },
         {
           "path": "skills/task-pipeline/references/spec.md",
@@ -1625,8 +1625,8 @@
         },
         {
           "path": "skills/task-pipeline/references/stage-06-tests.md",
-          "sha256": "fe83e47cd9b90ad44c3561590ec8e939308a8f8322c84e7f5172b3b3929eb9e3",
-          "bytes": 984
+          "sha256": "bc16a5441e717961b717e33b51e8b6636f1b44eaadddb0c881f08b4b3b7fb778",
+          "bytes": 1073
         },
         {
           "path": "skills/task-pipeline/references/stage-07-lint-deploy.md",
@@ -1650,8 +1650,8 @@
         },
         {
           "path": "skills/task-pipeline/references/stages.md",
-          "sha256": "294225255a05e3de5b3d430a4f8bf487b25ea7556e5a5da231fcddd991128e54",
-          "bytes": 41430
+          "sha256": "6af8181e63c857c6a35d5f497013c4a040574c0b10d5784e839689de6c838ba2",
+          "bytes": 41585
         },
         {
           "path": "skills/task-pipeline/references/tdd.md",
@@ -1695,8 +1695,8 @@
         },
         {
           "path": "skills/task-pipeline/scripts/cycle_guard.py",
-          "sha256": "299b59654641fc0f09c2e21870829a0456dd47fdf7dbaa7857bc14ce7aaf8e42",
-          "bytes": 93462
+          "sha256": "0998fae03b6916610fd2fcf8bfc0d9ccdef32e9de258f88347b7ab7f10340de2",
+          "bytes": 111126
         },
         {
           "path": "skills/task-pipeline/scripts/design_gate.py",
@@ -1750,8 +1750,8 @@
         },
         {
           "path": "skills/task-pipeline/scripts/resource_guard.py",
-          "sha256": "6a66cb6b1e2826b3825e4f8c18a995eaa9934deda4b24a4d9c98b8c44e143abc",
-          "bytes": 13706
+          "sha256": "5b27c3fdcdbc82f3201b016c12bd038e0722e60bc341cae8330e0582e8a428ad",
+          "bytes": 17203
         },
         {
           "path": "skills/task-pipeline/scripts/retro_budget.py",
@@ -1765,8 +1765,8 @@
         },
         {
           "path": "skills/task-pipeline/scripts/spec_protocol.py",
-          "sha256": "42eb7219310d43008be8deb35d695a3cf405b2f3291854ce8a74a42b3c4bcb96",
-          "bytes": 35172
+          "sha256": "80d518f11c9f13f11bf3dae01094fb0c2023ce2dd6b6d1e8e70c694116f58e21",
+          "bytes": 42743
         },
         {
           "path": "skills/task-pipeline/scripts/spend.py",
@@ -1795,8 +1795,8 @@
         },
         {
           "path": "skills/task-pipeline/SKILL.md",
-          "sha256": "91920a14f03b030cc92b332dd5d10e93bedaebb46210daf1099b349e4d5943f8",
-          "bytes": 16641
+          "sha256": "829eaca62186b186cb7f168d6f3179ae5ab700af01083fdfdbf4c916000110e6",
+          "bytes": 16648
         },
         {
           "path": "skills/task-pipeline/templates/adr.md",
@@ -1925,8 +1925,8 @@
         },
         {
           "path": "skills/task-pipeline/templates/route-plan.schema.json",
-          "sha256": "ec2a6de2f118565fb9ed0efa7eaaa14901005a04d81da490b5ab02119938e819",
-          "bytes": 6580
+          "sha256": "4d9a1f82eb3d39ac559e26d5626fe587d3561fd52f61077946478eb8d64ccbad",
+          "bytes": 7387
         },
         {
           "path": "skills/task-pipeline/templates/routing-rule.md",
@@ -1935,8 +1935,8 @@
         },
         {
           "path": "skills/task-pipeline/templates/run.md",
-          "sha256": "af3b7191fd8a30685677de970b347fb636b09aab62cef5d59e2e8349e58aae22",
-          "bytes": 13505
+          "sha256": "6b6d632760f5afb2df2a117f307bd74a08932507dd969ad8faf4aad45ae5a377",
+          "bytes": 13716
         },
         {
           "path": "skills/task-pipeline/templates/stage-coverage.sh",

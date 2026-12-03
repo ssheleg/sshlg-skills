@@ -8,7 +8,25 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-01 B-383 C2: the render's incidents, their filing on the board, the hand-edit deny
+## Current: 2026-12-03 task-pipeline pin to v1.129.0 prepared, held until GitHub carries the commit
+
+**Objective:** board request d9bc3bc0 (task-pipeline, thread 182754fe, board task 7bdcb5b9): pin `skills/task-pipeline`
+to v1.129.0 (`6206a2a3f387d195daf7d1368ed59f1706b3e6fc`, annotated tag object `dcee09aa`) instead of the earlier
+v1.121.0 plan, for the next hub release. **Done:** branch `pin/task-pipeline-1.129.0` moves the gitlink from
+`fa142f13` (1.120.0) to `6206a2a`; `skills.json` and `claude-plugin-pins.json` regenerated with
+`scripts/sync-member-pins.js --write` and `scripts/sync-claude-pins.js --write`; README row reads 1.129.0.
+**Open:** the commit and tag are on Forgejo only; at 05:03 UTC on 2026-12-03 `git ls-remote
+https://github.com/ssheleg/task-pipeline.git` showed `main` at `885c3da` (v1.121.2) and no `v1.129.0`, because the
+Studio mirror's IP gate holds them (the mirror's fix goes through the Fabric CEO; task-pipeline posts in the thread when
+they arrive). Until then the structural validator refuses the pin ("no remote ref contains it"), which is correct:
+every clone of the HTTPS GitHub submodule URL would fail. **Checks run:** `npm test` on the branch: the structural
+validator fails only on that line (log in the PR). **Next task:** when `git ls-remote` on GitHub shows `v1.129.0^{}` =
+`6206a2a`, run `git -C skills/task-pipeline fetch origin`, re-run `npm test` on the branch head, fix the receipts it
+names, merge, cut the next hub release with B-383 (operator in the session), reply in thread 182754fe with the hub
+commit and the install command (tagged checkout, `env -u CLAUDE_CONFIG_DIR node bin/sshlg-skills.js update`; npm stays
+behind B-381). The B-383 entry below keeps its next task.
+
+## Previous: 2026-12-01 B-383 C2: the render's incidents, their filing on the board, the hand-edit deny
 
 **Objective:** the same unattended run (task cc24fc42): merge #404 after its full gate, then the rest of B-383's C2.
 **Done:** #404 (`rules render` writes each passed view as its file's block) squash-merged as `12244a35` after its full
