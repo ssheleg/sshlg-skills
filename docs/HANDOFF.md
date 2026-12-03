@@ -8,7 +8,22 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-03 release 1.97.3: the nightly job logs and stays ours without its comment (B-399, B-400)
+## Current: 2026-12-04 release 1.97.4: sheleg-design 1.70.0 pinned
+
+**Objective:** board request 2f419067 (sheleg-design's project, rule R67, CEO request ecde6c60, due 2026-12-04 18:00
+UTC): pin sheleg-design 1.70.0 (Forgejo `ssheleg/sheleg-design-skill` tag `v1.70.0` = `db70a37d`, also on GitHub) per
+CONTRIBUTING's pin section; the hub still pinned 1.68.0 (`4c0accc`), so 1.69.0 to 1.69.3 arrive with it. **Done:**
+branch `pin/sheleg-design-1.70.0` (from `origin/main` `0d71fb7`) moves the gitlink and follows it in `skills.json`,
+`claude-plugin-pins.json` (`scripts/sync-member-pins.js --write`, `scripts/sync-claude-pins.js --write`), the README
+row, `test/fixtures/cli-surface.json` (`SSHLG_GOLDEN_WRITE=1`) and `ctx-04.06` (`--emit`); version 1.97.4 and its
+CHANGELOG section. Forgejo API through `fj.sh api` (the vault's token on stdin), which the requester's run could not
+reach. **Checks run:** `python3 test/validate.py` exit 0 and `npm test` on the PR head, recorded in the PR.
+**Open:** npm publish still waits on B-381's token (question 0ce725d4); `npx --yes sshlg-skills@latest` runs npm's
+1.92.7 until then, so `@latest list` cannot show 1.70.0 and a machine takes the pin from the tag's checkout
+(`node bin/sshlg-skills.js update`). **Next task:** when the vault slot holds a token, `npm run publish:npm -- v1.97.4`
+(after 1.97.0 to 1.97.3) from a clean checkout of the tag, then `npx --yes sshlg-skills@latest list`.
+
+## Previous: 2026-12-03 release 1.97.3: the nightly job logs and stays ours without its comment (B-399, B-400)
 
 **Objective:** Fabric CEO relaying studio-agent board request 24a69387 (2026-12-03 15:48 UTC, due 2026-12-04 12:00 UTC):
 a space's plist rewritten at 11:28 UTC by a comment-dropping writer (log paths added) made 1.97.1 call its own job a

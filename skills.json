@@ -131,7 +131,7 @@
       "skillNames": [
         "sheleg-design"
       ],
-      "version": "1.68.0",
+      "version": "1.70.0",
       "entry": "/sheleg-design",
       "role": "how it looks and moves",
       "npm": "sheleg-design-skill",
@@ -148,7 +148,7 @@
           "note": "the catalogue, rendered from each pack's own token layer — a data surface too large for this page, kept where it is built"
         }
       ],
-      "commit": "4c0acccfa65aa4f95b0cdc0bf9f4fbae44ec4a98"
+      "commit": "db70a37dd710faf5357408ddb47a71d5b0fc8edf"
     },
     {
       "name": "seo-aeo-audit",

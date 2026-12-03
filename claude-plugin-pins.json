@@ -2278,8 +2278,8 @@
     {
       "name": "sheleg-design",
       "repo": "ssheleg/sheleg-design-skill",
-      "commit": "4c0acccfa65aa4f95b0cdc0bf9f4fbae44ec4a98",
-      "version": "1.68.0",
+      "commit": "db70a37dd710faf5357408ddb47a71d5b0fc8edf",
+      "version": "1.70.0",
       "pluginInstall": "sheleg-design@sheleg-design-skill",
       "pluginPath": "plugins/sheleg-design",
       "entry": {
@@ -2287,7 +2287,7 @@
         "displayName": "SHELEG Design",
         "source": "./plugins/sheleg-design",
         "description": "SHELEG Design methodology: cinematic scroll-driven landing pages (single scroll clock, layered degrade-to-calm motion, WebGL particle formations), a motion doctrine that decides whether to animate before it decides how, and forty pluggable visual style packs, each with a ready-made token layer — instrument-console (near-black aerospace console; technical systems and infrastructure), editorial-luxury (cream and espresso; editorial, research, premium B2B), workbench (quiet light/dark UI; dashboards, admin, internal tools), briefing-room (dark 16:9 deck; investor and board presentations), atrium (cream daylight; consumer health and high-trust DTC), babylove (white with orange; SEO SaaS, long time-to-value, disconnected states), patchbay (black with mint-cyan; engines, buses, pipelines, OSS front doors), nameplate (cool slab with coral; press, certification and third-party trust), rimlight (white with blue light; studios, services and case studies), onionskin (white working sheet; developer and AI infrastructure), deskmate (warm beige with a dusk bleed; AI coworkers and chat-native agents), test-drive (warm paper with one coral; self-serve SaaS proven by the live product), surveyor (peach paper with teal and pink; visibility, monitoring and benchmark tools), chorus (warm paper under a crosshair grid, with a cut-corner bubble; AI-search visibility, brand monitoring and community marketing), phosphor (green-black terminal with digital rain; agent products and story-told launches), outrank (white with violet; one brand across marketing and product), orchard (warm oat slabs; friendly biotech and wellness), field-notes (ruled green paper; auditable open-source developer tools), showroom (white gallery; product-led companies selling the app), blueprint (white technical stock; vector, storage and query infrastructure), prism (iridescent hard edge; command-first OSS infrastructure), maquette (near-black table; enterprise data infrastructure), cyclorama (looping pastel field; applied-AI consultancies), scoreboard (warm paper; growth, ads and accumulating metrics), datasheet (off-white specification; fraud, identity and device intelligence), manpage (cream manual; APIs, SDKs, CLIs and MCP servers), pigeonhole (filed white field; inbox, ticket and CRM triage), roster (faint square grid; platforms sold through who uses them), ora (warm coal; machine verdicts, audits and protocol traces), tenor (warm management paper; agent operations and autonomous back office), ledger (cream ruled console; analysts, BI and warehouse agents), paperclip (monochrome coal; orchestrators, schedulers and job runners), awning (white commerce forecourt; storefront, payroll and billing platforms), router (pale console with hairlines; dashboard, billing and inventory surfaces), daylight (bright portal with one shadow; client onboarding and service portals), notation (restrained technical hairlines; OSS, docs and developer workspaces), almanac (oatmeal editorial paper; manifestos and category-defining pages), vitrine (serif trust display; evaluated B2B, security and compliance), proscenium (white demo sequence; product tours and launch pages), bulletin (cheerful outlined bands; broad SMB and agency platforms). Ships the sheleg-design skill, the architecture reference, the motion doctrine, the Figma and Claude Design bridges, AI-surface patterns, the packs' token CSS, and the /sheleg-design command.",
-        "version": "1.68.0",
+        "version": "1.70.0",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -2314,7 +2314,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "54b0284f506fd55dab9d006f2cb2228c37dc8f05a783fb926f7987725b132b71",
+          "sha256": "b148799cfd8e63f0f18a06b4a2792b8d27f7489ada497bc0d845d100950d65c0",
           "bytes": 3981
         },
         {
@@ -2343,6 +2343,11 @@
           "bytes": 2000
         },
         {
+          "path": "skills/sheleg-design/ART_DIRECTOR.md",
+          "sha256": "bff2630d606366b55f491ee4337fc5992e2ec50c4bd4510dbbfa015e9124c3f1",
+          "bytes": 10171
+        },
+        {
           "path": "skills/sheleg-design/CALIBRATION.md",
           "sha256": "b4d762b352260888d663414f9ffa7b91cfa11c5eaaae31c69de41a887b60f744",
           "bytes": 2344
@@ -2354,8 +2359,8 @@
         },
         {
           "path": "skills/sheleg-design/CREATIVE_DIRECTOR.md",
-          "sha256": "b3e66f9d6f398215ba275f9febe1f0a62d3c71c4c8667dccf176bdef8ddbf63f",
-          "bytes": 32878
+          "sha256": "5f11bfb8140a2aedf340030167748c8bcae77f3ab0e616a94b2f14390997ceb5",
+          "bytes": 37057
         },
         {
           "path": "skills/sheleg-design/DESIGN_SYNC_BRIDGE.md",
@@ -2369,8 +2374,8 @@
         },
         {
           "path": "skills/sheleg-design/KNOWLEDGE_PROVENANCE.md",
-          "sha256": "f9d5bcb6900738c1deb0951da8de5bfd5f4a483470455feb3a61020c0625399a",
-          "bytes": 29285
+          "sha256": "517c10eb72f961f8277f37dc48b93e2953a43f324a6889da04472daa59644ab5",
+          "bytes": 29734
         },
         {
           "path": "skills/sheleg-design/LAYOUT_CRAFT.md",
@@ -2384,8 +2389,8 @@
         },
         {
           "path": "skills/sheleg-design/MOTION_DOCTRINE.md",
-          "sha256": "219f340bcc53177f543fe37a582f580f5634fd4d9d1638d79fc2d8e7b635b7ef",
-          "bytes": 27379
+          "sha256": "4e99476179510b2f1df9fdf4d952d80c960d7719be7e8cebca47c22c57581461",
+          "bytes": 27877
         },
         {
           "path": "skills/sheleg-design/MOTION_PRODUCTION.md",
@@ -2399,13 +2404,13 @@
         },
         {
           "path": "skills/sheleg-design/SKILL.md",
-          "sha256": "1036c57c5d2fad7f67579d93eea29384c3cd70b5246bfc1e7570fc687fead1d0",
-          "bytes": 19953
+          "sha256": "ff1175b8870441cf1e349642f85bdce04698060968c501b0c412bbd13ad2b4ca",
+          "bytes": 20175
         },
         {
           "path": "skills/sheleg-design/SLOP_MARKERS.md",
-          "sha256": "11e13ea8f8de4ea71f9eccdb10092c9daf81829d92f5b7d7a8ae58b15a2a9a57",
-          "bytes": 23191
+          "sha256": "239daf9dac9f885247ac6e7905d1ad6e532ab13f50d40192c25da201e76dcfb7",
+          "bytes": 24741
         },
         {
           "path": "skills/sheleg-design/STYLE_PACK_INDEX.md",
@@ -2824,8 +2829,13 @@
         },
         {
           "path": "skills/sheleg-design/templates/director-record.md",
-          "sha256": "2b2d98d80f8a4935557c8945d7b3b5e7571a8824f93cf3ffdbdb1b3321c43d83",
-          "bytes": 6339
+          "sha256": "28846ed2bcdee899823e1ffcd506c0c94457870b5842cc2428223c531b9795a1",
+          "bytes": 7806
+        },
+        {
+          "path": "skills/sheleg-design/templates/one-prompt-brief.md",
+          "sha256": "d95c755b158465d9a3a8a80da91c667f068beba0c881aa7eaf8e949ce1ed13fc",
+          "bytes": 2516
         },
         {
           "path": "skills/sheleg-design/TYPE_CRAFT.md",
@@ -2839,8 +2849,8 @@
         },
         {
           "path": "skills/sheleg-design/VISUAL_REVIEW.md",
-          "sha256": "2b827d990a012943e2d74124b2d0412d7ce57a24224589a02ead29f6e50921f1",
-          "bytes": 9045
+          "sha256": "3528f2523cadc0b1795ddacbfa5a6eaa0e20754b5634c2f4e4af35784c3cfec5",
+          "bytes": 9716
         }
       ]
     },

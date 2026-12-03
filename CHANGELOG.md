@@ -1,3 +1,15 @@
+## v1.97.4 (2026-12-04): sheleg-design 1.70.0, every design delivery ends on the art director's verdict
+
+- **sheleg-design 1.70.0** (`db70a37d`, tag `v1.70.0`; the pin was 1.68.0, so 1.69.0 to 1.69.3 arrive with it): a new
+  `ART_DIRECTOR.md` closes every piece of design work with a written accept, iterate or reject, judged by a blind panel
+  of three or more model families other than the generator's, over a checklist where an unmeasured row blocks like a
+  failure (rule R67 of the agents database, board request ecde6c60); a new `templates/one-prompt-brief.md` turns one
+  sentence into a full brief; the director record gains a `Verdict` that `--check-record` enforces, so **a record that
+  passed under 1.69 fails until it carries one**. 1.69.0 added the never and keep register, the brand character's single
+  source, judging at the size shown and slop markers V050 to V052; 1.69.2 and 1.69.3 fixed the README's X link and the
+  member's verification ledger. Pinned in `skills.json`, `claude-plugin-pins.json`, the README row, the CLI golden and
+  `ctx-04.06`.
+
 ## v1.97.3 (2026-12-03): the nightly job logs, stays ours without its comment, and a stale run keeps newer launchers
 
 - **The LaunchAgent logs** (B-399 (a), `lib/updatesched.js`): `StandardOutPath` and `StandardErrorPath` are
