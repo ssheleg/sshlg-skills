@@ -72,11 +72,28 @@ const DENIED = [
   ['a compound part ending in PASSWORD', 'echo $DBPASSWORD', 'expansion-into-print'],
   ['a default that looks like a slice', 'echo ${API_KEY:-4}', 'expansion-into-print'],
   ['a safe length beside a real leak', 'echo ${#A_KEY} $B_TOKEN', 'expansion-into-print'],
+  // 2026-12-03, project-observatory session fe2f8367: a TypeScript constant holding a JWT secret was shown
+  // through a home-made redaction, `git show main:src/auth/constants/jwtConstants.ts | sed -E "s/([\"\x27`])
+  // [^\"\x27`]{6,}([\"\x27`])/\1<value>\2/g"`. BSD sed does not read \x27 inside a bracket, so the class
+  // excluded the digits 2 and 7 and a hex secret holding either was printed whole. A regex written to hide a
+  // value proves nothing about the value: the class is refused, whatever the producer and the pattern.
+  ['a constant shown through a sed redaction (the 2026-12-03 leak)',
+   'git show main:src/auth/constants/jwtConstants.ts | sed -E "s/([\\"\\x27`])[^\\"\\x27`]{6,}([\\"\\x27`])/\\1<value>\\2/g" | head -8',
+   'regex-redaction'],
+  ['cat into sed that writes [redacted]', 'cat config/app.yml | sed -E "s/(token: ).*/\\1[redacted]/"', 'regex-redaction'],
+  ['grep into sed that writes ***', 'grep -rn api_key src/ | sed "s/=.*/=***/"', 'regex-redaction'],
+  ['a perl redaction', 'git show HEAD:docker-compose.yml | perl -pe "s/(PASSWORD=).*/$1REDACTED/"', 'regex-redaction'],
+  ['sed reading the file itself to redact', 'sed -E "s/(secret\\s*=\\s*).*/\\1<redacted>/" src/settings.py', 'regex-redaction'],
 ];
 
 // Every one of these is ordinary work, and denying any of them is how the guard
 // stops being obeyed. They are the point of the suite, not its afterthought.
 const ALLOWED = [
+  // The redaction rule refuses SHOWING output through a masking regex, never editing a file in place or a
+  // substitution that hides nothing.
+  ['sed -i editing a file in place', 'sed -i "" "s/<value>/42/" docs/table.md'],
+  ['a substitution that masks nothing', 'git log --oneline | sed "s/^/  /"'],
+  ['a placeholder written into a new file', 'sed "s/NAME/<value>/" template.txt > out.txt'],
   ['a header the request needs — the legitimate use',
    'curl -sS -H "Authorization: Bearer $OPENROUTER_API_KEY" https://openrouter.ai/api/v1/key'],
   ['the safe presence check', '[ -n "$OPENROUTER_API_KEY" ] && echo set'],
