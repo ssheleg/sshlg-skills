@@ -1093,8 +1093,8 @@
     {
       "name": "task-pipeline",
       "repo": "ssheleg/task-pipeline",
-      "commit": "0d94e8c5b3a8cddce65b0b8f2ea0a8318d3cf21b",
-      "version": "1.129.1",
+      "commit": "a0146739a502d050ea55e2dc911722c6ac9cb0b2",
+      "version": "1.131.1",
       "pluginInstall": "task-pipeline@task-pipeline",
       "pluginPath": "plugins/task-pipeline",
       "entry": {
@@ -1102,7 +1102,7 @@
         "displayName": "Task Pipeline",
         "source": "./plugins/task-pipeline",
         "description": "Runs a substantial task through a mandatory built-in intake grill, then 10 gated stages (docs, brainstorm+decompose, spec, plan, subagent build, tests, lint/deploy, post-deploy, docs/wiki, acceptance). Every stage's doctrine is built into the skill — no companion plugin required — with typed auto/judgment/manual gates, a frozen requirement spine that closes with evidence, a work board and a verification ledger that outlive a run, an exposure line naming what shipped unconfirmed, a progress rail computed from the project's own config, a proportional short path for small changes, a loop guard whose ceilings stop and record a blocker, and stage-3 tracks for what a product does, how it sounds and how it looks. Two modes need no task: `checkup` (what is unverified) and `setup` (audit existing docs); a third, `waves`, takes the whole board and closes it in waves that each finish in one pass. Retro insights can publish upstream as issues, opt-in and redacted.",
-        "version": "1.129.1",
+        "version": "1.131.1",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -1125,7 +1125,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "4b1d79c0d0dcc8a6b57919fd53c08c1be924a700858775b829764c09d2fd1c7f",
+          "sha256": "1ba0a2a8b01cc184eed05d91d2eb622ae085a91f8fe5d626f79e87cebb836317",
           "bytes": 1529
         },
         {
@@ -1195,8 +1195,8 @@
         },
         {
           "path": "hooks/memory-nudge.sh",
-          "sha256": "1f8908d530404537f588d1978f285b1701fcf83862aec54ab6fbd85e40a82b5e",
-          "bytes": 4619
+          "sha256": "87587699cb908f4d1115b3d13625f961c0ccc4705c06faf86e1dc254abb08b81",
+          "bytes": 6795
         },
         {
           "path": "hooks/release-gate.sh",
@@ -1205,8 +1205,8 @@
         },
         {
           "path": "hooks/run-lifecycle.sh",
-          "sha256": "c95134e94fc1c2be41a29921d17c6819948f9156647c7456ea8837de94871f46",
-          "bytes": 4265
+          "sha256": "0bffb4901371894c7a1dafad3852d989ade8449bf40d9c9e6f5a534ee0ef95d0",
+          "bytes": 4588
         },
         {
           "path": "hooks/task-prompt-nudge.sh",
@@ -1255,13 +1255,13 @@
         },
         {
           "path": "skills/evidence-docs/scripts/docgraph.py",
-          "sha256": "493fd1660ad0afbe97e1379abe3007fd31f1402fbec71899ee1c5206ea7b1dbb",
-          "bytes": 41902
+          "sha256": "37580ff637d5fef1606cc68cbd6ca7582531b086b046dca169ed17fee2bb0316",
+          "bytes": 41904
         },
         {
           "path": "skills/evidence-docs/SKILL.md",
-          "sha256": "e953898e965023a44821d0e916ec656080139243cea04a76e3bbe2af0d8ce45e",
-          "bytes": 10036
+          "sha256": "a99cbe381d9fceed0b18e45aefdf6385372937f75aba2d88f9db19d737c0bdf1",
+          "bytes": 10054
         },
         {
           "path": "skills/evidence-docs/templates/decisions.md",
@@ -1290,8 +1290,8 @@
         },
         {
           "path": "skills/project-audit/SKILL.md",
-          "sha256": "088bb811e2a12f3605729b0da371e68cfec80e8d12082881e8d4d0c753d74460",
-          "bytes": 20834
+          "sha256": "642136623c77ce42c098eef38e6c1ad7ecd0cd06d2d70027082f9134c76a2ca6",
+          "bytes": 20850
         },
         {
           "path": "skills/task-pipeline/assets/consilium.example.json",
@@ -1370,8 +1370,8 @@
         },
         {
           "path": "skills/task-pipeline/references/acceptance.md",
-          "sha256": "1b762687984e3643529ec83b10786e2692ea6cfadca7762988a8f8101cfb5040",
-          "bytes": 26802
+          "sha256": "4e15348f47eff9cad338e114a2b16a0caaea769a0bc67ea03bb01c3f0e6017af",
+          "bytes": 26504
         },
         {
           "path": "skills/task-pipeline/references/adoption.md",
@@ -1425,8 +1425,8 @@
         },
         {
           "path": "skills/task-pipeline/references/consilium.md",
-          "sha256": "63a248a6e862d0185b9ef2afe54945527f3162155e72d1f683501dc1e2db108a",
-          "bytes": 3069
+          "sha256": "f8f319f0d815090008cd04c364499e85bda2a0baf284ebfd7e572b711932bb21",
+          "bytes": 3089
         },
         {
           "path": "skills/task-pipeline/references/continuity.md",
@@ -1530,8 +1530,8 @@
         },
         {
           "path": "skills/task-pipeline/references/model-tiering.md",
-          "sha256": "be39908e72270ee498bea193e5fab2334060f17e5d2054b23ce7cd265aae6a3c",
-          "bytes": 5941
+          "sha256": "d7d5278df6c0aa741e4786a1ef2ed5b7c76d2bd2d1dbeefe543a3561b55ae9a2",
+          "bytes": 5623
         },
         {
           "path": "skills/task-pipeline/references/planning.md",
@@ -1585,18 +1585,18 @@
         },
         {
           "path": "skills/task-pipeline/references/spec-protocol.md",
-          "sha256": "9eeb17ddb5f12668e02def5aa8ccce839ed666948454de08fcc748faaaf5f3b6",
-          "bytes": 6684
+          "sha256": "4ffc57bb8b435157408f4f5dda9c8eaf6a42c6561830bdb40f537577ec1f6fa8",
+          "bytes": 7404
         },
         {
           "path": "skills/task-pipeline/references/spec.md",
-          "sha256": "44b5f18fbe8b89c3ce8213436151459e0b75dd94ea147509f601c46532775d80",
-          "bytes": 20203
+          "sha256": "599d5bc40e5e9f9450e48ee3ee29b8ba001105526703812c1c6de94e1f5cbfe0",
+          "bytes": 20207
         },
         {
           "path": "skills/task-pipeline/references/stage-00-intake.md",
-          "sha256": "ae9944eb72e580127e6513091b2222e38d68f20b1a0fe0b8c2cd2c80ab425666",
-          "bytes": 15930
+          "sha256": "8b1af5bca2f76c92773909852544f7292b76c97d8b3d20231bdf13be49b6b7cd",
+          "bytes": 16072
         },
         {
           "path": "skills/task-pipeline/references/stage-01-docs-study.md",
@@ -1605,23 +1605,23 @@
         },
         {
           "path": "skills/task-pipeline/references/stage-02-brainstorm.md",
-          "sha256": "492b68e4e060761d45ad868a1ea018dced3157b35be4511df2a8ab73639d20a3",
-          "bytes": 4014
+          "sha256": "676f421b6668c214cf42dfc1ed66ba42b1b5c1531cf2eff0b58212982ff6ce53",
+          "bytes": 4089
         },
         {
           "path": "skills/task-pipeline/references/stage-03-spec.md",
-          "sha256": "b788f3239d7540531165b418400c833059e3b71b9c58bc14ce914358bc3d0714",
-          "bytes": 3577
+          "sha256": "b2b1e972e0dc57138fbd08b25d0146e397501556685e01b72c10e7cab4fda308",
+          "bytes": 3874
         },
         {
           "path": "skills/task-pipeline/references/stage-04-plan.md",
-          "sha256": "8bc6853dc88d4ae84dbd91bd49bcb7080bfe7855b68a134e59bc90385c71578f",
-          "bytes": 773
+          "sha256": "95c5127bf3992ee3c53b7236d85be03b97d4cb20c6788b5587ff60b959fecece",
+          "bytes": 953
         },
         {
           "path": "skills/task-pipeline/references/stage-05-dev.md",
-          "sha256": "2e1ec41e54e3f69de0f126b0ebdc8898585bfe6e8e13c3af86d53831c9912dde",
-          "bytes": 4621
+          "sha256": "fe087b353fc9001c99a8bfc7e7cc368a707c660c8d36219440ce794b1c0c2c51",
+          "bytes": 4712
         },
         {
           "path": "skills/task-pipeline/references/stage-06-tests.md",
@@ -1645,8 +1645,8 @@
         },
         {
           "path": "skills/task-pipeline/references/stage-10-acceptance.md",
-          "sha256": "e5ab00d62c4e0afe940d255b82a79fa7bff0351e5dc091d36c54e328771c0f85",
-          "bytes": 7313
+          "sha256": "1eda86cab191c4e6d2215c0f72f8caa772e3efd38d6e85bd8d1d769f060de71e",
+          "bytes": 7101
         },
         {
           "path": "skills/task-pipeline/references/stages.md",
@@ -1675,13 +1675,13 @@
         },
         {
           "path": "skills/task-pipeline/scripts/backlog_sources.py",
-          "sha256": "13b26292e693cfbd2c4514f35b648ee67d61368ba1e7c6d415a2dec06f4e083e",
-          "bytes": 56087
+          "sha256": "9b0d4d770563315857075e10d58fdb6b1c75ab8b9558ba34c6fa80dc5f16a41a",
+          "bytes": 56097
         },
         {
           "path": "skills/task-pipeline/scripts/brain.py",
-          "sha256": "7daf58429dde725e562b07841a71f7a99418fe8fc62e5fb56d4c6ea394870311",
-          "bytes": 13678
+          "sha256": "246629eac2248e452a7ae84eae92c9e800af660da7116f81a3f8d561bff3e746",
+          "bytes": 13725
         },
         {
           "path": "skills/task-pipeline/scripts/consilium.py",
@@ -1705,8 +1705,8 @@
         },
         {
           "path": "skills/task-pipeline/scripts/docgraph.py",
-          "sha256": "493fd1660ad0afbe97e1379abe3007fd31f1402fbec71899ee1c5206ea7b1dbb",
-          "bytes": 41902
+          "sha256": "37580ff637d5fef1606cc68cbd6ca7582531b086b046dca169ed17fee2bb0316",
+          "bytes": 41904
         },
         {
           "path": "skills/task-pipeline/scripts/execution_authority.py",
@@ -1715,13 +1715,13 @@
         },
         {
           "path": "skills/task-pipeline/scripts/graph.py",
-          "sha256": "f9f4a5a3a695dc6610164b897f9859f75f850202f9bc4bd216aad8ad9c9bd3bf",
-          "bytes": 117006
+          "sha256": "dff9b39d6104560b7dd6dd0dfac1e1a0d0b4bb8dbd5c2096bb8d749a9c39bd2e",
+          "bytes": 117920
         },
         {
           "path": "skills/task-pipeline/scripts/ledger.py",
-          "sha256": "15c419d0c0d020d8c9b99e95f51b48d1babfcfb621b95beda15a2b070043f9ba",
-          "bytes": 24166
+          "sha256": "5edd17af041cf62dd8fbf82b628cf856faf1221fb269eeb0daacff4c16d7846b",
+          "bytes": 28420
         },
         {
           "path": "skills/task-pipeline/scripts/lessons.py",
@@ -1730,8 +1730,13 @@
         },
         {
           "path": "skills/task-pipeline/scripts/meanings.py",
-          "sha256": "99ce6c9e752fffcf3c06eb62db89e7d488df684f1cf030c588d75b1b75bba7a9",
-          "bytes": 13391
+          "sha256": "5ac26fa8b604e1b989a3c23e1aee1e0980ab391bb68dfede9c02368f10a35aa1",
+          "bytes": 13952
+        },
+        {
+          "path": "skills/task-pipeline/scripts/model_policy.py",
+          "sha256": "c10c1aad8fa09e31fa9c368405839ca101ceaf52f9324dfb485a3a5a7082eb90",
+          "bytes": 12053
         },
         {
           "path": "skills/task-pipeline/scripts/packet.py",
@@ -1740,8 +1745,8 @@
         },
         {
           "path": "skills/task-pipeline/scripts/plan_audit.py",
-          "sha256": "31553c0b0689155e24def7b68c248a0cde5543ca41f7d2891bf3ecb5ba58dfed",
-          "bytes": 17191
+          "sha256": "29f4de148bc60a89fb45426ad8a1829b5d3b164c0035de4848756fc8d7757cbf",
+          "bytes": 18178
         },
         {
           "path": "skills/task-pipeline/scripts/release_impact.py",
@@ -1765,8 +1770,8 @@
         },
         {
           "path": "skills/task-pipeline/scripts/spec_protocol.py",
-          "sha256": "80d518f11c9f13f11bf3dae01094fb0c2023ce2dd6b6d1e8e70c694116f58e21",
-          "bytes": 42743
+          "sha256": "afeafbf296cc151aa62ef64c13353116b5fd2f92ce8e0c73f105c2a34d2652b9",
+          "bytes": 46458
         },
         {
           "path": "skills/task-pipeline/scripts/spend.py",
@@ -1795,8 +1800,8 @@
         },
         {
           "path": "skills/task-pipeline/SKILL.md",
-          "sha256": "829eaca62186b186cb7f168d6f3179ae5ab700af01083fdfdbf4c916000110e6",
-          "bytes": 16648
+          "sha256": "c3df5d44583cd5542c58f58afaaf096d1ab50c47a53fcd9ec6a50c8eed438e05",
+          "bytes": 16644
         },
         {
           "path": "skills/task-pipeline/templates/adr.md",
@@ -1930,13 +1935,13 @@
         },
         {
           "path": "skills/task-pipeline/templates/routing-rule.md",
-          "sha256": "6bda4e8b3ca328dc753002f0679e74232d7b9a69ff999a21857e397c9fae55a0",
-          "bytes": 3226
+          "sha256": "b7c2d11ac398a76c65b2c5cd34a04e271da5fcf95df8140537329ec8c2021822",
+          "bytes": 3228
         },
         {
           "path": "skills/task-pipeline/templates/run.md",
-          "sha256": "6b6d632760f5afb2df2a117f307bd74a08932507dd969ad8faf4aad45ae5a377",
-          "bytes": 13716
+          "sha256": "8864055384f86e1d5cb9634fd0fb8c9aeb64be34f278685106b305a76d860209",
+          "bytes": 13767
         },
         {
           "path": "skills/task-pipeline/templates/stage-coverage.sh",

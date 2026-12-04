@@ -1,3 +1,14 @@
+## v1.97.6 (2026-12-04): task-pipeline 1.131.1, dispatch worktrees stay clean so they can be removed
+
+- **task-pipeline 1.131.1** (`a0146739`, tag `v1.131.1`; the pin was 1.129.1, so 1.130.0 and 1.131.0 arrive with it):
+  `ledger.py hook` writes nothing into a run ledger a working tree only inherited (byte for byte HEAD's blob), and
+  `memory-nudge.sh` keeps its markers in the git dir, so a dispatch worktree of a host that commits an unowned
+  `.task-pipeline/run.md` stays clean and Switchboard can remove it (DEC-0008; on the Mac Studio such copies held about
+  20 GB on 2026-12-03). 1.130.0 adds `model_policy.py` and the check that the spec-only model tier runs only spec steps;
+  1.131.0 makes `spec_protocol.py check` require a decisions table with each decision's origin and an `Exceeded` block
+  when research found a better way. Requested on the board by the task-pipeline project (message 1eecdd94). Pinned in
+  `skills.json`, `claude-plugin-pins.json`, the README row, the CLI golden and `ctx-04.06`.
+
 ## v1.97.4 (2026-12-04): sheleg-design 1.70.0, every design delivery ends on the art director's verdict
 
 - **sheleg-design 1.70.0** (`db70a37d`, tag `v1.70.0`; the pin was 1.68.0, so 1.69.0 to 1.69.3 arrive with it): a new

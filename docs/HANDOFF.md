@@ -8,7 +8,24 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-04 release 1.97.4: sheleg-design 1.70.0 pinned
+## Current: 2026-12-04 release 1.97.6: task-pipeline 1.131.1 pinned
+
+**Objective:** board message 1eecdd94 (thread 79c3f233, task-pipeline's project, Fabric wait 487b0d69 due 2026-12-05
+00:37 UTC): pin task-pipeline 1.131.1 (Forgejo and GitHub tag `v1.131.1` = `ad145cb` on merge `a0146739`, PR #211) and
+release, so installs run the fix that keeps dispatch worktrees clean (about 20 GB of copies on the Mac Studio on
+2026-12-03). **Done:** branch `pin/task-pipeline-1.131.1` (from `origin/main` `c00b938`) moves the gitlink and follows
+it in `skills.json`, `claude-plugin-pins.json` (`scripts/sync-member-pins.js --write`, `scripts/sync-claude-pins.js
+--write`), the README row, `test/fixtures/cli-surface.json` (`SSHLG_GOLDEN_WRITE=1`) and `ctx-04.06` (`--emit`);
+version 1.97.6 and its CHANGELOG section. **Decisions:** the number is 1.97.6 because open PR #388 (another session)
+already carries 1.97.5; whichever merges second takes the other's changes from `main` before its tag. The family
+description total rose from 11469 to 11471 (1.131.0 quotes its trigger phrases in «»); the ceiling is raised with
+that reason in DOCMAP and B-374's win-back grows to 25, rather than holding a disk fix for two characters the hub does
+not own. **Checks run:** `python3 test/validate.py` exit 0 and `npm test` on the PR head, recorded in the PR.
+**Open:** npm publish still waits on B-381's token (question 0ce725d4). **Next task:** after the merge, tag `v1.97.6`
+on the merge commit, run `node bin/sshlg-skills.js update` from a clean checkout of the tag on this Mac, reply on
+thread 79c3f233; when the vault slot holds a token, `npm run publish:npm` for each unpublished tag in order.
+
+## Previous: 2026-12-04 release 1.97.4: sheleg-design 1.70.0 pinned
 
 **Objective:** board request 2f419067 (sheleg-design's project, rule R67, CEO request ecde6c60, due 2026-12-04 18:00
 UTC): pin sheleg-design 1.70.0 (Forgejo `ssheleg/sheleg-design-skill` tag `v1.70.0` = `db70a37d`, also on GitHub) per
