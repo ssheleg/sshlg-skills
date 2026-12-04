@@ -16,8 +16,13 @@ named `npx sshlg-skills@latest update` on a git machine, where it installs npm's
 fourth argument, [lib/cli-install.js](../lib/cli-install.js) passes this machine's line. **Checks run:** the new case
 in `test/updatemodel_test.js` red before (`S.updateLine is not a function`), green after (11 checks);
 `updatesource` 33, `packs`, `cli_config` 27; full suite in Forgejo CI. **Open:** [B-409](evidence/backlog.md),
-[B-407](evidence/backlog.md), [B-406](evidence/backlog.md), npm publish (B-381's token). **Next task:** merge on green
-checks, tag `v1.97.10`, update both machines, then [B-409](evidence/backlog.md).
+[B-407](evidence/backlog.md), [B-406](evidence/backlog.md), npm publish (B-381's token). **Shipped:** #399 merged as
+`881ff774`, tag `v1.97.10`; Forgejo run of `d7ce75ce`: "194 checks green" (4035 fixtures), `pins` red on B-381 alone,
+the post-pins steps run by hand (all exit 0). GitHub had `main` and `v1.97.10` at 18:20 UTC. MacBook runtime 1.97.10;
+Mac Studio runtime 1.97.10 through `npx --yes github:ssheleg/sshlg-skills#v1.97.10 update`; both installs close with
+`npx --yes github:ssheleg/sshlg-skills#vX.Y.Z update` and the tag note. The Studio run is PARTIAL on the deferred Codex
+plugins and on [B-411](evidence/backlog.md). **Next task:** [B-411](evidence/backlog.md) (who removed the blocks),
+then [B-409](evidence/backlog.md).
 
 ## Previous: 2026-12-04 release 1.97.9: the unattended update waits for the mirror and fails by name (B-408)
 
