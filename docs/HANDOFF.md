@@ -23,8 +23,14 @@ cases red on `a3c840b6` (`npx ran for a tag the source does not hold`), green af
 **Found on the way:** the MacBook's runtime at 1.55.3 from a stale local checkout ([B-409](evidence/backlog.md)), and
 an idle run of npm's 1.92.7 on a config that had lost `update.source git` (stopped; the source set back to `git`).
 **GitHub mirror:** the Studio's mirror held `main`, `v1.97.7` and `v1.97.8` at its IP gate (the B-383 backlog row's words on agent templates); the row is reworded and `ip_gate.py scan` passes on every line this release adds over GitHub's `main` `8d13346a`; `v1.97.7` and `v1.97.8` stay off GitHub. **Open:** [B-409](evidence/backlog.md), [B-407](evidence/backlog.md), [B-406](evidence/backlog.md), npm publish
-(B-381's token). **Next task:** merge on green checks, tag `v1.97.9`, update both machines, confirm on the next mirror run that `main` and
-`v1.97.9` reached GitHub, answer the Fabric CEO on thread 041bc5da (b199cef5 is not readable from this project).
+(B-381's token). **Shipped:** #397 merged as `e643bdcc`, tag `v1.97.9`; Forgejo run of `c04c169c`: "194 checks green", the `pins` step
+red on B-381 alone, the post-pins steps run by hand (`pin_source` 7, `release_lag` 6, `pack design --check`, `agents`,
+`config list`, all exit 0). The mirror run of 17:05 UTC pushed `heads/main` and `tags/v1.97.9` to GitHub. MacBook
+runtime 1.97.9 (`update.source git`); its `PreToolUse` hook denies `npx --yes sshlg-skills@latest update` and names
+`npx --yes github:ssheleg/sshlg-skills#v1.97.9 update`. Mac Studio runtime 1.97.9 through that GitHub command, 33 of 33
+steps, PARTIAL only on the nine Codex plugins deferred by design (B-323). A live `missingTag` read against GitHub names
+`v1.97.8` missing and `v1.97.9` as the newest tag. The Fabric CEO answered on thread 041bc5da. **Next task:**
+[B-410](evidence/backlog.md), then [B-409](evidence/backlog.md).
 
 ## Previous: 2026-12-04 release 1.97.8: the family's system documentation in English (B-402)
 
