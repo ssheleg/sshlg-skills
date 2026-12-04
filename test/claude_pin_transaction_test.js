@@ -285,7 +285,6 @@ test('B-224: an unreadable receipt counts as unfinished and is kept',f=>{
  for(let i=0;i<T.KEEP_FINISHED+1;i++)assert(f.execute().ok);
  assert(txDirs(f).includes(first));assert.equal(txDirs(f).length,T.KEEP_FINISHED+1);
 });
-console.log(`PASS: Claude native transaction — ${count} cases`);
 
 // B-361: the Mac Studio's headless `nicegram` space, 2026-11-18: an install killed mid-run left an
 // uncertain journal and every later `update` refused it, with no command that recovers it.
@@ -303,3 +302,25 @@ test('B-361: an uncertain journal whose owned keys moved still refuses, naming t
  const failed=f.execute();assert(!failed.ok);f.setHook(null);
  assert.throws(f.plan,/incomplete Claude transaction.*Recover:/s);
 });
+// B-406: Claude Code repairs a foreign install record whose installPath is gone (a deleted
+// Switchboard run home) to a path that exists. That repair is the host's, not another writer's.
+function staleForeign(f,change) {
+ const gone=f.box+'/gone-home/.claude/plugins/cache/elsewhere/foreign/1.0.0',live=f.profile+'/plugins/cache/elsewhere/foreign/1.0.0';
+ const reg=JSON.parse(fs.readFileSync(f.rf));reg.plugins['foreign@elsewhere']=[{scope:'user',version:'1.0.0',installPath:gone,lastUpdated:'old'}];fs.writeFileSync(f.rf,JSON.stringify(reg));
+ f.setHook(args=>{if(args[1]==='marketplace'){fs.mkdirSync(live,{recursive:true});const now=JSON.parse(fs.readFileSync(f.rf));now.plugins['foreign@elsewhere'][0]={...now.plugins['foreign@elsewhere'][0],installPath:live,lastUpdated:'new',...change(gone,live)};fs.writeFileSync(f.rf,JSON.stringify(now));}return null;});
+ return {gone,live};
+}
+test('B-406: a host repair of a foreign record whose installPath is missing does not stop the transaction',f=>{
+ const {gone,live}=staleForeign(f,()=>({}));const r=f.execute();assert(r.ok,JSON.stringify(r));
+ assert.equal(JSON.parse(fs.readFileSync(f.rf)).plugins['foreign@elsewhere'][0].installPath,live);
+ const receipt=JSON.parse(fs.readFileSync(r.receipt));const want=[{plugin:'foreign@elsewhere',scope:'user',projectPath:null,from:gone,to:live}];assert.deepEqual(receipt.hostRepairs,want);assert.deepEqual(r.hostRepairs,want);
+});
+for(const [name,change] of [['the version also moved',()=>({version:'2.0.0'})],['the new path is missing too',(gone)=>({installPath:gone+'-other'})]])
+ test('B-406 negative control: a stale foreign record is still a conflict when '+name,f=>{staleForeign(f,change);const r=f.execute();assert(!r.ok);assert.match(r.error,/foreign Claude registry/);});
+test('B-406 negative control: a foreign installPath that existed and moved is still a conflict',f=>{
+ const old=f.profile+'/plugins/cache/elsewhere/foreign/0.9.0';fs.mkdirSync(old,{recursive:true});
+ const reg=JSON.parse(fs.readFileSync(f.rf));reg.plugins['foreign@elsewhere']=[{scope:'user',version:'1.0.0',installPath:old}];fs.writeFileSync(f.rf,JSON.stringify(reg));
+ f.setHook(args=>{if(args[1]==='marketplace'){const live=f.profile+'/plugins/cache/elsewhere/foreign/1.0.0';fs.mkdirSync(live,{recursive:true});const now=JSON.parse(fs.readFileSync(f.rf));now.plugins['foreign@elsewhere'][0].installPath=live;fs.writeFileSync(f.rf,JSON.stringify(now));}return null;});
+ const r=f.execute();assert(!r.ok);assert.match(r.error,/foreign Claude registry/);
+});
+console.log(`PASS: Claude native transaction — ${count} cases`);

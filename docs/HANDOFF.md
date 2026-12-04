@@ -8,7 +8,26 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-04 release 1.97.10: the install summary names this machine's update command (B-410)
+## Current: 2026-12-04 B-406 taken onto 1.97.10: a host repair of a stale foreign plugin record no longer stops `update`
+
+**Objective:** Fabric's board supervisor resumed task cc24fc42 at 20:17 UTC (no person in the session; workflow
+`wf_5779cf472b42cffc`). The B-406 fix another run wrote at 13:34 UTC (`500465f6` on `fix/b406-host-repair`, based on
+`026788d`) never got a PR: its agent-sync lease had expired, and 1.97.8 to 1.97.10 merged meanwhile. **Done:** branch
+`fix/b406-host-repair-r2` from `origin/main` `f79d7205` cherry-picks it; the code applied cleanly
+([lib/claude-pin-transaction.js](../lib/claude-pin-transaction.js) `hostRepairs`, [lib/cli-install.js](../lib/cli-install.js),
+[test/claude_pin_transaction_test.js](../test/claude_pin_transaction_test.js)); the docs conflicts are resolved by
+hand: DOCMAP's fixture ratchet is main's 4035 plus the change's six, 4041; the B-406 row closed, *Open: 42*. The
+original branch is left as it was. **Decisions:** carry the commit in a new branch rather than push over the other
+run's branch, so its work stays where it was (no force-push). The tolerance is unchanged from `500465f6`: only the
+measured case (old `installPath` missing, new one present, nothing else moved but `lastUpdated`) passes; a version
+change, a path that existed, or a new path that is missing too stays a conflict. **Checks run:**
+`test/claude_pin_transaction_test.js` on the Mac Studio exit 0, 54 cases (the repair case and its three negative controls `ok`); the full suite runs in Forgejo CI on
+the PR (full suites stay off the MacBook, Fabric CEO 2026-12-02). **Open:** the PR and its squash-merge on green CI
+(this run holds no Forgejo key: the Fabric CEO opens it, as for #390); the release that carries it; [B-411](evidence/backlog.md),
+[B-409](evidence/backlog.md), [B-407](evidence/backlog.md); npm publish (B-381's token). **Next task:** once the PR
+merges, [B-411](evidence/backlog.md), then [B-409](evidence/backlog.md); B-406 ships in the next hub release.
+
+## Previous: 2026-12-04 release 1.97.10: the install summary names this machine's update command (B-410)
 
 **Objective:** B-410, filed from the 1.97.9 installed check on the Mac Studio: the closing notice of every install
 named `npx sshlg-skills@latest update` on a git machine, where it installs npm's 1.92.7. **Done:**
