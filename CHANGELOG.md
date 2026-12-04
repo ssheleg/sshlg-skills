@@ -1,3 +1,18 @@
+## v1.97.8 (2026-12-04): eight members re-pinned with their system documentation in English
+
+- **B-402 closed** (Fabric CEO order 72185b98, fabric-workspace request 448b47fa): the members' living system lines
+  (docs, comments, config) are English, measured by the vendored `tools/lang/cyrillic_scan.py`: 350 lines in the 9
+  repositories on 2026-11-30, 0 at these pins (`check` exit 0 in each). Owner quotes and the Russian trigger phrases
+  routing must match stay, set in «» so the scanner reads them as data.
+- **Pins:** super-ux 0.69.5, make-skill 0.33.10, sheleg-dev 0.16.6, agent-stack 0.33.6, agent-sync 1.23.12,
+  seo-aeo-audit 0.33.2 and task-pipeline 1.131.2 (each its English-docs release), and sheleg-design 1.70.1: the
+  installer's routing step runs the installed launcher with `node`, never `npx`, and skips itself on a loaded
+  machine (`ROUTERS_MAX_LOAD` 1.5), with `test/offer_routers_test.js`.
+- **Family description total 11471 → 11497** (DOCMAP, a recorded choice): the «» quotes around Russian trigger phrases
+  add 26 characters (seven sheleg-dev skills +2 each, agent-sync +8, sheleg-design +4); B-374 wins them back.
+- **B-407 filed:** member CI on Forgejo is red for runner reasons (root, `pipefail`, a new strict-validator warning,
+  the House skill audit), the same reds as on the members' earlier Forgejo candidates.
+
 ## v1.97.7 (2026-12-04): direct X profile links; `update.source git`
 
 - **Every link to @sshlg93 is the profile itself** (owner order of 2026-12-02, relayed by the Fabric CEO): README,

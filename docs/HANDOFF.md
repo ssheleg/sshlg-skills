@@ -8,7 +8,28 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-04 1.97.7: direct X profile links across the family, and a release channel for both machines
+## Current: 2026-12-04 release 1.97.8: the family's system documentation in English (B-402)
+
+**Objective:** Fabric CEO order 72185b98 (request 448b47fa, due 2026-12-05 18:00 UTC): every living system line of the
+9 family repositories in English, released and re-pinned; done when the scan reads 0. Joined by sheleg-design 1.70.1,
+the fourth member of register row 77e4cd503bdd (the installer's routing step without `npx`). **Done:** eight member
+PRs squash-merged on Forgejo and tagged on their merge commits: super-ux #73 `v0.69.5` (`a149141b`), make-skill #55
+`v0.33.10` (`875ace0f`), sheleg-dev #45 `v0.16.6` (`b5c50d1f`), agent-stack #82 `v0.33.6` (`d3ac3263`), agent-sync #57
+`v1.23.12` (`19a4efb6`), seo-aeo-audit #74 `v0.33.2` (`6e2fedcb`), task-pipeline #212 `v1.131.2` (`cba90f33`),
+sheleg-design #73 `v1.70.1` (`9eb64b6f`). task-pipeline #195 closed as superseded by #212 (the forge refused the
+token's comment, 403), its head archived at `refs/archive/2026-12-04/pr-195-head`. This release moves the gitlinks and
+follows them in `skills.json`, `claude-plugin-pins.json`, the README table, `ctx-04.06` (`--emit`) and the CLI golden
+(`SSHLG_GOLDEN_WRITE=1`, versions only). **Checks run:** each member's `test/validate.py` before its PR; the re-scan at
+these pins, `cyrillic_scan.py check` exit 0 in all 9 repositories (350 lines on 2026-11-30); the member Forgejo runs
+compared job by job with their earlier candidates: no new failing test, the reds are runner reasons
+([B-407](evidence/backlog.md)); `ctx-04.06` 6 checks and the CLI golden 63 cases on the release tree. **Decisions:** the
+description total ceiling rises to 11497 (+26 for the «» quotes) with the reason in DOCMAP, rather than hold the
+order for characters the hub does not own; B-374's win-back is 51. **Open:** [B-407](evidence/backlog.md),
+[B-406](evidence/backlog.md), npm publish (B-381's token). **Next task:** merge this release on its green checks, tag
+`v1.97.8`, update both machines from the tag, then answer request 448b47fa through the Fabric CEO with the PR links
+and the counts.
+
+## Previous: 2026-12-04 1.97.7: direct X profile links across the family, and a release channel for both machines
 
 **Objective:** each X link the family ships goes straight to the @sshlg93 profile (`https://x.com/sshlg93`) instead of
 the follow intent, with its text kept (owner, 2026-12-02, through the Fabric CEO); it ships by the family route and

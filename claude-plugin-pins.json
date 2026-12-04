@@ -4,8 +4,8 @@
     {
       "name": "super-ux",
       "repo": "ssheleg/super-ux",
-      "commit": "a9b978020378f6cf307a5e78dd337a162fb1e120",
-      "version": "0.69.4",
+      "commit": "a149141b470b3d61f1d0349934432e6292648ce5",
+      "version": "0.69.5",
       "pluginInstall": "super-ux@super-ux",
       "pluginPath": "plugins/super-ux",
       "entry": {
@@ -13,7 +13,7 @@
         "displayName": "Super UX",
         "source": "./plugins/super-ux",
         "description": "Scenario-driven UI development: a versioned design chain in docs/ux/ that runs product vision -> personas, JTBD, journeys and stories -> user flows -> a screens+states UI map with Figma frames -> traced use-case scenarios -> evidence-backed audits -> concrete fix plans. Skills: vision, ux-foundation, ux-flows, ux-scenarios, ux-audit, brand-voice, copywriting. /ux is the single plain-language entry point and reaches every skill; a stdlib linter fails on doc drift; a tag-indexed best-practices catalog, PRN heuristics and component guidelines guide design; one style pack (via the sheleg-design companion) locks the visual identity.",
-        "version": "0.69.4",
+        "version": "0.69.5",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -40,7 +40,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "f52726676dd53a7d84fe2ac68a05ba8c010422a3e12c9fdf8c959a6e565eca41",
+          "sha256": "1623737f85a2e5280df730bef7719a717c6b13ade4b198f7eab0204d669a87cd",
           "bytes": 1202
         },
         {
@@ -60,8 +60,8 @@
         },
         {
           "path": "commands/brand.md",
-          "sha256": "50554837bab0ba5afbed6ce7381e9534509d1d850e4fcff534209c449a6c2849",
-          "bytes": 3883
+          "sha256": "dc8e174afb3c76789c7bcf96dcd4eaeae1515c9df2600f4e032ba1cb42e8f299",
+          "bytes": 3899
         },
         {
           "path": "commands/copy.md",
@@ -110,8 +110,8 @@
         },
         {
           "path": "commands/ux.md",
-          "sha256": "6722c72093fe7e70bd21ee9e006f46e6560a7f581f2d51454d0c96cbe3cf2da8",
-          "bytes": 14544
+          "sha256": "3ace0ddc33b7d359cd6a54cb7254131f77b2a5a642efc18e4c8ab91d8e20fdc5",
+          "bytes": 14628
         },
         {
           "path": "commands/vision.md",
@@ -125,7 +125,7 @@
         },
         {
           "path": "scripts/brand_lint.py",
-          "sha256": "3c02bcc6c7147ad22fafe285236439ac3b9375df39003517975592e736e40475",
+          "sha256": "c79e0081a57bb6dd99c181fa8a544e0353629aca75de91407fd044488dbce3c3",
           "bytes": 127942
         },
         {
@@ -135,13 +135,13 @@
         },
         {
           "path": "scripts/ux_lint.py",
-          "sha256": "1c7932bac73c52d75d27d412b548c20ee61bccf79aae72fee4e937b36db5d537",
-          "bytes": 94790
+          "sha256": "f2d4c9a92821440a4f06467e4740e052a0bb3de8e95712ccb4520862b46543e2",
+          "bytes": 94794
         },
         {
           "path": "skills/brand-voice/references/ai-tells.md",
-          "sha256": "64122891f423b7aebbb3a3946b7d97e25d2fd0e680c0ef1b07338e773c45e856",
-          "bytes": 26283
+          "sha256": "78077cd03980eb0ebccdfe43da694bf0c6ab1e54f0fb94d90c3c0c48e5c6e6ba",
+          "bytes": 26259
         },
         {
           "path": "skills/brand-voice/references/brand-contract.md",
@@ -180,8 +180,8 @@
         },
         {
           "path": "skills/brand-voice/references/store-copy.md",
-          "sha256": "4232cc067a41bf95634591a075c950bbc8302e8c9d396b099d7d04a9d5b9a0b2",
-          "bytes": 7620
+          "sha256": "dcb01fd6460ba56d67d14be3d77df166a9ef95ade78e665d99a6ad88f5f75bc8",
+          "bytes": 7636
         },
         {
           "path": "skills/brand-voice/references/surface-registers.md",
@@ -205,8 +205,8 @@
         },
         {
           "path": "skills/brand-voice/SKILL.md",
-          "sha256": "fd7ac23a858932be853374fd9f7979e8e08a843c7e44a98c99993c80ad0dbe84",
-          "bytes": 7969
+          "sha256": "fd3408753ea7e3b6f26082afa7fe2806354be0f93379607289b2e97d7ed1e02d",
+          "bytes": 7989
         },
         {
           "path": "skills/brand-voice/templates/brand/channels.md",
@@ -250,8 +250,8 @@
         },
         {
           "path": "skills/copywriting/references/ai-tells.md",
-          "sha256": "64122891f423b7aebbb3a3946b7d97e25d2fd0e680c0ef1b07338e773c45e856",
-          "bytes": 26283
+          "sha256": "78077cd03980eb0ebccdfe43da694bf0c6ab1e54f0fb94d90c3c0c48e5c6e6ba",
+          "bytes": 26259
         },
         {
           "path": "skills/copywriting/references/brand-contract.md",
@@ -295,8 +295,8 @@
         },
         {
           "path": "skills/copywriting/references/store-copy.md",
-          "sha256": "4232cc067a41bf95634591a075c950bbc8302e8c9d396b099d7d04a9d5b9a0b2",
-          "bytes": 7620
+          "sha256": "dcb01fd6460ba56d67d14be3d77df166a9ef95ade78e665d99a6ad88f5f75bc8",
+          "bytes": 7636
         },
         {
           "path": "skills/copywriting/references/surface-registers.md",
@@ -325,8 +325,8 @@
         },
         {
           "path": "skills/copywriting/SKILL.md",
-          "sha256": "25fc1cbb5d3b2d78480b366eae4da23003b00daffc177b0abc625781fde6fd26",
-          "bytes": 16061
+          "sha256": "1ddade096a03ca8d41acaa94e096f48cff5db6ded3ae6a2bd0beaa8e9d368e30",
+          "bytes": 16093
         },
         {
           "path": "skills/copywriting/templates/brand/copy-brief.md",
@@ -335,8 +335,8 @@
         },
         {
           "path": "skills/references/ai-tells.md",
-          "sha256": "64122891f423b7aebbb3a3946b7d97e25d2fd0e680c0ef1b07338e773c45e856",
-          "bytes": 26283
+          "sha256": "78077cd03980eb0ebccdfe43da694bf0c6ab1e54f0fb94d90c3c0c48e5c6e6ba",
+          "bytes": 26259
         },
         {
           "path": "skills/references/audit-depth.md",
@@ -465,8 +465,8 @@
         },
         {
           "path": "skills/references/scenario-format.md",
-          "sha256": "b0cbf4854eae46ff4496e3b4a196b80780c1c9b5d1fad9919a693745e6c54007",
-          "bytes": 74508
+          "sha256": "cd6b7a952a18dc25dcab56e330fedf84f629939cc0dde1ff54ff06153de405b4",
+          "bytes": 74522
         },
         {
           "path": "skills/references/seo-aeo-safety.md",
@@ -480,8 +480,8 @@
         },
         {
           "path": "skills/references/store-copy.md",
-          "sha256": "4232cc067a41bf95634591a075c950bbc8302e8c9d396b099d7d04a9d5b9a0b2",
-          "bytes": 7620
+          "sha256": "dcb01fd6460ba56d67d14be3d77df166a9ef95ade78e665d99a6ad88f5f75bc8",
+          "bytes": 7636
         },
         {
           "path": "skills/references/surface-registers.md",
@@ -520,8 +520,8 @@
         },
         {
           "path": "skills/ux-audit/references/ai-tells.md",
-          "sha256": "64122891f423b7aebbb3a3946b7d97e25d2fd0e680c0ef1b07338e773c45e856",
-          "bytes": 26283
+          "sha256": "78077cd03980eb0ebccdfe43da694bf0c6ab1e54f0fb94d90c3c0c48e5c6e6ba",
+          "bytes": 26259
         },
         {
           "path": "skills/ux-audit/references/audit-depth.md",
@@ -595,8 +595,8 @@
         },
         {
           "path": "skills/ux-audit/references/scenario-format.md",
-          "sha256": "b0cbf4854eae46ff4496e3b4a196b80780c1c9b5d1fad9919a693745e6c54007",
-          "bytes": 74508
+          "sha256": "cd6b7a952a18dc25dcab56e330fedf84f629939cc0dde1ff54ff06153de405b4",
+          "bytes": 74522
         },
         {
           "path": "skills/ux-audit/references/seo-aeo-safety.md",
@@ -610,8 +610,8 @@
         },
         {
           "path": "skills/ux-audit/references/store-copy.md",
-          "sha256": "4232cc067a41bf95634591a075c950bbc8302e8c9d396b099d7d04a9d5b9a0b2",
-          "bytes": 7620
+          "sha256": "dcb01fd6460ba56d67d14be3d77df166a9ef95ade78e665d99a6ad88f5f75bc8",
+          "bytes": 7636
         },
         {
           "path": "skills/ux-audit/references/surface-registers.md",
@@ -645,8 +645,8 @@
         },
         {
           "path": "skills/ux-audit/SKILL.md",
-          "sha256": "d2f31de0c7e901f9b360d3fa5159cce673db208cb88879e589d937c61007ef1d",
-          "bytes": 20230
+          "sha256": "007d9eacbf71fc4a32bc65337a504e61d161d122737ae48918d5223e38146473",
+          "bytes": 20238
         },
         {
           "path": "skills/ux-flows/references/best-practices-index.md",
@@ -725,8 +725,8 @@
         },
         {
           "path": "skills/ux-flows/references/scenario-format.md",
-          "sha256": "b0cbf4854eae46ff4496e3b4a196b80780c1c9b5d1fad9919a693745e6c54007",
-          "bytes": 74508
+          "sha256": "cd6b7a952a18dc25dcab56e330fedf84f629939cc0dde1ff54ff06153de405b4",
+          "bytes": 74522
         },
         {
           "path": "skills/ux-flows/references/state-stress-matrix.md",
@@ -750,8 +750,8 @@
         },
         {
           "path": "skills/ux-flows/SKILL.md",
-          "sha256": "2e2c9f6b918857cf9590a77818be1aa4d6e149d80b43827e23cdeed6ded421e2",
-          "bytes": 20439
+          "sha256": "1841a1067e82e12d2b25e2b7f151c59a8f6980bc74094a7cca1a609e2c887ca6",
+          "bytes": 20477
         },
         {
           "path": "skills/ux-foundation/references/best-practices-index.md",
@@ -805,8 +805,8 @@
         },
         {
           "path": "skills/ux-foundation/references/scenario-format.md",
-          "sha256": "b0cbf4854eae46ff4496e3b4a196b80780c1c9b5d1fad9919a693745e6c54007",
-          "bytes": 74508
+          "sha256": "cd6b7a952a18dc25dcab56e330fedf84f629939cc0dde1ff54ff06153de405b4",
+          "bytes": 74522
         },
         {
           "path": "skills/ux-foundation/references/state-stress-matrix.md",
@@ -830,8 +830,8 @@
         },
         {
           "path": "skills/ux-foundation/SKILL.md",
-          "sha256": "fbd47fa9f2a56fe78fc5b3d3260a8d14c11203ec43d45feb9efb340112dce0f5",
-          "bytes": 16231
+          "sha256": "81c00a776b5a6052b87cd540e98403d6c1d0edf9c73a77791f70c06dd3d6e9cd",
+          "bytes": 16253
         },
         {
           "path": "skills/ux-foundation/templates/agent-panel.md",
@@ -895,8 +895,8 @@
         },
         {
           "path": "skills/ux-scenarios/references/scenario-format.md",
-          "sha256": "b0cbf4854eae46ff4496e3b4a196b80780c1c9b5d1fad9919a693745e6c54007",
-          "bytes": 74508
+          "sha256": "cd6b7a952a18dc25dcab56e330fedf84f629939cc0dde1ff54ff06153de405b4",
+          "bytes": 74522
         },
         {
           "path": "skills/ux-scenarios/references/state-stress-matrix.md",
@@ -920,8 +920,8 @@
         },
         {
           "path": "skills/ux-scenarios/SKILL.md",
-          "sha256": "9b010837927be20adc70c281235cc8154cd48ffb545c3674bf20a68f55b30f8e",
-          "bytes": 12175
+          "sha256": "918c82b65fd76af6de5a0a9ec8c0814dfcaefb8caaebd33574fce263fa65b066",
+          "bytes": 12183
         },
         {
           "path": "skills/ux-scenarios/templates/scenarios.md",
@@ -960,8 +960,8 @@
         },
         {
           "path": "skills/vision/references/scenario-format.md",
-          "sha256": "b0cbf4854eae46ff4496e3b4a196b80780c1c9b5d1fad9919a693745e6c54007",
-          "bytes": 74508
+          "sha256": "cd6b7a952a18dc25dcab56e330fedf84f629939cc0dde1ff54ff06153de405b4",
+          "bytes": 74522
         },
         {
           "path": "skills/vision/references/state-stress-matrix.md",
@@ -985,8 +985,8 @@
         },
         {
           "path": "skills/vision/SKILL.md",
-          "sha256": "a34a4aca9c6b63dfce6c5b289414c7af41320fca996b455107b6c3fdaf079872",
-          "bytes": 9764
+          "sha256": "5cbf7f1d41be9ccf858aa6d3f70db95bef30a1bf100fe3228d65e6c3710bc047",
+          "bytes": 9772
         },
         {
           "path": "templates/agent-panel.md",
@@ -1093,8 +1093,8 @@
     {
       "name": "task-pipeline",
       "repo": "ssheleg/task-pipeline",
-      "commit": "a0146739a502d050ea55e2dc911722c6ac9cb0b2",
-      "version": "1.131.1",
+      "commit": "cba90f337f717b7cf3fa8b6df51b1c057536e820",
+      "version": "1.131.2",
       "pluginInstall": "task-pipeline@task-pipeline",
       "pluginPath": "plugins/task-pipeline",
       "entry": {
@@ -1102,7 +1102,7 @@
         "displayName": "Task Pipeline",
         "source": "./plugins/task-pipeline",
         "description": "Runs a substantial task through a mandatory built-in intake grill, then 10 gated stages (docs, brainstorm+decompose, spec, plan, subagent build, tests, lint/deploy, post-deploy, docs/wiki, acceptance). Every stage's doctrine is built into the skill — no companion plugin required — with typed auto/judgment/manual gates, a frozen requirement spine that closes with evidence, a work board and a verification ledger that outlive a run, an exposure line naming what shipped unconfirmed, a progress rail computed from the project's own config, a proportional short path for small changes, a loop guard whose ceilings stop and record a blocker, and stage-3 tracks for what a product does, how it sounds and how it looks. Two modes need no task: `checkup` (what is unverified) and `setup` (audit existing docs); a third, `waves`, takes the whole board and closes it in waves that each finish in one pass. Retro insights can publish upstream as issues, opt-in and redacted.",
-        "version": "1.131.1",
+        "version": "1.131.2",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -1125,7 +1125,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "1ba0a2a8b01cc184eed05d91d2eb622ae085a91f8fe5d626f79e87cebb836317",
+          "sha256": "a8353e0f85d1605a3572875ada07b92924bf6c22f040b2944f593bac56147992",
           "bytes": 1529
         },
         {
@@ -1695,8 +1695,8 @@
         },
         {
           "path": "skills/task-pipeline/scripts/cycle_guard.py",
-          "sha256": "0998fae03b6916610fd2fcf8bfc0d9ccdef32e9de258f88347b7ab7f10340de2",
-          "bytes": 111126
+          "sha256": "538c8b4e7627aa6338e1c8782640fe20b9e1f25c7a0751eaa0e74c399b70427f",
+          "bytes": 111043
         },
         {
           "path": "skills/task-pipeline/scripts/design_gate.py",
@@ -1958,8 +1958,8 @@
     {
       "name": "agent-sync",
       "repo": "ssheleg/agent-sync",
-      "commit": "1e17e2b230d575b05dc1ca093233c8b1874dd55e",
-      "version": "1.23.11",
+      "commit": "19a4efb6dbd473a29d3f5a0d38b334e6989fc042",
+      "version": "1.23.12",
       "pluginInstall": "agent-sync@agent-sync",
       "pluginPath": "plugins/agent-sync",
       "entry": {
@@ -1967,7 +1967,7 @@
         "displayName": "Agent Sync",
         "source": "./plugins/agent-sync",
         "description": "Coordination layer for multi-agent repositories. Gives task-pipeline runs leases with a TTL, race-free ID reservation, a cross-repo signal feed, an append-only run journal and a machine-generated read-only board. A lease is decided by a primitive that genuinely has compare-and-swap — an atomic file create on one machine, a pushed git ref across machines — never by the knowledge base, which loses concurrent writes; the store carries the record and the ID allocation, which is positional over the merged log. The knowledge backend is a pluggable adapter (Outline, filesystem) declaring its own capabilities and degrading out loud. Ships Claude Code hooks that deny edits to guarded registry files without a live lease.",
-        "version": "1.23.11",
+        "version": "1.23.12",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -1990,7 +1990,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "3df81609ff2b2ef0c1e244606c784c50e6a3b58a737f090cd6eb4023557c2420",
+          "sha256": "cd5ebdd31ec27f155950fcaa7306c06b0b38e870a2e08586f68c9669d939fd40",
           "bytes": 696
         },
         {
@@ -2095,7 +2095,7 @@
         },
         {
           "path": "skills/agent-sync/scripts/agent_sync.py",
-          "sha256": "aaa1c1bb074780aa15960665c2beec9e458b09869b909857b78de214570e8bd6",
+          "sha256": "890eee506170a7cc7ac3b62bfd1883847814632418c31b30d74a5a863f5a0edb",
           "bytes": 386197
         },
         {
@@ -2105,16 +2105,16 @@
         },
         {
           "path": "skills/agent-sync/SKILL.md",
-          "sha256": "623902a4d2cad4407abd506cd4eb45af05ec93fa7f92b667beb30431c77cbff7",
-          "bytes": 18054
+          "sha256": "1cbab8577a1e29851ea5083d833124fd82bbfe11e3ba141800047269b0cd23d8",
+          "bytes": 18070
         }
       ]
     },
     {
       "name": "make-skill",
       "repo": "ssheleg/make-skill",
-      "commit": "f5f6237fe22d5f69680d0ff0f85e299ec0c9980b",
-      "version": "0.33.9",
+      "commit": "875ace0fcd82a807607a91e0116a990f8a0f5412",
+      "version": "0.33.10",
       "pluginInstall": "make-skill@make-skill",
       "pluginPath": "plugins/make-skill",
       "entry": {
@@ -2122,7 +2122,7 @@
         "displayName": "Make Skill",
         "source": "./plugins/make-skill",
         "description": "Encodes the Agent Skills open standard AND Anthropic's platform rules (front-matter limits, disclosure budgets, per-surface runtime limits, the Skills API, evaluation-driven authoring) plus the Claude Code plugin reference (manifest schemas, component layout, `claude plugin validate --strict`) and the proven ssheleg pipeline: marketplace repo layout, version sync, validator + CI, multi-channel distribution (Claude Code plugin, vercel skills CLI, npx, Cursor), npm gotchas, end-to-end first publish, the review checklist for third-party skills, and MCP / A2A rules for protocol-connected skills.",
-        "version": "0.33.9",
+        "version": "0.33.10",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -2150,8 +2150,8 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "ef86e174406a3a8b6a07ba3bb783c36c1434409d5bda48e11c12e1ca97d345ef",
-          "bytes": 1093
+          "sha256": "070b3e08382eed304778d429741f9425bbf316f78f67023775754a3665ffbb56",
+          "bytes": 1094
         },
         {
           "path": "agents/skill-auditor.md",
@@ -2220,8 +2220,8 @@
         },
         {
           "path": "skills/make-skill/references/authoring.md",
-          "sha256": "608a1b99682a995b0b832426c4c32d358f11c79db251c2e1100f675f68ce6e37",
-          "bytes": 26189
+          "sha256": "90dd8f1fed80b0457c6a59a5345e7f21b2e05acde32bdf679966b215f8e4557b",
+          "bytes": 26193
         },
         {
           "path": "skills/make-skill/references/claude-code-plugin.md",
@@ -2250,8 +2250,8 @@
         },
         {
           "path": "skills/make-skill/references/outcome-evaluation.md",
-          "sha256": "74e95948d069d5eee4f9c2c1674a7eb4cf9ffa3e372a4f8d69767b87b8522cea",
-          "bytes": 3288
+          "sha256": "57ef9e4b2f1ba807d9c4ad6b8ae69b2b795142469e8fa47aae1a8252f93ee7a0",
+          "bytes": 3290
         },
         {
           "path": "skills/make-skill/references/retrofit.md",
@@ -2265,26 +2265,26 @@
         },
         {
           "path": "skills/make-skill/scripts/audit_skill.py",
-          "sha256": "bfdd7aa8ea50de30608d8d63ca77d4530f45c97de187d0fbfa2a30d068fd5a0f",
-          "bytes": 60320
+          "sha256": "24a13fbbd90cad548dd5b5321b8e6f0d468dc2f0f87e7f3e6495d414f23f28db",
+          "bytes": 60322
         },
         {
           "path": "skills/make-skill/SKILL.md",
-          "sha256": "847bb19053ebce01e6dd6c118d74e5faa1a8ebe02edbaee53918bf2ff2a59c45",
-          "bytes": 19170
+          "sha256": "bff1d50a747b46d0f7dd9e85b3ca026ee04d5971abab81f21831bcf149cd4e0a",
+          "bytes": 19179
         },
         {
           "path": "skills/skill-search/SKILL.md",
-          "sha256": "203ab287803b3ee9c8fc5c22320d5f388a71f0b7e52dc7b5e1e38142dff8fe13",
-          "bytes": 3528
+          "sha256": "d285874ea5bb4534f66d1f3e7b68d6447eb5b416f022631d129ecd1b8a858d69",
+          "bytes": 3537
         }
       ]
     },
     {
       "name": "sheleg-design",
       "repo": "ssheleg/sheleg-design-skill",
-      "commit": "db70a37dd710faf5357408ddb47a71d5b0fc8edf",
-      "version": "1.70.0",
+      "commit": "9eb64b6fa2bb7295d50019f21c68d81dafc867e6",
+      "version": "1.70.1",
       "pluginInstall": "sheleg-design@sheleg-design-skill",
       "pluginPath": "plugins/sheleg-design",
       "entry": {
@@ -2292,7 +2292,7 @@
         "displayName": "SHELEG Design",
         "source": "./plugins/sheleg-design",
         "description": "SHELEG Design methodology: cinematic scroll-driven landing pages (single scroll clock, layered degrade-to-calm motion, WebGL particle formations), a motion doctrine that decides whether to animate before it decides how, and forty pluggable visual style packs, each with a ready-made token layer — instrument-console (near-black aerospace console; technical systems and infrastructure), editorial-luxury (cream and espresso; editorial, research, premium B2B), workbench (quiet light/dark UI; dashboards, admin, internal tools), briefing-room (dark 16:9 deck; investor and board presentations), atrium (cream daylight; consumer health and high-trust DTC), babylove (white with orange; SEO SaaS, long time-to-value, disconnected states), patchbay (black with mint-cyan; engines, buses, pipelines, OSS front doors), nameplate (cool slab with coral; press, certification and third-party trust), rimlight (white with blue light; studios, services and case studies), onionskin (white working sheet; developer and AI infrastructure), deskmate (warm beige with a dusk bleed; AI coworkers and chat-native agents), test-drive (warm paper with one coral; self-serve SaaS proven by the live product), surveyor (peach paper with teal and pink; visibility, monitoring and benchmark tools), chorus (warm paper under a crosshair grid, with a cut-corner bubble; AI-search visibility, brand monitoring and community marketing), phosphor (green-black terminal with digital rain; agent products and story-told launches), outrank (white with violet; one brand across marketing and product), orchard (warm oat slabs; friendly biotech and wellness), field-notes (ruled green paper; auditable open-source developer tools), showroom (white gallery; product-led companies selling the app), blueprint (white technical stock; vector, storage and query infrastructure), prism (iridescent hard edge; command-first OSS infrastructure), maquette (near-black table; enterprise data infrastructure), cyclorama (looping pastel field; applied-AI consultancies), scoreboard (warm paper; growth, ads and accumulating metrics), datasheet (off-white specification; fraud, identity and device intelligence), manpage (cream manual; APIs, SDKs, CLIs and MCP servers), pigeonhole (filed white field; inbox, ticket and CRM triage), roster (faint square grid; platforms sold through who uses them), ora (warm coal; machine verdicts, audits and protocol traces), tenor (warm management paper; agent operations and autonomous back office), ledger (cream ruled console; analysts, BI and warehouse agents), paperclip (monochrome coal; orchestrators, schedulers and job runners), awning (white commerce forecourt; storefront, payroll and billing platforms), router (pale console with hairlines; dashboard, billing and inventory surfaces), daylight (bright portal with one shadow; client onboarding and service portals), notation (restrained technical hairlines; OSS, docs and developer workspaces), almanac (oatmeal editorial paper; manifestos and category-defining pages), vitrine (serif trust display; evaluated B2B, security and compliance), proscenium (white demo sequence; product tours and launch pages), bulletin (cheerful outlined bands; broad SMB and agency platforms). Ships the sheleg-design skill, the architecture reference, the motion doctrine, the Figma and Claude Design bridges, AI-surface patterns, the packs' token CSS, and the /sheleg-design command.",
-        "version": "1.70.0",
+        "version": "1.70.1",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -2319,7 +2319,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "b148799cfd8e63f0f18a06b4a2792b8d27f7489ada497bc0d845d100950d65c0",
+          "sha256": "39f445ca83c67134a66fcba168063e065cf84c2cdd7e315fb4a1e43e65788abe",
           "bytes": 3981
         },
         {
@@ -2409,8 +2409,8 @@
         },
         {
           "path": "skills/sheleg-design/SKILL.md",
-          "sha256": "ff1175b8870441cf1e349642f85bdce04698060968c501b0c412bbd13ad2b4ca",
-          "bytes": 20175
+          "sha256": "1909f27a266c1581b46be06b1c8b3e66244acf2bf42a6f2b815c37a6fead3a2c",
+          "bytes": 20211
         },
         {
           "path": "skills/sheleg-design/SLOP_MARKERS.md",
@@ -2862,8 +2862,8 @@
     {
       "name": "seo-aeo-audit",
       "repo": "ssheleg/seo-aeo-audit",
-      "commit": "586779ecaeda02dad5d8780ca7687267aef5dc0e",
-      "version": "0.33.1",
+      "commit": "6e2fedcb3a2470eb24d2e8d8f509d6b8487d97e7",
+      "version": "0.33.2",
       "pluginInstall": "seo-aeo-audit@seo-aeo-audit",
       "pluginPath": "plugins/seo-aeo-audit",
       "entry": {
@@ -2871,7 +2871,7 @@
         "displayName": "SEO + AEO Audit",
         "source": "./plugins/seo-aeo-audit",
         "description": "Audits a website across ten evidence-based tracks (access & indexation, canonicalization, architecture & link equity, intent, content value, extractability/AEO, entity consensus, experience signals, risk, measurement) and outputs a findings report plus a prioritized change plan with verification steps. Includes a stdlib-only page auditor with answer-engine read-budget analysis.",
-        "version": "0.33.1",
+        "version": "0.33.2",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -2896,7 +2896,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "dca3225553067059d6d1dba7a687f449d352d4f2b42ff63765b9ebd18ae0d8af",
+          "sha256": "5ca4f6d79788e87af0278159901f5cb4a430e8e9ae735278aad9e5609c872765",
           "bytes": 766
         },
         {
@@ -2911,8 +2911,8 @@
         },
         {
           "path": "skills/seo-aeo-audit/references/aeo-geo.md",
-          "sha256": "b8ee979b181b79b51f4433f4c33de1ba06b448205da546cbebdef7e46c3874ba",
-          "bytes": 39962
+          "sha256": "f54ea694be7e1f988ff3149f153937e7e4af446569640cddc8057abd6e67fb80",
+          "bytes": 39966
         },
         {
           "path": "skills/seo-aeo-audit/references/agent-readiness.md",
@@ -2931,8 +2931,8 @@
         },
         {
           "path": "skills/seo-aeo-audit/references/benchmarks.md",
-          "sha256": "9df13c51fa45f24610bf3312b1f0d698fe9ee4bcb1448f64d5fe3edf1f945dc1",
-          "bytes": 32172
+          "sha256": "e6009995761325b8978d9218e5a4b3aaa04046842d1715ec42956e8da3f08939",
+          "bytes": 32176
         },
         {
           "path": "skills/seo-aeo-audit/references/build-time.md",
@@ -2976,8 +2976,8 @@
         },
         {
           "path": "skills/seo-aeo-audit/references/growth-plays.md",
-          "sha256": "0fe4ed46eec616c0889a8c27104251b65cf1455f924925b3cc427556562ccf86",
-          "bytes": 28163
+          "sha256": "5f56e80059eebb15329e0a730a776ee2d7dea77127d8011ea6be7c8e5b04c649",
+          "bytes": 28167
         },
         {
           "path": "skills/seo-aeo-audit/references/intent-and-content.md",
@@ -3006,8 +3006,8 @@
         },
         {
           "path": "skills/seo-aeo-audit/references/playbooks.md",
-          "sha256": "7fc7a3be3fd736b2f04435602a93eaace6f3d570a798663d61f7445914f08fd2",
-          "bytes": 25682
+          "sha256": "02b088f072f38c8fc5111a5504f0bda7a0fd56b8d64aaf7e673e16151c55b8f6",
+          "bytes": 25684
         },
         {
           "path": "skills/seo-aeo-audit/references/preflight.md",
@@ -3046,61 +3046,61 @@
         },
         {
           "path": "skills/seo-aeo-audit/scripts/agent_surface.py",
-          "sha256": "a81dee79b4247f8ae5fb199478fbbe520ce6a6faddc6c6653d6c2f1e34081865",
+          "sha256": "9cbd606d34db3caacdfd8e61cc31411a1d8797702fcb0bc00f77d63d447e656b",
           "bytes": 97369
         },
         {
           "path": "skills/seo-aeo-audit/scripts/ai_panel.py",
-          "sha256": "da2f8b2e0e39435e57ddc70423e67eefd9af14fdf2f8422edb7438a7422b9e75",
+          "sha256": "c5a6285bc54209cef3ead7c033d827b6da75c098c476f2502857dd5c0a6b343d",
           "bytes": 25265
         },
         {
           "path": "skills/seo-aeo-audit/scripts/bwt_pull.py",
-          "sha256": "79606831fad2e81c68fd52fa4e55bc61bb9ade0f6a5bd9be913a823f573d0f3d",
+          "sha256": "167e275467d4ca389ee33b1d389ec2995337949c83cb73f2024e91a7e290b8a4",
           "bytes": 25406
         },
         {
           "path": "skills/seo-aeo-audit/scripts/gsc_pull.py",
-          "sha256": "e7f59a2a1d0f01b67e0b550f00a8e724663fb03f6d26de441b5a570a0c1e6b26",
+          "sha256": "6e887a2186b7739fa70d1728700987ae73b7840b19fcc187cd1de8bb5d73dfc0",
           "bytes": 61129
         },
         {
           "path": "skills/seo-aeo-audit/scripts/page_audit.py",
-          "sha256": "8b8463cbc0d68d1cfd7ef0e452d167c7aa12943bdd62d6bae19580c0bbd0b8e4",
+          "sha256": "f35b6378fdc335363927f7de02d9c160ae5028145ca6a081f68b236216e6c4f9",
           "bytes": 80700
         },
         {
           "path": "skills/seo-aeo-audit/scripts/preflight.py",
-          "sha256": "a60c60b90d903b36ed75d575418ea7619e9bfb664da6593ab255f8af63605c7e",
+          "sha256": "1996306371d4e33d175f5635a60508bb94d4e0ae699f17cfef31b444569a93ee",
           "bytes": 65296
         },
         {
           "path": "skills/seo-aeo-audit/scripts/psi_pull.py",
-          "sha256": "8c879270f7d25bb504e6ffe89db57c11928347849f98dca96b3443ead79107b9",
+          "sha256": "9be5f81959119faa16c74dc6c8c56845af5c963128388d2da37962215ebd24eb",
           "bytes": 28519
         },
         {
           "path": "skills/seo-aeo-audit/scripts/sitemap_audit.py",
-          "sha256": "6fbafd98ff0db1624962cc6337497edc7b22cd2900c0e54e83c4f3caa55ceb1e",
+          "sha256": "d36a8efed702782ccad41f0b31af1fb8bba3de4f3087171df1884e98c62acea6",
           "bytes": 44647
         },
         {
           "path": "skills/seo-aeo-audit/scripts/url_inspection.py",
-          "sha256": "fce90393b334178cddfeb5cfda303c892e92384203989f0fd988e2ca9abd779a",
+          "sha256": "4b51cdffcdc1cf6bded38bc51b99165175cff0ec0cf634031f2032171ee86e39",
           "bytes": 36540
         },
         {
           "path": "skills/seo-aeo-audit/SKILL.md",
-          "sha256": "fbdf22eafa47a6b809eb4fdf403bdc2161419bccc113b7aef317392495f2c1e9",
-          "bytes": 20503
+          "sha256": "9cc45d04b20d12a967dcd3dda6a54120ba7bb5069d3095d1007ce70f5801e94f",
+          "bytes": 20531
         }
       ]
     },
     {
       "name": "sheleg-dev",
       "repo": "ssheleg/sheleg-dev",
-      "commit": "3b0d395d3ab7ebdd1582c48ec0a414d350df58cd",
-      "version": "0.16.5",
+      "commit": "b5c50d1f6ed116baa44fd29cf64954aa16b3485a",
+      "version": "0.16.6",
       "pluginInstall": "sheleg-dev@sheleg-dev",
       "pluginPath": "plugins/sheleg-dev",
       "entry": {
@@ -3108,7 +3108,7 @@
         "displayName": "Sheleg Dev",
         "source": "./plugins/sheleg-dev",
         "description": "The integration layer a product needs once it has users: Stripe subscription billing reconciled into your own database, crypto payments that survive over-payment and duplicate webhooks, ad and conversion tracking under Consent Mode v2, Google sign-in with the account-linking guards, the wider Google auth surface, and Core Web Vitals work that moves the score, and Sentry error tracking wired so it does not forward your own credentials to a third party and so a stack trace names the commit that caused it.",
-        "version": "0.16.5",
+        "version": "0.16.6",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -3137,7 +3137,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "a3c804ee7881e23d2adbd71ba3834974402a58456ab089682ca84d626df77341",
+          "sha256": "6b6555b8a235b9c97c9dacb4282887b158146f956159d2bfdb49c02dc62b8828",
           "bytes": 1221
         },
         {
@@ -3217,8 +3217,8 @@
         },
         {
           "path": "skills/ad-tracking/SKILL.md",
-          "sha256": "65559026881baa47d5ea1dfcaf54e57aa8aa6f0fed8e5f8f8681a4fd613b213c",
-          "bytes": 20616
+          "sha256": "617bc3a2ad4b8e6e772ec990cabfc0290f00f120a7cff001c70dea13f0464e8a",
+          "bytes": 20619
         },
         {
           "path": "skills/crypto-payments/references/callback-route-hardening.md",
@@ -3237,8 +3237,8 @@
         },
         {
           "path": "skills/crypto-payments/SKILL.md",
-          "sha256": "e2aa8edb2da7cf50d51023a3f02c4b7aee5159ea055fd11e425013187a833168",
-          "bytes": 20344
+          "sha256": "2d0d970bf69b45621d8ab23e2c4e5c4f6e8337fec82ab0669f0a63d863345192",
+          "bytes": 20356
         },
         {
           "path": "skills/error-tracking/references/releases.md",
@@ -3257,8 +3257,8 @@
         },
         {
           "path": "skills/error-tracking/SKILL.md",
-          "sha256": "0090d607f764081da89c9a6d56566b9e946e08d3d34e1d26b95f643471f40714",
-          "bytes": 13353
+          "sha256": "950d3280331550c77583109c59a5cec4d6b723cb13745131924bb08e2e8c7cd7",
+          "bytes": 13367
         },
         {
           "path": "skills/frontend-performance/references/accessibility-perf.md",
@@ -3277,8 +3277,8 @@
         },
         {
           "path": "skills/frontend-performance/SKILL.md",
-          "sha256": "55732bbce357f7f70a75d534356f06f018411f2dabf7c221c5b262161e75fd32",
-          "bytes": 14518
+          "sha256": "c08ec2799a44c46f00b103185d374fdf3de309f110ef80c49b841ad238d14f1a",
+          "bytes": 14530
         },
         {
           "path": "skills/google-auth/references/adc-and-service-accounts.md",
@@ -3297,8 +3297,8 @@
         },
         {
           "path": "skills/google-auth/SKILL.md",
-          "sha256": "e19966d950957e3b5bba574bca11930785d342a137fd15ef5405f2c5c2751a6b",
-          "bytes": 10970
+          "sha256": "eb76c034392e9b26b7003b2da4b27ccc5c4c6a5447c372188200f84835155a55",
+          "bytes": 10982
         },
         {
           "path": "skills/google-signin/references/full-guide.md",
@@ -3307,8 +3307,8 @@
         },
         {
           "path": "skills/google-signin/SKILL.md",
-          "sha256": "08759bf3ab80e95acb8cc5c5bf876928c87880ca10ad5fab67e9f4b379a0f003",
-          "bytes": 9742
+          "sha256": "52d7b9166dccdfc102e3a612655dc2de4e563fd356d723aaff92db3f9976ac3e",
+          "bytes": 9754
         },
         {
           "path": "skills/stripe-billing/fixtures/assert-money-invariants.mjs",
@@ -3437,16 +3437,16 @@
         },
         {
           "path": "skills/stripe-billing/SKILL.md",
-          "sha256": "d8a42956e9fb91474f7d2f366a48c8898aba12a11b845a3f4480b8f0401ce762",
-          "bytes": 20686
+          "sha256": "87debf552f4f0fd7668daed32533d15345727902dd29d33597bcc867ded9515f",
+          "bytes": 20704
         }
       ]
     },
     {
       "name": "agent-stack",
       "repo": "ssheleg/agent-stack",
-      "commit": "3d9e2ced3858e9cbb032ad16d5065ddcf0a52725",
-      "version": "0.33.5",
+      "commit": "d3ac3263e433a3021c73d6a0eea6636a61b93b31",
+      "version": "0.33.6",
       "pluginInstall": "agent-stack@agent-stack",
       "pluginPath": "plugins/agent-stack",
       "entry": {
@@ -3454,7 +3454,7 @@
         "displayName": "Agent Stack",
         "source": "./plugins/agent-stack",
         "description": "Four skills: agent-orchestrator — tool-calling loops, pipelines with checkpoints, provider routing with fallback, memory architecture, plus the wallet side of reselling LLM access; agent-evals — run/trace/thread evals, LLM judges, and fixtures grown from production; agent-interop — MCP servers and clients, A2A agent cards, the MCP Registry, and gateways; agent-harness — system prompts, tool shaping, workflow-vs-agent, and auditing an agent system.",
-        "version": "0.33.5",
+        "version": "0.33.6",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -3479,7 +3479,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "43f7ce2fa287d2cfcf6698f3334e494d99f1945bf8866e0e7fed5c8e49855a3b",
+          "sha256": "a95e0239cc9d0ac0a28fbe2c09beb0ba4a1992270f45d5ee13d82d1ffe275c93",
           "bytes": 1081
         },
         {
@@ -3509,8 +3509,8 @@
         },
         {
           "path": "skills/agent-evals/SKILL.md",
-          "sha256": "72fcf3df38ccd1ed4992108e54a1a375f6ab6a8ec3db17ff625edde6afc0a2bb",
-          "bytes": 21239
+          "sha256": "d064d3fd63cb0d3938ad117b569d838708d94e2c3882336aacd02ef32b521d8a",
+          "bytes": 21249
         },
         {
           "path": "skills/agent-harness/references/audit.md",
@@ -3574,8 +3574,8 @@
         },
         {
           "path": "skills/agent-harness/SKILL.md",
-          "sha256": "a8307c3ada0936307f8c1b859c661ccb05e1b75cd13134a13255839737d2f5bf",
-          "bytes": 15275
+          "sha256": "05e8b3fe8948585bf6c45bbeccc5845bf48dba50e2d81a03e29d28f469d7e857",
+          "bytes": 15285
         },
         {
           "path": "skills/agent-interop/references/a2a.md",
@@ -3619,8 +3619,8 @@
         },
         {
           "path": "skills/agent-interop/SKILL.md",
-          "sha256": "8c9c5f19c69a5e0a77bc587a823afafeb530614f129b53eb42cca56721258007",
-          "bytes": 17477
+          "sha256": "85ce6626bff621864461078fdbb05937d70c8dd9f9101f3b54a5359c0294e0af",
+          "bytes": 17495
         },
         {
           "path": "skills/agent-orchestrator/references/context-engineering.md",
@@ -3684,8 +3684,8 @@
         },
         {
           "path": "skills/agent-orchestrator/SKILL.md",
-          "sha256": "3c7cd6eed8f423830222a60c617466db3e96947cc66c89df77db73530dc77a89",
-          "bytes": 20882
+          "sha256": "3f38c4a62f4c318a0068fd6acfce51d6375118bc77924d4456bc9b5aa54d47c9",
+          "bytes": 20898
         }
       ]
     },
