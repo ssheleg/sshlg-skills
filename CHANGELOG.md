@@ -1,5 +1,11 @@
 ## Unreleased
 
+- **The secret guard refuses a regex "redaction" of a secret-bearing read** (class fix of the 2026-12-03 miss, session
+  fe2f8367): a pipeline that prints a file through `sed`/`perl`/`ruby` substitutions writing a marker (`<value>`,
+  `[redacted]`, `***` and the like) to the terminal is refused as `regex-redaction`. Such a mask is only as good as its
+  pattern: BSD sed read `\x27` inside a bracket as the characters `\`, `x`, `2`, `7`, so values holding 2 or 7 passed
+  through. In-place edits (`sed -i`, `perl -i`), output written to a file and stages without a substitution still pass;
+  the remedy names a script that prints only names, counts, hashes or verdicts.
 - **`rules export` reads a scalar wrapped over several lines** (B-383): the rule records' YAML subset now takes a
   plain, single- or double-quoted scalar continued on deeper lines (YAML folding: a break reads as a space, a blank line as
   a newline; a comment inside it is refused). The personal home's seeder wraps `text` at 120 columns, so 195 of its 262

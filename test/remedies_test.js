@@ -53,6 +53,7 @@ const OWED = {
   'curl-prints-headers': /-o \/dev\/null/,
   'content-read-tool': /presence, size or mode probe/,
   'secret-guard-error': PROBE,
+  'regex-redaction': /prints only names, counts, hashes or verdicts/,
 };
 
 const FAKE_OR = 'sk-or-v1-' + 'a'.repeat(64);
@@ -65,6 +66,7 @@ const CORPUS = {
   'reads-secret-file': ['cat ~/proj/.env', 'head -3 ~/.ssh/id_ed25519'],
   'dumps-environment': ['env', 'printenv'],
   'curl-prints-headers': [`curl -v -H "Authorization: Bearer $${VAR}" https://example.com`],
+  'regex-redaction': ['cat config/app.yml | sed -E "s/(token: ).*/\\1[redacted]/"'],
 };
 
 /**
