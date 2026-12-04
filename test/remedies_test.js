@@ -135,6 +135,7 @@ const HOOK_DENY_SITES = {
   '`\\`${selfUpdate.command}': 'not a credential refusal: a host self-update inside a substitution (B-223)',
   'discard.why': 'not a credential refusal: a git command over uncommitted work (B-240); the module names the remedy',
   'viewDeny)': 'not a credential refusal: a hand edit of the rendered rule view block (B-383); lib/rulesdeny.js names the remedy (`rules render`)',
+  '`${back.reason}': 'not a credential refusal: an update that would roll the machine back to an older set (1.97.7); lib/updatesource.js names the git tag to run',
 };
 function hookDenySites() {
   const src = codeOf(fs.readFileSync(path.join(ROOT, 'hooks', 'pre-tool-use.js'), 'utf8'));

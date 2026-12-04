@@ -6,9 +6,12 @@ false, defaults, examples, tool inputs/results and all other messages stay intac
 The host and upstream server still negotiate their own protocol revision.
 Usage: python3 mcp_schema_bridge.py -- SERVER [ARG ...]
 
-The process ends through os._exit after an explicit flush: the stdin reader is a
-daemon thread blocked in readline() while it holds stdin's buffer lock, and a
-normal interpreter shutdown aborts on that lock (SIGABRT, B-398).
+Two guards keep the interpreter's shutdown from aborting (SIGABRT, "Python quit
+unexpectedly"; B-398, then crash class 6c8dcce3fb71 under python3.15). The stdin
+reader is a daemon thread that reads fd 0 with os.read, so it never holds stdin's
+buffer lock while it waits; a blocked buffered readline() there made any normal
+finalization fail in _enter_buffered_busy. And run() leaves through os._exit in a
+finally, so no exception, signal or unwritable stderr reaches a normal finalization.
 """
 import json
 import os
@@ -42,6 +45,34 @@ def normalize(schema):
         if isinstance(out.get(key), list):
             out[key] = [normalize(x) for x in out[key]]
     return out
+
+
+def read_lines(fd, limit):
+    """Yield the lines read from fd, the last one possibly without a newline.
+
+    os.read holds no BufferedReader lock while it blocks. A line longer than limit is
+    yielded as soon as it is longer, without its end, and the caller stops on it.
+    """
+    buf = bytearray()
+    start = 0
+    while True:
+        nl = buf.find(b'\n', start)
+        if nl >= 0:
+            line = bytes(buf[:nl + 1])
+            del buf[:nl + 1]
+            start = 0
+            yield line
+            continue
+        if len(buf) > limit:
+            yield bytes(buf)
+            return
+        start = len(buf)
+        chunk = os.read(fd, 65536)
+        if not chunk:
+            if buf:
+                yield bytes(buf)
+            return
+        buf += chunk
 
 
 class Bridge:
@@ -117,10 +148,7 @@ def main(argv):
 
     def forward_input():
         try:
-            while True:
-                line = sys.stdin.buffer.readline(LIMIT + 1)
-                if not line:
-                    break
+            for line in read_lines(0, LIMIT):
                 if len(line) > LIMIT:
                     failed.set()
                     break
@@ -169,15 +197,24 @@ def flush_quietly():
 
 def run(argv):
     """Run main and leave without interpreter finalization (see the module note)."""
+    code = 1
     try:
         code = main(argv)
     except SystemExit as exc:
         code = exc.code if isinstance(exc.code, int) else (0 if exc.code is None else 1)
     except BaseException:
-        traceback.print_exc()
-        code = 1
-    flush_quietly()
-    os._exit(code)
+        try:
+            traceback.print_exc()
+        except BaseException:
+            pass  # stderr closed or a signal: the exit below still happens
+    finally:
+        try:
+            for sig in (signal.SIGTERM, signal.SIGINT):
+                signal.signal(sig, signal.SIG_IGN)
+            flush_quietly()
+        except BaseException:
+            pass
+        os._exit(code if isinstance(code, int) else 1)
 
 
 if __name__ == '__main__':

@@ -8,7 +8,33 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-04 release 1.97.6: task-pipeline 1.131.1 pinned
+## Current: 2026-12-04 1.97.7: direct X profile links across the family, and a release channel for both machines
+
+**Objective:** each X link the family ships goes straight to the @sshlg93 profile (`https://x.com/sshlg93`) instead of
+the follow intent, with its text kept (owner, 2026-12-02, through the Fabric CEO); it ships by the family route and
+reaches the installs. Joined by the Fabric CEO's parity order (STU-476): one release source for the Mac Studio and the MacBook, and the
+same instruction bytes on both. **Done:** hub `scripts/site.js` writes the profile URL and opens no popup;
+`test/site_test.js` refuses any `x.com/intent/` link or `window.open(` (negative control: the old href fails it). Members
+tagged on the forge (order 722) after their full suites on the Mac Studio: telegram-dev 0.5.7, agent-stack 0.33.5,
+seo-aeo-audit 0.33.1, sheleg-design 1.69.3, sheleg-dev 0.16.5, super-ux 0.69.4, make-skill 0.33.9, and task-pipeline
+1.121.2 and agent-sync 1.23.10, which the 1.129.1 and 1.23.11 pins of 1.97.0 and 1.97.1 already contain. `update.source
+git` ([lib/updatesource.js](../lib/updatesource.js)): the probe reads release tags and the update runs `npx --yes
+github:ssheleg/sshlg-skills#vX.Y.Z update`; the `PreToolUse` hook refuses an update that would roll a machine back.
+The work was cut as 1.97.0 on branch `fix/x-profile-links` (last `b470b164`); other sessions released 1.97.0 to 1.97.3
+from `main` meanwhile, so branch `release/1.97.7` takes it onto 1.97.3 (`d4d6c4b2`) in one squash. **Decisions:** full suites no
+longer run on the MacBook (Fabric CEO, 2026-12-02); they go through `studio slot build` under `nice 10` with
+`PYTHON_CPU_COUNT=3`, one head at a time (Fabric CEO, 2026-12-02 22:55 UTC, Studio load 73). npm stays at 1.92.7 (B-381:
+publishing needs the owner's two-factor code), so the release channel is the git tag. The CHANGELOG line that quotes the
+old intent URL is history and stays. **Open:** [B-395](evidence/backlog.md): skills.sshlg.me keeps the old links until a
+Pages run can deploy (billing lock); [B-396](evidence/backlog.md): agent-stack's ledger line names a grep that prints
+three lines. Order 7b27679d (a Studio space on agent-sync 1.23.7): cause and cases in the CHANGELOG's 1.97.7 section;
+that space moves with `npx --yes github:ssheleg/sshlg-skills#v1.97.7 update`, then `config set update.source git`. The operator rule text still names `npx --yes sshlg-skills@latest update`; on a git machine the hook
+refuses it and names the tag command. **Next task:** after the hub suite passes on the Studio, fast-forward the forge's
+`main`, tag `v1.97.7`, run `npx --yes github:ssheleg/sshlg-skills#v1.97.7 update` and `npx sshlg-skills config set
+update.source git` on both machines, then compare `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` and
+`~/.pi/agent/AGENTS.md` by hash.
+
+## Previous: 2026-12-04 release 1.97.6: task-pipeline 1.131.1 pinned
 
 **Objective:** board message 1eecdd94 (thread 79c3f233, task-pipeline's project, Fabric wait 487b0d69 due 2026-12-05
 00:37 UTC): pin task-pipeline 1.131.1 (Forgejo and GitHub tag `v1.131.1` = `ad145cb` on merge `a0146739`, PR #211) and

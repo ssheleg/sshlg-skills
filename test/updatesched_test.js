@@ -395,7 +395,8 @@ it('the runner starts npm and npx through a shell on Windows only, and the job r
   assert.strictEqual(U.childOptions('darwin').shell, false);
   assert.strictEqual(U.childOptions('linux', { timeout: 5 }).timeout, 5);
   const src = fs.readFileSync(path.join(__dirname, '..', 'lib', 'updaterun.js'), 'utf8');
-  const calls = src.match(/execFile\('(npm|npx)'[^\n]*\n?[^\n]*/g) || [];
+  // 1.97.7: the probe's command comes from lib/updatesource.js (`ask.cmd`: npm or git).
+  const calls = src.match(/execFile\((?:'(?:npm|npx)'|ask\.cmd)[^\n]*\n?[^\n]*/g) || [];
   assert.strictEqual(calls.length, 2, 'the runner starts npm and npx somewhere this test does not see');
   for (const c of calls) assert.match(c, /chk\.childOptions\(process\.platform/, `spawned without the Windows shell: ${c}`);
   assert.match(src, /shouldAutoUpdate\(cfg, cache, Date\.now\(\), chk\.SCHEDULED_INTERVAL_MS\)/);

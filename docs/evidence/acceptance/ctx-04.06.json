@@ -12,14 +12,14 @@
   ],
   "run": {
     "host_platform": "darwin",
-    "node": "v26.12.0"
+    "node": "v26.10.0"
   },
   "scenarios": {
     "member_count": 11,
     "upgraded_member": "agent-stack",
     "clean_install": {
-      "expected": "644a3adfaba377a807f6db9ede68a20f293fccb61f739d658657224312f8403b",
-      "installed": "644a3adfaba377a807f6db9ede68a20f293fccb61f739d658657224312f8403b",
+      "expected": "6941c7220a03e15e3230493cec2932b0fc04a87d25ee5462b00ca3932e971987",
+      "installed": "6941c7220a03e15e3230493cec2932b0fc04a87d25ee5462b00ca3932e971987",
       "active": "current",
       "channels": {
         "claude": "current",
@@ -28,8 +28,8 @@
       }
     },
     "upgrade": {
-      "expected": "cf586aa2e3a080a4113503c7efed2c685a3d07549033cef8e755d2003e6d29ff",
-      "installed": "cf586aa2e3a080a4113503c7efed2c685a3d07549033cef8e755d2003e6d29ff",
+      "expected": "e0342a4076c6ec39a89c97eb2d8584a8df7c6c2f996aa22510cf4e2b0dedc20b",
+      "installed": "e0342a4076c6ec39a89c97eb2d8584a8df7c6c2f996aa22510cf4e2b0dedc20b",
       "active": "current",
       "channels": {
         "claude": "current",
@@ -38,8 +38,8 @@
       }
     },
     "faulted_upgrade": {
-      "expected": "cf586aa2e3a080a4113503c7efed2c685a3d07549033cef8e755d2003e6d29ff",
-      "installed": "644a3adfaba377a807f6db9ede68a20f293fccb61f739d658657224312f8403b",
+      "expected": "e0342a4076c6ec39a89c97eb2d8584a8df7c6c2f996aa22510cf4e2b0dedc20b",
+      "installed": "6941c7220a03e15e3230493cec2932b0fc04a87d25ee5462b00ca3932e971987",
       "active": "stale",
       "channels": {
         "claude": "stale",
@@ -48,8 +48,8 @@
       }
     },
     "recovery": {
-      "expected": "644a3adfaba377a807f6db9ede68a20f293fccb61f739d658657224312f8403b",
-      "installed": "644a3adfaba377a807f6db9ede68a20f293fccb61f739d658657224312f8403b",
+      "expected": "6941c7220a03e15e3230493cec2932b0fc04a87d25ee5462b00ca3932e971987",
+      "installed": "6941c7220a03e15e3230493cec2932b0fc04a87d25ee5462b00ca3932e971987",
       "active": "current",
       "channels": {
         "claude": "current",

@@ -318,6 +318,27 @@ process.stdin.on('end', () => {
       return process.exit(0);
     }
 
+    // 1e. An update that would roll the machine back to an older set (1.97.7,
+    //     lib/updatesource.js): npm's `latest` older than the installed runtime, or any npm
+    //     `latest` on a machine whose releases are git tags (`update.source git`). The word
+    //     test keeps every other command from reading config or state.
+    if (typeof command === 'string' && command.includes('sshlg-skills') && /\bupdate\b/.test(command)) {
+      try {
+        const cfg = require(path.join(LIB, 'config.js')).readConfig(home);
+        let latest = null;
+        try { latest = (JSON.parse(fs.readFileSync(path.join(home, '.sshlg-skills', 'state.json'), 'utf8')).updateCheck || {}).latest || null; } catch (e) { /* no cache: unknown */ }
+        const installed = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8')).version;
+        const back = require(path.join(LIB, 'updatesource.js')).rollback(command,
+          { config: cfg, installed, latest, executablePart: hygiene.executablePart });
+        if (back) {
+          say('deny', `${back.reason}.\nRun instead: ${back.remedy}\n`
+            + 'If this text is QUOTED rather than run (a document, a PR body, a search), pass it through a file '
+            + 'or break the phrase (`sshlg-skills up​date`).');
+          return process.exit(0);
+        }
+      } catch (e) { /* an unreadable config, state or payload passes: hooks never break a session */ }
+    }
+
     // 1d. A git command that throws away uncommitted work (B-240). Parsed first, probed
     //     only when the parse names a destructive form, decided by the pure module. The
     //     word test is the module's own `mightDiscard`, inlined so a command that never

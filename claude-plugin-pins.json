@@ -4,8 +4,8 @@
     {
       "name": "super-ux",
       "repo": "ssheleg/super-ux",
-      "commit": "ad65da1842c9faa04dfc9083cfe1abe911630254",
-      "version": "0.69.1",
+      "commit": "a9b978020378f6cf307a5e78dd337a162fb1e120",
+      "version": "0.69.4",
       "pluginInstall": "super-ux@super-ux",
       "pluginPath": "plugins/super-ux",
       "entry": {
@@ -13,7 +13,7 @@
         "displayName": "Super UX",
         "source": "./plugins/super-ux",
         "description": "Scenario-driven UI development: a versioned design chain in docs/ux/ that runs product vision -> personas, JTBD, journeys and stories -> user flows -> a screens+states UI map with Figma frames -> traced use-case scenarios -> evidence-backed audits -> concrete fix plans. Skills: vision, ux-foundation, ux-flows, ux-scenarios, ux-audit, brand-voice, copywriting. /ux is the single plain-language entry point and reaches every skill; a stdlib linter fails on doc drift; a tag-indexed best-practices catalog, PRN heuristics and component guidelines guide design; one style pack (via the sheleg-design companion) locks the visual identity.",
-        "version": "0.69.1",
+        "version": "0.69.4",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -40,7 +40,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "ee3eea34fb00644273c9750847292ef097ec154a94b45db03bae8d465a518296",
+          "sha256": "f52726676dd53a7d84fe2ac68a05ba8c010422a3e12c9fdf8c959a6e565eca41",
           "bytes": 1202
         },
         {
@@ -2113,8 +2113,8 @@
     {
       "name": "make-skill",
       "repo": "ssheleg/make-skill",
-      "commit": "1c3c5f83a73fa87139a7c4f5e879e5a67ea26f73",
-      "version": "0.33.6",
+      "commit": "f5f6237fe22d5f69680d0ff0f85e299ec0c9980b",
+      "version": "0.33.9",
       "pluginInstall": "make-skill@make-skill",
       "pluginPath": "plugins/make-skill",
       "entry": {
@@ -2122,7 +2122,7 @@
         "displayName": "Make Skill",
         "source": "./plugins/make-skill",
         "description": "Encodes the Agent Skills open standard AND Anthropic's platform rules (front-matter limits, disclosure budgets, per-surface runtime limits, the Skills API, evaluation-driven authoring) plus the Claude Code plugin reference (manifest schemas, component layout, `claude plugin validate --strict`) and the proven ssheleg pipeline: marketplace repo layout, version sync, validator + CI, multi-channel distribution (Claude Code plugin, vercel skills CLI, npx, Cursor), npm gotchas, end-to-end first publish, the review checklist for third-party skills, and MCP / A2A rules for protocol-connected skills.",
-        "version": "0.33.6",
+        "version": "0.33.9",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -2150,7 +2150,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "a6f94c3f5b2160f20be3545a9b456809118bee93aaa16178c3460637855f07ba",
+          "sha256": "ef86e174406a3a8b6a07ba3bb783c36c1434409d5bda48e11c12e1ca97d345ef",
           "bytes": 1093
         },
         {
@@ -2270,12 +2270,12 @@
         },
         {
           "path": "skills/make-skill/SKILL.md",
-          "sha256": "db5ae80de847a8787f7b9781bf1118e1892a6fd0b0bea30a2876b658c710d5bb",
+          "sha256": "847bb19053ebce01e6dd6c118d74e5faa1a8ebe02edbaee53918bf2ff2a59c45",
           "bytes": 19170
         },
         {
           "path": "skills/skill-search/SKILL.md",
-          "sha256": "c6c61de5e5c117aedc1ee4da6752d7d72dba37eda32f01771da27e7449f2fc05",
+          "sha256": "203ab287803b3ee9c8fc5c22320d5f388a71f0b7e52dc7b5e1e38142dff8fe13",
           "bytes": 3528
         }
       ]
@@ -2862,8 +2862,8 @@
     {
       "name": "seo-aeo-audit",
       "repo": "ssheleg/seo-aeo-audit",
-      "commit": "9649d47780c0539061277ba83a93ea779377cb35",
-      "version": "0.33.0",
+      "commit": "586779ecaeda02dad5d8780ca7687267aef5dc0e",
+      "version": "0.33.1",
       "pluginInstall": "seo-aeo-audit@seo-aeo-audit",
       "pluginPath": "plugins/seo-aeo-audit",
       "entry": {
@@ -2871,7 +2871,7 @@
         "displayName": "SEO + AEO Audit",
         "source": "./plugins/seo-aeo-audit",
         "description": "Audits a website across ten evidence-based tracks (access & indexation, canonicalization, architecture & link equity, intent, content value, extractability/AEO, entity consensus, experience signals, risk, measurement) and outputs a findings report plus a prioritized change plan with verification steps. Includes a stdlib-only page auditor with answer-engine read-budget analysis.",
-        "version": "0.33.0",
+        "version": "0.33.1",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -2896,7 +2896,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "d0c4cceb084d5d909f972cb3fa277555ae895a0172c76b4f46b1147f04235372",
+          "sha256": "dca3225553067059d6d1dba7a687f449d352d4f2b42ff63765b9ebd18ae0d8af",
           "bytes": 766
         },
         {
@@ -3046,47 +3046,47 @@
         },
         {
           "path": "skills/seo-aeo-audit/scripts/agent_surface.py",
-          "sha256": "3c97e1741a898d6b4c829eac05d9bbb0a39f6956fc27460f5caac9fb3259b217",
+          "sha256": "a81dee79b4247f8ae5fb199478fbbe520ce6a6faddc6c6653d6c2f1e34081865",
           "bytes": 97369
         },
         {
           "path": "skills/seo-aeo-audit/scripts/ai_panel.py",
-          "sha256": "7a887544feac23be5c33b7a37e028cc6ac4409d0241964e22a0bfb739fefa2ca",
+          "sha256": "da2f8b2e0e39435e57ddc70423e67eefd9af14fdf2f8422edb7438a7422b9e75",
           "bytes": 25265
         },
         {
           "path": "skills/seo-aeo-audit/scripts/bwt_pull.py",
-          "sha256": "151af57f326f61d7cf19ef464144a3efe18ef76dcd07086ee2166b5b24c2596c",
+          "sha256": "79606831fad2e81c68fd52fa4e55bc61bb9ade0f6a5bd9be913a823f573d0f3d",
           "bytes": 25406
         },
         {
           "path": "skills/seo-aeo-audit/scripts/gsc_pull.py",
-          "sha256": "7569a31ef5133838c80b841b5b22607c8c51640730d822a03fc862ef546109ae",
+          "sha256": "e7f59a2a1d0f01b67e0b550f00a8e724663fb03f6d26de441b5a570a0c1e6b26",
           "bytes": 61129
         },
         {
           "path": "skills/seo-aeo-audit/scripts/page_audit.py",
-          "sha256": "a0464939f3e51032f4461eb14db6886664b878cff646d9d61189a9081eec45a7",
+          "sha256": "8b8463cbc0d68d1cfd7ef0e452d167c7aa12943bdd62d6bae19580c0bbd0b8e4",
           "bytes": 80700
         },
         {
           "path": "skills/seo-aeo-audit/scripts/preflight.py",
-          "sha256": "afddfd40846a9978832d3bcee1219916d99a8a6a09d05454573f87ff0e54fecd",
+          "sha256": "a60c60b90d903b36ed75d575418ea7619e9bfb664da6593ab255f8af63605c7e",
           "bytes": 65296
         },
         {
           "path": "skills/seo-aeo-audit/scripts/psi_pull.py",
-          "sha256": "01fecd8732087f6dcfd2165f05d0b8ae954541c7ab126fe053f1196803a872fb",
+          "sha256": "8c879270f7d25bb504e6ffe89db57c11928347849f98dca96b3443ead79107b9",
           "bytes": 28519
         },
         {
           "path": "skills/seo-aeo-audit/scripts/sitemap_audit.py",
-          "sha256": "0d8d8a4f0d41f48324791476f3f188031c536d45ea4f5b28aa2f2963e248fcd2",
+          "sha256": "6fbafd98ff0db1624962cc6337497edc7b22cd2900c0e54e83c4f3caa55ceb1e",
           "bytes": 44647
         },
         {
           "path": "skills/seo-aeo-audit/scripts/url_inspection.py",
-          "sha256": "b1272066e9c978d9b6b225b169400b5b621087885bdc0223d1267f9ced41e896",
+          "sha256": "fce90393b334178cddfeb5cfda303c892e92384203989f0fd988e2ca9abd779a",
           "bytes": 36540
         },
         {
@@ -3099,8 +3099,8 @@
     {
       "name": "sheleg-dev",
       "repo": "ssheleg/sheleg-dev",
-      "commit": "1ba654ed2e329d20051e96673557424b7f0138a3",
-      "version": "0.16.4",
+      "commit": "3b0d395d3ab7ebdd1582c48ec0a414d350df58cd",
+      "version": "0.16.5",
       "pluginInstall": "sheleg-dev@sheleg-dev",
       "pluginPath": "plugins/sheleg-dev",
       "entry": {
@@ -3108,7 +3108,7 @@
         "displayName": "Sheleg Dev",
         "source": "./plugins/sheleg-dev",
         "description": "The integration layer a product needs once it has users: Stripe subscription billing reconciled into your own database, crypto payments that survive over-payment and duplicate webhooks, ad and conversion tracking under Consent Mode v2, Google sign-in with the account-linking guards, the wider Google auth surface, and Core Web Vitals work that moves the score, and Sentry error tracking wired so it does not forward your own credentials to a third party and so a stack trace names the commit that caused it.",
-        "version": "0.16.4",
+        "version": "0.16.5",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -3137,7 +3137,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "04f13c9849a3569be320e05c7d7a9d7002d8b93d2c51aaaf72b58f5ebc076d32",
+          "sha256": "a3c804ee7881e23d2adbd71ba3834974402a58456ab089682ca84d626df77341",
           "bytes": 1221
         },
         {
@@ -3445,8 +3445,8 @@
     {
       "name": "agent-stack",
       "repo": "ssheleg/agent-stack",
-      "commit": "841bd00d5f2a226cf1a0d2344c4d666fcbafdb9a",
-      "version": "0.33.4",
+      "commit": "3d9e2ced3858e9cbb032ad16d5065ddcf0a52725",
+      "version": "0.33.5",
       "pluginInstall": "agent-stack@agent-stack",
       "pluginPath": "plugins/agent-stack",
       "entry": {
@@ -3454,7 +3454,7 @@
         "displayName": "Agent Stack",
         "source": "./plugins/agent-stack",
         "description": "Four skills: agent-orchestrator — tool-calling loops, pipelines with checkpoints, provider routing with fallback, memory architecture, plus the wallet side of reselling LLM access; agent-evals — run/trace/thread evals, LLM judges, and fixtures grown from production; agent-interop — MCP servers and clients, A2A agent cards, the MCP Registry, and gateways; agent-harness — system prompts, tool shaping, workflow-vs-agent, and auditing an agent system.",
-        "version": "0.33.4",
+        "version": "0.33.5",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -3479,7 +3479,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "ded367ccc09fdea0c653e8055bd577f5558834b4c9baea4d4f916c1be5a0d5ca",
+          "sha256": "43f7ce2fa287d2cfcf6698f3334e494d99f1945bf8866e0e7fed5c8e49855a3b",
           "bytes": 1081
         },
         {
@@ -3692,15 +3692,15 @@
     {
       "name": "telegram-dev",
       "repo": "ssheleg/telegram-dev",
-      "commit": "23103a39d777f2a4520fc884c45d00c2a1c321dd",
-      "version": "0.5.5",
+      "commit": "f58829afc238815af7e6a0d4abcfe630952a605a",
+      "version": "0.5.7",
       "pluginInstall": "telegram-dev@telegram-dev",
       "pluginPath": "plugins/telegram-dev",
       "entry": {
         "name": "telegram-dev",
         "displayName": "Telegram Dev",
         "description": "Telegram development, split by the API each surface actually speaks. telegram-bots covers the official HTTP Bot API — update_id as the only idempotency key, the allowed_updates default that drops three types in silence, the webhook secret header, rate limits as a design constraint, and Telegram Stars with its ten-second pre-checkout window. telegram-userbots covers MTProto and Telethon — the session file as a credential equal to the password, FloodWaitError as the API working rather than failing, and the account-ban risk a bot token does not carry. telegram-miniapps covers initData verification, the algorithm shipped as a runnable fixture, and the SDK package whose name moved.",
-        "version": "0.5.5",
+        "version": "0.5.7",
         "author": {
           "name": "ssheleg",
           "url": "https://x.com/sshlg93"
@@ -3732,7 +3732,7 @@
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "cafd1333179dfcb41ffb79f7d417a646bd1237b8facc251f3c9d2e29b576028c",
+          "sha256": "4ec5c808b859ec48de8c2d9d6ca2ed7055cefe1b0052b53157f89d1bd6ba4c9d",
           "bytes": 1375
         },
         {

@@ -709,16 +709,31 @@ it('B-250: a short documented example key keeps the substring rule', () => {
 // above reads that as a placeholder by design (it keeps `REDACTED-` runs and `_example_`
 // silent). That residue is the accepted trade of B-250, not luck this fixture may hit: the
 // draw below skips such a token, as `randomValue` does, and the trade is asserted on its own.
+// A token that holds a vendor prefix after a boundary (`…-ghp_…`, `…_AIza…`; 27 in 21,000,000
+// draws, run 12266 hit one) is left to `secrets.scan` by design (`vendorLiteral`), so the
+// hook still reports it: that counts as reported here, and the hand-off is asserted below.
 it('B-250: 2,000 random 600-character bearer tokens are all reported', () => {
+  const S = require('../lib/secrets.js');
   let missed = 0;
   let skipped = 0;
   for (let i = 0; i < 2000; i += 1) {
     let t = jwtOf(600);
     while (L.isPlaceholder(t)) { skipped += 1; t = jwtOf(600); }
-    if (!labels(L.scanLabelled(`Authorization: Bearer ${t}`)).includes('Authorization')) missed += 1;
+    const text = `Authorization: Bearer ${t}`;
+    if (!labels(L.scanLabelled(text)).includes('Authorization') && !S.scan(text)) missed += 1;
   }
   assert.strictEqual(missed, 0);
   assert.ok(skipped <= 2, `the draw skipped ${skipped} of 2,000; the measured rate is about 1 in 400,000`);
+});
+it('B-250: a long bearer token holding a vendor prefix is left to secrets.scan, which reports it', () => {
+  const S = require('../lib/secrets.js');
+  const t = jwtOf(600);
+  const run = '-ghp_' + crypto.randomBytes(18).toString('hex');   // 36 letters and digits, drawn now
+  const planted = t.slice(0, 300) + run + t.slice(300 + run.length);
+  const text = `Authorization: Bearer ${planted}`;
+  assert.strictEqual(planted.length, 600);
+  assert.ok(!labels(L.scanLabelled(text)).includes('Authorization'), 'the labelled layer defers to the vendor one');
+  assert.ok(S.scan(text), 'secrets.scan must report what the labelled layer defers');
 });
 it('B-250: the accepted trade, a word bounded by base64url letters in a long token stays silent (2783e720)', () => {
   const t = jwtOf(600);

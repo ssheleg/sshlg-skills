@@ -1,4 +1,5 @@
-# Vendored copy of the English-docs scanner (order 72185b98, wave 1).
-# Origin: passioncode-ai/fabric-workspace tools/lang/cyrillic_scan.py at main 1408762f2d68
-# (introduced in b9cbdb73). Refresh by copying it again and updating the hash below.
-sha256 fc1138bb5be8afbc91fb3e1082465c83ac8b8d593f892dfa9b8a2baaff24169a  tools/lang/cyrillic_scan.py
+# Vendored copy of the English-docs scanner (order 72185b98; family row B-402).
+# Origin: passioncode-ai/fabric-workspace tools/lang/cyrillic_scan.py at main 271fa89d514b
+# (last changed in 3adf6c37f8bb). Refresh by copying it again and updating the hash below;
+# test/english_docs_test.py checks the hash.
+sha256 9681c82cf4ff3b770c6e23ffd73eb45525fef05d185f2f5388a46ba1924315eb  tools/lang/cyrillic_scan.py

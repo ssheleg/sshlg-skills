@@ -20,8 +20,8 @@ are not schema positions and remain unchanged; `false` remains `false`.
 Only responses correlated to an observed `tools/list` request are transformed.
 Other traffic passes through unchanged. Messages have a 16 MiB cap; EOF and
 termination close the owned upstream process. Upstream nonzero exit status stays
-nonzero. The bridge leaves through `os._exit` after a flush: its stdin reader is a
-daemon thread, and a normal interpreter shutdown under that reader aborts (B-398). A host that closes
+nonzero. The bridge leaves through `os._exit` after a flush, on every path (B-398, B-404), and its stdin
+reader reads fd 0 with `os.read`: a normal interpreter shutdown under a buffered `readline` aborts. A host that closes
 stdout ends the session; the upstream process is stopped without a traceback. Credential injection belongs to the caller's existing credential door;
 never put a value in an argument or in this script. Stdout carries MCP messages
 only, following the [stdio transport contract](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports).

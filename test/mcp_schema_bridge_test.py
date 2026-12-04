@@ -111,6 +111,74 @@ class SchemaBridgeTests(unittest.TestCase):
         self.assertGreaterEqual(code, 0, stderr)
 
 
+    def _finalize(self, body):
+        """Run `body` in a fresh interpreter beside the bridge module, stdin held open by us."""
+        code = ('import importlib.util, os, sys, threading\n'
+                f'spec = importlib.util.spec_from_file_location("bridge", {str(SCRIPT)!r})\n'
+                'm = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\n' + body)
+        p = subprocess.Popen([sys.executable, '-c', code], stdin=subprocess.PIPE,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        try:
+            rc = p.wait(timeout=10)
+            err = p.stderr.read()
+        finally:
+            p.stdin.close()
+            p.stderr.close()
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+        return rc, err
+
+    def test_stdin_reader_holds_no_buffer_lock(self):
+        # 6c8dcce3fb71 (board request 4cd6e0df): after 1.97.3, 25 SIGABRTs in 24 h under
+        # python3.15, with forward_input still blocked in stdin's buffered readline while the
+        # main thread finalized normally. The reader reads fd 0 with os.read, so a normal
+        # finalization finds stdin's buffer free whatever path led to it.
+        for _ in range(5):
+            rc, err = self._finalize(
+                't = threading.Thread(target=lambda: list(m.read_lines(0, m.LIMIT)), daemon=True); t.start()\n'
+                'import time; time.sleep(0.1)\n'
+                'if not t.is_alive(): sys.exit(9)  # the reader must be blocked in a read, as in the crash\n'
+                'sys.exit(0)\n')
+            self.assertNotIn(b'Fatal Python error', err)
+            self.assertEqual(rc, 0, err)
+
+    def test_read_lines_splits_and_bounds(self):
+        import os, threading
+        r, w = os.pipe()
+        def feed():
+            for part in (b'{"a":1}\n{"b"', b':2}\n\n', b'tail-without-newline'):
+                os.write(w, part)
+            os.close(w)
+        threading.Thread(target=feed).start()
+        self.assertEqual(list(m.read_lines(r, 64)), [b'{"a":1}\n', b'{"b":2}\n', b'\n', b'tail-without-newline'])
+        os.close(r)
+        r, w = os.pipe()
+        os.write(w, b'x' * 40 + b'\n')
+        os.close(w)
+        lines = list(m.read_lines(r, 16))
+        os.close(r)
+        self.assertEqual(len(lines), 1)
+        self.assertGreater(len(lines[0]), 16)  # the caller sees an over-limit line and stops
+        # The bridge's own reader is this function, never stdin's buffered object.
+        self.assertNotIn('sys.stdin', SCRIPT.read_text())
+
+    def test_run_leaves_through_os_exit_on_every_path(self):
+        # The same class from the other side: an exception whose traceback cannot be written
+        # (stderr closed) must not escape run() into a normal finalization while the old-style
+        # buffered reader is blocked.
+        for _ in range(3):
+            rc, err = self._finalize(
+                'def boom(argv):\n'
+                '    threading.Thread(target=sys.stdin.buffer.readline, daemon=True).start()\n'
+                '    import time; time.sleep(0.1); os.close(2)\n'
+                '    raise RuntimeError("upstream failed")\n'
+                'm.main = boom\n'
+                'm.run([])\n')
+            self.assertNotIn(b'Fatal Python error', err)
+            self.assertEqual(rc, 1, err)
+
+
 if __name__ == '__main__':
     result = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(SchemaBridgeTests))
     if result.wasSuccessful():

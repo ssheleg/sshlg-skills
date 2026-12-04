@@ -430,7 +430,7 @@ it('every copyable command is also visible as text, not only in the button', () 
 
 // ------------------------------------------------------------------ the X button
 
-it('every follow control is a real X intent URL for the configured handle', () => {
+it('every follow control is the direct X profile URL for the configured handle', () => {
   let found = 0;
   for (const page of pages) {
     for (const m of read(page).matchAll(/<a[^>]*\bdata-x-follow\b[^>]*>/g)) {
@@ -438,8 +438,8 @@ it('every follow control is a real X intent URL for the configured handle', () =
       const href = (tag.match(/href="([^"]+)"/) || [])[1];
       assert.ok(href, `${page}: a follow control with no href cannot work with JS off`);
       assert.strictEqual(unesc(href),
-        `https://x.com/intent/follow?screen_name=${site.X_HANDLE}`,
-        `${page}: follow href is not the intent URL for @${site.X_HANDLE}`);
+        `https://x.com/${site.X_HANDLE}`,
+        `${page}: follow href is not the profile URL of @${site.X_HANDLE}`);
       assert.ok(/rel="noopener noreferrer"/.test(tag), `${page}: follow link without rel=noopener`);
       assert.ok(/target="_blank"/.test(tag), `${page}: follow link without target=_blank`);
       found += 1;
@@ -448,14 +448,18 @@ it('every follow control is a real X intent URL for the configured handle', () =
   assert.ok(found >= pages.length, `only ${found} follow controls across ${pages.length} pages`);
 });
 
-it('the popup is an enhancement: the anchor still navigates when it is blocked', () => {
+it('no page links to the X follow intent (owner order 2026-12-02: direct profile links only)', () => {
+  for (const page of pages) {
+    assert.ok(!/x\.com\/intent\//.test(read(page)), `${page}: an x.com/intent link is left; link the profile https://x.com/${site.X_HANDLE}`);
+  }
+});
+
+it('the profile link is a plain navigation: no popup script intercepts it', () => {
   const js = read('index.html');
-  assert.ok(js.includes('if (win) { e.preventDefault();'),
-    'preventDefault must be conditional on the popup having opened');
-  assert.ok(js.includes('window.innerWidth < 600'),
-    'a 550px popup on a phone is a broken page — narrow screens must navigate');
-  assert.ok(js.includes('original_referer='),
-    'the intent URL should carry original_referer, which only the browser knows');
+  assert.ok(!js.includes('window.open('),
+    'the X link opens the profile as an ordinary new tab; a popup belonged to the retired follow intent');
+  assert.ok(!js.includes('original_referer='),
+    'original_referer belonged to the retired follow intent');
 });
 
 // --------------------------------------------------------------- no reaching out

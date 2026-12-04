@@ -1,5 +1,49 @@
-## Unreleased
+## v1.97.7 (2026-12-04): direct X profile links; `update.source git`
 
+- **Every link to @sshlg93 is the profile itself** (owner order of 2026-12-02, relayed by the Fabric CEO): README,
+  the site's follow button and footer (`scripts/site.js`) and nine member READMEs point at `https://x.com/sshlg93`
+  instead of `x.com/intent/follow`, with the visible text unchanged. The site's popup script for the follow intent is
+  gone, so the link is an ordinary new tab. `test/site_test.js` asserts the profile URL on every follow control, that
+  no page links to `x.com/intent/`, and that no popup script is left. History entries below stay as written.
+- **`update.source git`: the updater reads release tags, and the hook refuses an update that rolls a machine back**
+  (Fabric CEO, 2026-12-02, harness parity check STU-476: the Mac Studio on 1.96.0, the MacBook on 1.92.7, npm stuck at
+  1.92.7 behind the owner's two-factor code, B-381). `lib/updatesource.js`: with `npx sshlg-skills config set
+  update.source git` the session probe and the nightly job ask `git ls-remote --tags` for the highest `vX.Y.Z` and run
+  `npx --yes github:ssheleg/sshlg-skills#vX.Y.Z update` (`SSHLG_SKILLS_GIT_URL` for another repository); `npm` stays the
+  default. The session notice names the same command. The `PreToolUse` hook denies `npx … sshlg-skills@latest update`
+  on a git machine, or wherever npm's cached `latest` is older than the installed version, and a pinned older version,
+  naming the tag to run: that command installed 1.92.7 over the MacBook's 1.96.0 runtime on 2026-12-01.
+  `test/updatesource_test.js` (26 cases, three through the hook process; negative control: a `rollback` that
+  answers nothing fails it).
+- **Why a space kept agent-sync 1.23.7** (Fabric CEO, order 7b27679d): the Studio's `sshlg` space ran `update` from
+  npm's `latest`, 1.92.7, and `update` installs the member commits of the launcher that runs it, never a local checkout;
+  1.92.7 (like 1.96.0 and 1.97.0) pins agent-sync at `0e9eb5fd` (1.23.7), and 1.97.1 moved the pin to `1e17e2b2`
+  (1.23.11), which this release keeps. npm stays at 1.92.7 until B-381's token, so such a space moves only by the git
+  source; three cases in `test/updatesource_test.js` name the incident. 1.97.2's guard (B-397) refuses the same
+  downgrade inside a launcher that has it; this hook refuses the command before npm's 1.92.7, which has no guard, runs.
+- **English system docs are part of `npm test`** (family row B-402, order 72185b98): `test/english_docs_test.py` runs the
+  vendored scanner (`tools/lang/cyrillic_scan.py`, refreshed to fabric-workspace main `271fa89d`, hash pinned in
+  `tools/lang/SOURCE`) over doc, comment, config and other lines. The old CI step checked doc and comment only, and
+  GitHub Actions no longer run it. `.cyrillic-allow` gains the two routing eval files (Russian requests the router
+  must recognise) and the CLI golden (the launcher's own Russian interface strings), each with its reason; a
+  negative control shows a Russian doc or config line fails and an owner quote in «» passes.
+- **Members re-pinned for that link:** agent-stack 0.33.5, make-skill 0.33.9, seo-aeo-audit 0.33.1, sheleg-design
+  1.69.3 (then 1.70.0 from 1.97.4), sheleg-dev 0.16.5, super-ux 0.69.4, telegram-dev 0.5.7 (sheleg-design and telegram-dev took one more patch:
+  their X-link release added no verification-ledger section, which the hub's validator counts as a lagging ledger).
+  task-pipeline (1.131.1 since 1.97.6) and agent-sync 1.23.11 keep the pins of 1.97.6 and 1.97.1, which already contain their X-link
+  releases (1.121.2 and 1.23.10). This work was cut as 1.97.0 on a branch while other sessions released 1.97.0 to
+  1.97.6 from `main`; it is rebuilt on 1.97.6 under the next number. web3d-dev and xr-dev keep their pins.
+- **The windows job no longer waits forever on Forgejo** (B-403): `runs-on` is `windows-latest` on GitHub and
+  `ubuntu-latest` elsewhere, beside the `if` that skips it there. Forgejo evaluates a job's `if` on the runner that takes
+  it, and no runner takes `windows-latest`, so the `if` alone left run 11978's job `waiting`.
+- **The MCP schema bridge cannot abort at exit any more** (B-404, crash class `6c8dcce3fb71`, board request 4cd6e0df):
+  1.97.3's fix still let two paths reach a normal shutdown, an exception whose traceback could not be written and a
+  signal after `main` returned, and that shutdown aborts while the stdin reader is blocked in a buffered `readline`.
+  The reader now reads fd 0 with `os.read`, and `run()` leaves through `os._exit` in a `finally`. Three new cases.
+- **The secrets suite's random draw no longer fails one run in about 400** (B-250 follow-up, Forgejo run 12266): a
+  600-character token that holds `ghp_`, `gho_` or `AIza` after a boundary (27 in 21,000,000 draws) is left by the
+  labelled layer to `secrets.scan`, which reports it; the draw counted only the labelled layer. It now counts either,
+  and a planted case asserts the hand-off.
 - **The secret guard refuses a regex "redaction" of a secret-bearing read** (class fix of the 2026-12-03 miss, session
   fe2f8367): a pipeline that prints a file through `sed`/`perl`/`ruby` substitutions writing a marker (`<value>`,
   `[redacted]`, `***` and the like) to the terminal is refused as `regex-redaction`. Such a mask is only as good as its

@@ -53,7 +53,7 @@ jobs:
         run: npm test
 
       - name: English system docs (order 72185b98)
-        run: python3 tools/lang/cyrillic_scan.py check .
+        run: python3 tools/lang/cyrillic_scan.py check . --kinds doc,comment,config,other
 
       - name: Native Claude payload inventory matches exact gitlink trees
         run: node scripts/sync-claude-pins.js --check
@@ -242,8 +242,12 @@ jobs:
     # release.yml's call: a Windows runner cannot hold a publish.
     # GitHub only: Forgejo reads this file too (order 722) and has Linux runners only
     # (ubuntu-latest, ubuntu-24.04), so there the job would wait forever (B-403).
+    # The `if` alone is not enough there: Forgejo evaluates a job's `if` on the runner
+    # that takes it, and no runner takes `windows-latest`, so the job stayed `waiting`
+    # (run 11978, 2026-12-04). `runs-on` is conditional too: on Forgejo a Linux runner
+    # takes the job and skips it at once.
     if: github.server_url == 'https://github.com' && (github.event_name == 'schedule' || github.event_name == 'pull_request')
-    runs-on: windows-latest
+    runs-on: ${{ github.server_url == 'https://github.com' && 'windows-latest' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

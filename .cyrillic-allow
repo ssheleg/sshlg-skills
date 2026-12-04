@@ -27,3 +27,10 @@ test/audit_regressions/fix-rt-01.02.py
 # Member submodules: each member is its own repository, scanned and translated there
 # (one PR per member, order 72185b98); the hub only pins them.
 skills/**
+# Test inputs: Russian requests a user types, which the routing hook (lib/triggers.js) and
+# the routing block must recognise; translating them would test English only (B-402).
+test/evals/hook-routing.json
+test/evals/routing.json
+# A golden recording of what the launcher prints: its Russian lines are interface strings
+# (lib/cli-config.js, lib/cli-routers.js and the hooks listing), compared byte for byte (B-402).
+test/fixtures/cli-surface.json

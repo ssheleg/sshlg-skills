@@ -7,9 +7,19 @@ Stdlib only. Two commands:
       Walk each root with os.walk, hidden folders included, and print one JSON
       document: per repository, files and lines that contain Cyrillic, by kind.
   check ROOT [--kinds doc,comment] [--paths P ...] [--allow GLOB]
+            [--baseline FILE | --write-baseline FILE]
       Exit 1 when a line of the given kinds carries Cyrillic outside the
       exceptions; print each offending file:line to stderr. Meant for CI and
       pre-commit hooks (pass the staged files with --paths).
+      Without --paths, the files come from Git when ROOT is inside a Git working
+      copy (a worktree or a subfolder of one included): `git ls-files --cached
+      --others --exclude-standard`, so tracked files and untracked files not
+      ignored, and never a file hidden by .gitignore, .git/info/exclude or the
+      global excludes file. A local run then reads what CI reads. Only files under
+      ROOT are listed; a tracked file deleted from disk is skipped; a submodule or
+      nested repository folder is walked as before. Outside Git, ROOT is walked
+      with os.walk, hidden folders included. When Git is missing or a Git call
+      fails, the check says so on stderr and walks ROOT instead.
 
 Kinds of a Cyrillic line:
   doc       a line of a documentation file (.md, .mdx, .rst, .txt, .adoc)
@@ -20,7 +30,12 @@ Kinds of a Cyrillic line:
   locale    a line of a locale file (locales/ru, *.ru.json, ru.lproj, values-ru, ru.po);
             excepted: a localized UI keeps Russian in its locale files
   quote     a blockquote line (starts with ">") or a line whose Cyrillic sits only
-            inside «» quotes: the owner's verbatim words, which stay as quoted
+            inside «» quotes: the owner's verbatim words, which stay as quoted;
+            in a JSON or JSON Lines file, also the value of a "words" or
+            "verbatim" field
+  message   a line inside a JSON object marked "person_message": true (JSON or
+            JSON Lines): the text of a message to a person, written in that
+            person's language, so not translation work
   excepted  a line of a file matched by an allow glob (--allow or the repository's
             .cyrillic-allow file): a specific user's own settings
 
@@ -36,6 +51,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import hashlib
 import json
 import os
 import re
@@ -101,7 +117,7 @@ LOCALE_PATTERNS = [
     re.compile(r"(^|/)values-" + r"ru(-r[A-Z]{2})?" + r"/"),
 ]
 
-KINDS = ("doc", "comment", "string", "config", "other", "locale", "quote", "excepted")
+KINDS = ("doc", "comment", "string", "config", "other", "locale", "quote", "message", "excepted")
 SYSTEM_KINDS = ("doc", "comment", "config", "other")
 DEFAULT_MAX_BYTES = 1_000_000
 
@@ -161,7 +177,51 @@ class CodeState:
     def __init__(self) -> None:
         self.block = False      # inside /* ... */ or <!-- ... -->
         self.block_end = "*/"
-        self.docstring = None   # the open triple quote of a Python docstring
+        self.docstring = None   # the open triple quote of a Python triple-quoted string
+        self.doc_kind = "comment"  # "comment" for a docstring, "string" for one assigned or passed mid-line
+
+
+PY_PREFIX = re.compile(r"[rRbBuUfF]{0,2}")
+PY_DOC_OPEN = re.compile(r"^[rRbBuUfF]{0,2}(\"\"\"|\'\'\')")
+
+
+def _py_lex(text: str, state: CodeState) -> None:
+    """Find a triple-quoted string left open at the end of a Python line (outside '...', "..." and #)."""
+    quote = None
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+            i += 1
+            continue
+        if text.startswith('"""', i) or text.startswith("'''", i):
+            tq = text[i:i + 3]
+            end = text.find(tq, i + 3)
+            if end == -1:
+                state.docstring = tq
+                state.doc_kind = "comment" if PY_PREFIX.fullmatch(text[:i].strip()) else "string"
+                return
+            i = end + 3
+            continue
+        if ch in "'\"":
+            quote = ch
+        elif ch == "#":
+            return
+        i += 1
+
+
+def _py_continue(line: str, state: CodeState) -> None:
+    """Inside a triple-quoted string: close it if its own delimiter appears, then read the rest."""
+    pos = line.find(state.docstring)
+    if pos < 0:
+        return
+    state.docstring = None
+    _py_lex(line[pos + 3:], state)
 
 
 def _first_unquoted(line: str, token: str) -> int:
@@ -187,7 +247,24 @@ def _first_unquoted(line: str, token: str) -> int:
 def classify_code_line(line: str, ext: str, state: CodeState) -> str:
     """comment or string for a Cyrillic line of a code file; updates state."""
     stripped = line.strip()
-    if state.docstring:
+    if ext == ".py":
+        # A triple-quoted string: a docstring when it opens a line, a string when it is assigned or passed.
+        if state.docstring:
+            kind = state.doc_kind
+            _py_continue(line, state)
+            return kind
+        if PY_DOC_OPEN.match(stripped):
+            _py_lex(line, state)
+            return "comment"
+        before = dict(docstring=state.docstring, doc_kind=state.doc_kind)
+        _py_lex(line, state)
+        if state.docstring and before["docstring"] is None:
+            # the line opens a string mid-line; Cyrillic after the opener belongs to it
+            opener = max(line.rfind('"""'), line.rfind("'''"))
+            m = CYRILLIC.search(line)
+            if m and m.start() > opener and state.doc_kind == "string":
+                return "string"
+    elif state.docstring:  # (only Python opens one)
         if state.docstring in stripped:
             state.docstring = None
         return "comment"
@@ -195,13 +272,6 @@ def classify_code_line(line: str, ext: str, state: CodeState) -> str:
         if state.block_end in line:
             state.block = False
         return "comment"
-    if ext == ".py":
-        for tq in ('"""', "'''"):
-            if stripped.startswith(tq) or re.match(r"^[rRbBuU]{0,2}" + tq, stripped):
-                rest = stripped.split(tq, 1)[1]
-                if tq not in rest:
-                    state.docstring = tq
-                return "comment"
     starts = {
         "slash": ("//", "/*", "*", "<!--", "{/*"),
         "hash": ("#",),
@@ -236,21 +306,16 @@ def classify_code_line(line: str, ext: str, state: CodeState) -> str:
 
 def _advance_code_state(line: str, ext: str, state: CodeState) -> None:
     """Track multi-line comments on lines without Cyrillic."""
-    stripped = line.strip()
-    if state.docstring:
-        if state.docstring in stripped:
-            state.docstring = None
+    if ext == ".py":
+        if state.docstring:
+            _py_continue(line, state)
+        else:
+            _py_lex(line, state)
         return
     if state.block:
         if state.block_end in line:
             state.block = False
         return
-    if ext == ".py":
-        for tq in ('"""', "'''"):
-            if stripped.startswith(tq):
-                if stripped.count(tq) == 1:
-                    state.docstring = tq
-                return
     if ext in SLASH_COMMENT_EXT or ext in MARKUP_EXT:
         pos = _first_unquoted(line, "/*")
         if pos >= 0 and "*/" not in line[pos + 2:]:
@@ -318,6 +383,196 @@ def iter_files(root: str):
                 yield rel, None
 
 
+def _skip_reason(rel: str):
+    """Skip reason for a file the walk would reach, or None to scan it."""
+    if os.path.basename(rel) in LOCKFILES:
+        return "lockfile"
+    if _ext(rel) in BINARY_EXT:
+        return "binary"
+    return None
+
+
+def _walk_order(rel: str):
+    """Sort key giving os.walk's order: a folder's files first, then its subfolders."""
+    parts = rel.split("/")
+    return [(1, p) for p in parts[:-1]] + [(0, parts[-1])]
+
+
+class GitListError(Exception):
+    """Git could not list the files of a working copy; the caller walks instead."""
+
+
+def _git(root: str, *args, text: bool = True):
+    env = dict(os.environ, LC_ALL="C")
+    return subprocess.run(["git", "-C", root, *args], capture_output=True, text=text,
+                          timeout=60, env=env)
+
+
+def git_files(root: str):
+    """(relative path, skip reason or None) for the files Git sees under root.
+
+    Tracked files plus untracked files not ignored by .gitignore, .git/info/exclude
+    or the global excludes file (`git ls-files --cached --others --exclude-standard`).
+    Returns None when root is not inside a Git working copy. Raises GitListError
+    when Git is absent or a Git call fails, so the caller can say so and walk.
+    A listed folder (a submodule or a nested repository) is walked as before; a
+    tracked file missing on disk is left out; SKIP_DIRS, lockfiles, binaries and
+    symlinks are skipped as the walk skips them.
+    """
+    try:
+        probe = _git(root, "rev-parse", "--is-inside-work-tree")
+    except FileNotFoundError as exc:
+        raise GitListError("git is not installed") from exc
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise GitListError(f"git rev-parse failed: {exc}") from exc
+    if probe.returncode != 0:
+        if "not a git repository" in probe.stderr:
+            return None
+        raise GitListError(f"git rev-parse failed: {probe.stderr.strip() or probe.returncode}")
+    if probe.stdout.strip() != "true":
+        return None
+    try:
+        listing = _git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard",
+                       "--", ".", text=False)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise GitListError(f"git ls-files failed: {exc}") from exc
+    if listing.returncode != 0:
+        err = listing.stderr.decode("utf-8", "replace").strip()
+        raise GitListError(f"git ls-files failed: {err or listing.returncode}")
+    entries = sorted({os.fsdecode(raw).rstrip("/") for raw in listing.stdout.split(b"\0") if raw})
+    out = []
+    for rel in entries:
+        parts = rel.split("/")
+        if any(part in SKIP_DIRS for part in parts):
+            continue
+        full = os.path.join(root, rel)
+        if os.path.islink(full):
+            continue
+        if os.path.isdir(full):
+            out.extend((rel + "/" + sub, reason) for sub, reason in iter_files(full))
+        elif os.path.isfile(full):
+            out.append((rel, _skip_reason(rel)))
+    out.sort(key=lambda item: _walk_order(item[0]))
+    return out
+
+
+def check_targets(root: str):
+    """The files `check ROOT` reads without --paths: Git's list, or the walk outside Git."""
+    try:
+        listed = git_files(root)
+    except GitListError as exc:
+        print(f"cyrillic-scan: {exc}; walking the folder instead (ignored files are read too)",
+              file=sys.stderr)
+        listed = None
+    if listed is None:
+        listed = iter_files(root)
+    return [rel for rel, reason in listed if not reason]
+
+
+# A JSON object marked "person_message": true holds the text of a message to a person (03.12: Observatory's
+# monitors.json, messages to the owner and the CEO); a "words" or "verbatim" field holds the owner's own words.
+JSON_SCAN_EXT = {".json", ".jsonl"}
+PERSON_MESSAGE_KEY = "person_message"
+OWNER_WORDS_KEYS = ("words", "verbatim")
+_JSON_STRING = re.compile(r'"(?:[^"\\]|\\.)*"', re.S)
+_JSON_LITERAL = re.compile(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|true|false|null")
+_JSON_WS = re.compile(r"[ \t\r\n]*")
+
+
+class _JsonSpans:
+    """Character spans of marked objects and owner-words values in a JSON text (one value, or one per line for
+    JSON Lines). Raises ValueError on anything that is not JSON."""
+
+    def __init__(self, text: str) -> None:
+        self.t = text
+        self.message, self.quote = [], []
+
+    def ws(self, i: int) -> int:
+        return _JSON_WS.match(self.t, i).end()
+
+    def value(self, i: int) -> int:
+        if i >= len(self.t):
+            raise ValueError("value expected")
+        ch = self.t[i]
+        if ch == "{":
+            return self.obj(i)
+        if ch == "[":
+            return self.arr(i)
+        m = (_JSON_STRING if ch == '"' else _JSON_LITERAL).match(self.t, i)
+        if not m:
+            raise ValueError("bad value")
+        return m.end()
+
+    def arr(self, i: int) -> int:
+        i = self.ws(i + 1)
+        if self.t[i:i + 1] == "]":
+            return i + 1
+        while True:
+            i = self.ws(self.value(i))
+            ch = self.t[i:i + 1]
+            if ch == "]":
+                return i + 1
+            if ch != ",":
+                raise ValueError("',' or ']' expected")
+            i = self.ws(i + 1)
+
+    def obj(self, start: int) -> int:
+        i, marked = self.ws(start + 1), False
+        if self.t[i:i + 1] == "}":
+            return i + 1
+        while True:
+            m = _JSON_STRING.match(self.t, i)
+            if not m:
+                raise ValueError("key expected")
+            key = json.loads(m.group(0))
+            i = self.ws(m.end())
+            if self.t[i:i + 1] != ":":
+                raise ValueError("':' expected")
+            vstart = self.ws(i + 1)
+            vend = self.value(vstart)
+            if key == PERSON_MESSAGE_KEY and self.t[vstart:vend] == "true":
+                marked = True
+            elif key in OWNER_WORDS_KEYS:
+                self.quote.append((vstart, vend))
+            i = self.ws(vend)
+            ch = self.t[i:i + 1]
+            if ch == "}":
+                if marked:
+                    self.message.append((start, i + 1))
+                return i + 1
+            if ch != ",":
+                raise ValueError("',' or '}' expected")
+            i = self.ws(i + 1)
+
+    def parse(self):
+        i = self.ws(0)
+        while i < len(self.t):
+            i = self.ws(self.value(i))
+        return self
+
+
+def _mask(text: str, spans) -> list:
+    """The text's lines with every Cyrillic letter inside the spans replaced by "x"."""
+    chars = list(text)
+    for a, b in spans:
+        for i in range(a, b):
+            if CYRILLIC.match(chars[i]):
+                chars[i] = "x"
+    return "".join(chars).splitlines()
+
+
+def json_excused(text: str):
+    """(lines with the person-message objects masked, lines with the owner-words values masked), or None when the
+    text is not JSON or marks nothing. A line is excused only when no Cyrillic is left once both are masked."""
+    try:
+        spans = _JsonSpans(text).parse()
+    except (ValueError, RecursionError):
+        return None
+    if not spans.message and not spans.quote:
+        return None
+    return _mask(text, spans.message), _mask(text, spans.quote), _mask(text, spans.message + spans.quote)
+
+
 def scan_file(root: str, rel: str, allow, max_bytes: int):
     """(counts by kind, offending line numbers by kind, skip reason)."""
     text, reason = _read_text(os.path.join(root, rel), max_bytes)
@@ -330,14 +585,32 @@ def scan_file(root: str, rel: str, allow, max_bytes: int):
     ext = _ext(rel)
     state = CodeState()
     counts, where = {}, {}
-    in_quote = False  # a «» quote wrapped across lines (non-code files)
+    in_quote = False  # a «» quote wrapped across lines (in code: across comment lines)
+    masked = json_excused(text) if ext in JSON_SCAN_EXT and file_kind != "locale" and not excepted else None
     for no, line in enumerate(text.splitlines(), 1):
         was_in_quote = in_quote
-        if file_kind != "code":
-            outside, in_quote = strip_guillemets(line, in_quote)
+        outside, in_quote = strip_guillemets(line, in_quote)
         if not CYRILLIC.search(line):
             if file_kind == "code":
                 _advance_code_state(line, ext, state)
+                if "«" not in line and "»" not in line:
+                    in_quote = False  # a quote does not run across a line with no text of it
+            continue
+        if masked and no <= len(masked[2]) and not CYRILLIC.search(masked[2][no - 1]):
+            kind = "quote" if not CYRILLIC.search(masked[1][no - 1]) else "message"
+            counts[kind] = counts.get(kind, 0) + 1
+            where.setdefault(kind, []).append(no)
+            continue
+        if file_kind == "code" and not excepted:
+            kind = classify_code_line(line, ext, state)
+            if kind == "comment" and (was_in_quote or "«" in line) and not CYRILLIC.search(outside):
+                kind = "quote"
+            elif kind != "string" and is_quote_line(line):
+                kind = "quote"
+            elif kind == "string" and line.lstrip().startswith(">"):
+                kind = "quote"
+            counts[kind] = counts.get(kind, 0) + 1
+            where.setdefault(kind, []).append(no)
             continue
         if file_kind not in ("code", "locale") and not excepted and (was_in_quote or "«" in line):
             if not CYRILLIC.search(outside):
@@ -427,7 +700,63 @@ def scan_repo(root: str, name=None, allow=None, top: int = 25, max_bytes: int = 
 
 # ---------------------------------------------------------------- CLI
 
-def _check(root: str, kinds, paths, allow, max_bytes: int) -> int:
+def path_key(rel: str) -> str:
+    """A baseline names a file by a hash of its path, never the path: a path can name a side kept apart from the
+    repository (its pre-push isolation guard refuses that text), and a failure still prints the real path."""
+    return "sha256:" + hashlib.sha256(rel.encode("utf-8")).hexdigest()[:16]
+
+
+def load_baseline(path: str):
+    """{path key: lines} of a baseline file, or None (with the reason on stderr) when it cannot be read."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        files = data["files"]
+        if not isinstance(files, dict) or not all(isinstance(v, int) for v in files.values()):
+            raise ValueError("files is not {path: lines}")
+        return files
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"cyrillic-scan: cannot read the baseline {path}: {exc}", file=sys.stderr)
+        return None
+
+
+def _baseline_check(root: str, kinds, targets, allow, max_bytes: int, baseline, write_to) -> int:
+    """A ratchet: per file, the lines of the failing kinds may not exceed the baseline (a file not in it: 0).
+    With write_to, write the current counts instead."""
+    now = {}
+    for rel in targets:
+        counts, where, reason = scan_file(root, rel, allow, max_bytes)
+        if reason or not counts:
+            continue
+        n = sum(len(where.get(k, [])) for k in kinds)
+        if n:
+            now[rel] = n
+    if write_to:
+        keyed = {path_key(rel): n for rel, n in now.items()}
+        with open(write_to, "w", encoding="utf-8") as f:
+            json.dump({"scanner": SCANNER_ID, "kinds": list(kinds), "lines": sum(now.values()),
+                       "path_key": "sha256 of the repository-relative path, first 16 hex",
+                       "files": dict(sorted(keyed.items()))}, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        print(f"cyrillic-scan: baseline written: {len(now)} file(s), {sum(now.values())} line(s)", file=sys.stderr)
+        return 0
+    over = [(rel, n, baseline.get(path_key(rel), 0)) for rel, n in sorted(now.items())
+            if n > baseline.get(path_key(rel), 0)]
+    for rel, n, b in over:
+        print(f"{rel}: {n} system line(s) with Cyrillic, baseline {b}", file=sys.stderr)
+    if over:
+        print(
+            f"cyrillic-scan: {len(over)} file(s) gained system lines with Cyrillic; the count may only go down. "
+            "Write the new text in English, keep owner quotes inside «», mark a message to a person in JSON with "
+            '"person_message": true, or list a user\'s own settings in .cyrillic-allow. After translating, lower '
+            "the baseline with --write-baseline.",
+            file=sys.stderr,
+        )
+        return 1
+    return 0
+
+
+def _check(root: str, kinds, paths, allow, max_bytes: int, baseline=None, write_to=None) -> int:
     allow = load_allow(root, allow)
     if paths:
         targets = []
@@ -441,7 +770,9 @@ def _check(root: str, kinds, paths, allow, max_bytes: int) -> int:
                 continue
             targets.append(rel)
     else:
-        targets = [rel for rel, reason in iter_files(root) if not reason]
+        targets = check_targets(root)
+    if baseline is not None or write_to:
+        return _baseline_check(root, kinds, targets, allow, max_bytes, baseline, write_to)
     failures = 0
     for rel in targets:
         counts, where, reason = scan_file(root, rel, allow, max_bytes)
@@ -479,6 +810,9 @@ def main(argv=None) -> int:
     p_check.add_argument("--paths", nargs="*", help="only these files (pre-commit)")
     p_check.add_argument("--allow", action="append", default=[])
     p_check.add_argument("--max-bytes", type=int, default=DEFAULT_MAX_BYTES)
+    ratchet = p_check.add_mutually_exclusive_group()
+    ratchet.add_argument("--baseline", help="fail only where a file has more failing lines than this baseline lists")
+    ratchet.add_argument("--write-baseline", help="write the current failing lines per file to this baseline")
     args = parser.parse_args(argv)
 
     if args.cmd == "scan":
@@ -507,7 +841,12 @@ def main(argv=None) -> int:
     if not os.path.isdir(args.root):
         print(f"cyrillic-scan: not a folder: {args.root}", file=sys.stderr)
         return 2
-    return _check(args.root, kinds, args.paths, args.allow, args.max_bytes)
+    baseline = None
+    if args.baseline:
+        baseline = load_baseline(args.baseline)
+        if baseline is None:
+            return 2
+    return _check(args.root, kinds, args.paths, args.allow, args.max_bytes, baseline, args.write_baseline)
 
 
 if __name__ == "__main__":
