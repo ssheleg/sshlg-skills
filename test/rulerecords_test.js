@@ -94,7 +94,8 @@ it('refuses block scalars, document markers and directives', () => {
 it('refuses tabs, duplicate keys and unexplained indentation', () => {
   refuses('a:\n\tb: 1\n', 2, /tab/);
   refuses('a: 1\nb: 2\na: 3\n', 3, /duplicate key "a"/);
-  refuses('a: 1\n   b: 2\n', 2, /indentation/);
+  refuses('a: 1\n   b: 2\n', 1, /": "/); // a deeper line continues the scalar (folding)
+  refuses('a:\n    b: 1\n  c: 2\n', 3, /indentation/);
   refuses('  a: 1\n', 1, /column 0/);
 });
 
@@ -104,6 +105,45 @@ it('refuses ambiguous plain scalars and unterminated quotes', () => {
   refuses("a: 'open\n", 1, /unterminated/);
   refuses('a: - x\n', 1, /quote it/);
   refuses('a: @x\n', 1, /quote it/);
+});
+
+// A scalar may run over several lines, each more indented than its key or dash (YAML line
+// folding): a line break reads as a space, each blank line between as a newline. This is how
+// the personal home's seeder wraps `text` at 120 columns (its seed of 2026-11-28).
+it('reads a multi-line plain scalar under a key and under a dash', () => {
+  assert.deepStrictEqual(R.parse('text: Before a change, know what it reaches and keep\n  the current behaviour.\nrev: 1\n'),
+    { text: 'Before a change, know what it reaches and keep the current behaviour.', rev: 1 });
+  assert.deepStrictEqual(R.parse('a:\n- one\n    two\n- three\n'), { a: ['one two', 'three'] });
+  assert.deepStrictEqual(R.parse('a:\n- k: one\n    two\n  m: x\n'), { a: [{ k: 'one two', m: 'x' }] });
+  assert.deepStrictEqual(R.parse('t: one\n\n  two\n\n\n  three\n'), { t: 'one\ntwo\n\nthree' });
+});
+
+it('reads a multi-line single- and double-quoted scalar', () => {
+  assert.deepStrictEqual(R.parse("text: 'After a change, prove nothing regressed: tests,\n  the readback. A ''#'' stays.'\nrev: 1\n"),
+    { text: "After a change, prove nothing regressed: tests, the readback. A '#' stays.", rev: 1 });
+  assert.deepStrictEqual(R.parse("t: 'a:\n  b' # a comment after the closing quote\n"), { t: 'a: b' });
+  assert.deepStrictEqual(R.parse('t: "x \\u00e9\n    y"\n'), { t: 'x \u00e9 y' });
+  assert.deepStrictEqual(R.parse('t: "x\n\n  y"\n'), { t: 'x\ny' });
+  assert.deepStrictEqual(R.parse("t: 'it #1\n  holds'\n"), { t: 'it #1 holds' });
+});
+
+it('refuses what a multi-line scalar cannot hold, at the line it starts', () => {
+  refuses("t: 'open\n  still open\nrev: 1\n", 1, /unterminated/);
+  refuses('t: one\n  two: three\n', 1, /": "/);
+  refuses('t: one\n  # a comment line\n  two\n', 1, /comment inside a multi-line scalar/);
+  refuses('t: one # a comment\n  two\n', 1, /comment inside a multi-line scalar/);
+  refuses('t: one\n  two # a comment\n', 1, /comment inside a multi-line scalar/);
+  refuses("t: 'x'\n  y\n", 1, /after the closing quote/);
+  refuses("t: 'x' # c\n  y\n", 1, /after the closing quote/);
+  refuses("t: 'x\n  y' z\n", 1, /after the closing quote/);
+  refuses("t: 'x\n  y'\n  z\n", 1, /after the closing quote/);
+  refuses('t: "x\\\n  y"\n', 1, /escape/);
+  refuses('t: []\n  x\n', 1, /flow collections/);
+});
+
+it('the writer still writes one line per scalar', () => {
+  const long = 'word '.repeat(60).trim();
+  assert.strictEqual(R.dump({ t: long }).split('\n').filter(Boolean).length, 1);
 });
 
 it('refuses a list item where a key was expected and a line that is no entry', () => {

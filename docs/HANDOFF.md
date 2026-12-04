@@ -47,6 +47,24 @@ reach. **Checks run:** `python3 test/validate.py` exit 0 and `npm test` on the P
 (`node bin/sshlg-skills.js update`). **Next task:** when the vault slot holds a token, `npm run publish:npm -- v1.97.4`
 (after 1.97.0 to 1.97.3) from a clean checkout of the tag, then `npx --yes sshlg-skills@latest list`.
 
+## Previous: 2026-12-03 B-383 installed check: the reader folds wrapped scalars; the records' schema asked
+
+**Objective:** the unattended board run of task cc24fc42 (B-383's next task: the installed check). **Done:** read-only
+check on this Mac from a clean `git archive v1.97.1`: `rules export` on the personal rule home refused all 262 records,
+and no `views.json` (`rules-views/1`) exists, so `inventory` reads every target `omitted` (`no-view`). The hub's part is
+fixed on branch `fix/b383-multiline-scalars` (pushed to Forgejo): [lib/rulerecords.js](../lib/rulerecords.js) reads a
+plain or quoted scalar wrapped onto deeper lines (YAML folding), refuses a comment inside one and text after a closing
+quote; the writer still writes one line. All 264 files of the home parse equal to PyYAML. **Checks run:**
+`test/rulerecords_test.js` 35 (red before the change), rules_export 8, rulesselect 19, rulesinventory 19, rulescheck 20,
+ruleswrite 40, rulesdeny 9, rulesincidents 10, rulesboard 5, CLI golden 63, cli_help 80, remedies 32, `doc_refs.py` exit
+0. The full `npm test` did NOT run: the Studio's SSH timed out and the disk sentry refuses a worktree on this Mac (the
+change was committed from an archive copy through a temporary index). **Open:** the PR for the branch (this run's keys
+are scoped to this project, and the Forgejo token is another project's slot); the records' schema (252 watched gates
+`{probe, assignedBy}`, 116 `source.channel` null, 7 enforced gates incomplete) asked of the home's owner on board thread
+ddca6c96 (request 5b89812f, due 2026-12-08); a `views.json` for each machine; the Studio half of the check. **Next
+task:** open the PR from `fix/b383-multiline-scalars`, run the full `npm test` on its head on the Studio, squash-merge
+when green; then, after the board reply, `rules export` on the home again.
+
 ## Previous: 2026-12-03 release 1.97.3: the nightly job logs and stays ours without its comment (B-399, B-400)
 
 **Objective:** Fabric CEO relaying studio-agent board request 24a69387 (2026-12-03 15:48 UTC, due 2026-12-04 12:00 UTC):

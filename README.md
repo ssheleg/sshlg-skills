@@ -838,7 +838,8 @@ hand edit.
 
 The rule registry (reliability program module 2, B-383) keeps one `rule/1` record per
 file in a home folder beside its `home.yaml` (`{home, side, repo}`). One reader parses
-them, a strict YAML subset with no anchors, tags, flow collections or block scalars,
+them, a strict YAML subset with no anchors, tags, flow collections or block scalars
+(a plain or quoted scalar may wrap onto deeper lines, read as YAML folds them),
 and checks every field:
 
 ```bash

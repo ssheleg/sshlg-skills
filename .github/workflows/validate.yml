@@ -33,7 +33,9 @@ jobs:
           fetch-depth: 0
 
       - name: Install jsonschema (so the pipeline.json contract is CHECKED, not disclosed as skipped)
-        run: python3 -m pip install --quiet jsonschema
+        # PyYAML too: GitHub's image ships it and Forgejo's act image does not, and without it
+        # validate.py skips its workflow parse, so the parse plant passed (B-405, run 12073).
+        run: python3 -m pip install --quiet jsonschema pyyaml
 
       - name: Tests — the same entry point a human uses
         # `npm test` runs the structural validator and DISCOVERS every
@@ -41,8 +43,13 @@ jobs:
         # the first time a suite was added on one side only; validate.py fails
         # if this step stops calling it. The counts it measured are kept for the
         # Ratchets-sentence plant below, which judges them without a second full run.
+        #
+        # Forgejo's runner runs jobs as root, and root ignores the file modes the backup
+        # refusal cases set, so five suites failed there only (B-405). The shell runs the
+        # step as an ordinary user when the job is root, and as itself otherwise.
         env:
           SSHLG_RATCHETS_OUT: /tmp/ratchets.json
+        shell: bash scripts/ci/unprivileged.sh {0}
         run: npm test
 
       - name: English system docs (order 72185b98)
@@ -268,7 +275,9 @@ jobs:
           fetch-depth: 0
 
       - name: Install jsonschema (so the pipeline.json contract is CHECKED, not disclosed as skipped)
-        run: python3 -m pip install --quiet jsonschema
+        # PyYAML too: GitHub's image ships it and Forgejo's act image does not, and without it
+        # validate.py skips its workflow parse, so the parse plant passed (B-405, run 12073).
+        run: python3 -m pip install --quiet jsonschema pyyaml
 
       - name: Advertised plants (each member's own gate must refuse a dropped trigger)
         run: npm run test:plants
@@ -715,7 +724,9 @@ jobs:
           fetch-depth: 0
 
       - name: Install jsonschema (so the pipeline.json contract is CHECKED, not disclosed as skipped)
-        run: python3 -m pip install --quiet jsonschema
+        # PyYAML too: GitHub's image ships it and Forgejo's act image does not, and without it
+        # validate.py skips its workflow parse, so the parse plant passed (B-405, run 12073).
+        run: python3 -m pip install --quiet jsonschema pyyaml
 
       - name: Negative self-test (a new ledger section that cannot expire must fail)
         run: |
@@ -1165,7 +1176,7 @@ jobs:
           s = open(p, encoding="utf-8").read()
           open(p, "w", encoding="utf-8").write(s.replace("        run: npm test", "        run: echo skipped"))
           PY
-          python3 test/plant_guard.py verify /tmp/nocit "Negative self-test (CI dropping `npm test` must fail)"
+          python3 test/plant_guard.py verify /tmp/nocit 'Negative self-test (CI dropping `npm test` must fail)'
           if python3 /tmp/nocit/test/validate.py; then
             echo "ERROR: validator passed while CI no longer runs npm test"
             exit 1

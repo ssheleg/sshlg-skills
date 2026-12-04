@@ -1,3 +1,17 @@
+## Unreleased
+
+- **`rules export` reads a scalar wrapped over several lines** (B-383): the rule records' YAML subset now takes a
+  plain, single- or double-quoted scalar continued on deeper lines (YAML folding: a break reads as a space, a blank line as
+  a newline; a comment inside it is refused). The personal home's seeder wraps `text` at 120 columns, so 195 of its 262
+  records were refused before; every file of that home now parses equal to PyYAML. The writer still writes one line.
+- **The suite runs as an ordinary user on Forgejo** (B-405): the runner runs jobs as root, and root ignores the file
+  modes the backup-refusal cases set, so five suites failed there only (run 11978). `scripts/ci/unprivileged.sh` is the
+  `npm test` step's shell: as root it runs the step as a created user and hands the workspace back; otherwise it runs as
+  itself. The three jobs also install PyYAML, which GitHub's image ships and Forgejo's does not: without it the
+  validator skipped its workflow parse and the unparseable-workflow plant passed (run 12073).
+  One self-test quoted a step name holding `` `npm test` `` in double quotes, so bash ran the whole suite inside it and
+  passed its output as an argument: `Argument list too long` (run 12266). The name is single-quoted now.
+
 ## v1.97.6 (2026-12-04): task-pipeline 1.131.1, dispatch worktrees stay clean so they can be removed
 
 - **task-pipeline 1.131.1** (`a0146739`, tag `v1.131.1`; the pin was 1.129.1, so 1.130.0 and 1.131.0 arrive with it):
