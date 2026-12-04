@@ -20,10 +20,17 @@ version 1.97.6 and its CHANGELOG section. **Decisions:** the number is 1.97.6 be
 already carries 1.97.5; whichever merges second takes the other's changes from `main` before its tag. The family
 description total rose from 11469 to 11471 (1.131.0 quotes its trigger phrases in «»); the ceiling is raised with
 that reason in DOCMAP and B-374's win-back grows to 25, rather than holding a disk fix for two characters the hub does
-not own. **Checks run:** `python3 test/validate.py` exit 0 and `npm test` on the PR head, recorded in the PR.
-**Open:** npm publish still waits on B-381's token (question 0ce725d4). **Next task:** after the merge, tag `v1.97.6`
-on the merge commit, run `node bin/sshlg-skills.js update` from a clean checkout of the tag on this Mac, reply on
-thread 79c3f233; when the vault slot holds a token, `npm run publish:npm` for each unpublished tag in order.
+not own. **Checks run:** `npm test` on the PR head `5900821` exit 0 (192 suites, 3978 fixtures, 11 members; a first
+run under Studio load average about 50 lost `host_env_leak_test` to a killed `guard_test`, which passed alone).
+**Shipped:** PR #392 squash-merged as `e165f6f` (tree equal to `5900821`), annotated tag `v1.97.6` (`8b91a88`) on
+origin. The Mac Studio's sshlg space ran `node bin/sshlg-skills.js update` from a clean checkout of the tag:
+`task-pipeline@task-pipeline` 1.131.1 at user scope, installed `hooks/memory-nudge.sh` and `run-lifecycle.sh` sha256
+equal to `claude-plugin-pins.json`; the run read PARTIAL only for the 9 Codex-native plugins held by the
+generation-safety deferral. Replied on thread 79c3f233 and cleared Fabric wait 487b0d69. Open PR #388 was asked to
+merge `main` and take a number above 1.97.6 before its tag. **Open:** npm publish waits on B-381's token (question
+0ce725d4), so `npx --yes sshlg-skills@latest` still runs npm's 1.92.7. **Next task:** when the vault slot holds a
+token, `npm run publish:npm` for each unpublished tag in order, each from a clean checkout of its tag, then
+`npx --yes sshlg-skills@latest list`.
 
 ## Previous: 2026-12-04 release 1.97.4: sheleg-design 1.70.0 pinned
 
