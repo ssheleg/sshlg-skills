@@ -236,4 +236,109 @@ t('a broken state file or config passes: hooks never break a session', () => {
   } finally { fs.rmSync(home, { recursive: true, force: true }); }
 });
 
+
+// --- a tag the primary forge has and the install source does not yet (B-408, 1.97.9) --------
+// Measured 2026-12-04 (Fabric CEO, request d94980e3, found by task-pipeline-8a): releases are
+// tagged on Forgejo first (order 722) and GitHub, where `npx github:` installs from, gets the tag
+// when the mirror runs. A git machine asked for a tag GitHub did not hold yet; `npx` failed, the
+// unattended runner kept only `ok: false`, printed nothing (the launchd log stayed empty), and the
+// next session said "FAILED: run `npx sshlg-skills@latest update` to see why", which on a git
+// machine is the rollback command the hook refuses.
+t('a tag is on the source only when ls-remote lists it exactly', () => {
+  const out = 'a\trefs/tags/v1.97.6\nb\trefs/tags/v1.97.70\nc\trefs/tags/v1.97.7-rc.1\n';
+  assert.strictEqual(S.tagOn(out, '1.97.7'), false);
+  assert.strictEqual(S.tagOn(out, '1.97.6'), true);
+  assert.strictEqual(S.tagOn(out + 'd\trefs/tags/v1.97.7\n', '1.97.7'), true);
+  assert.strictEqual(S.tagOn('', '1.97.7'), false);
+  assert.strictEqual(S.tagOn(out, 'garbage'), false);
+});
+
+t('the mirror wait is ten minutes unless SSHLG_SKILLS_MIRROR_WAIT_S names another, 0 for none', () => {
+  assert.strictEqual(S.mirrorWaitMs({}), 10 * 60 * 1000);
+  assert.strictEqual(S.mirrorWaitMs({ SSHLG_SKILLS_MIRROR_WAIT_S: '0' }), 0);
+  assert.strictEqual(S.mirrorWaitMs({ SSHLG_SKILLS_MIRROR_WAIT_S: '90' }), 90 * 1000);
+  assert.strictEqual(S.mirrorWaitMs({ SSHLG_SKILLS_MIRROR_WAIT_S: 'soon' }), 10 * 60 * 1000);
+  assert.strictEqual(S.mirrorWaitMs({ SSHLG_SKILLS_MIRROR_WAIT_S: '-5' }), 10 * 60 * 1000);
+});
+
+t('the missing-tag error names the tag, the source, its newest tag and the wait', () => {
+  const m = S.missingTag({ version: '1.97.7', url: 'https://github.com/ssheleg/sshlg-skills.git', newest: '1.97.6', waitedMs: 600000 });
+  for (const part of ['v1.97.7', 'https://github.com/ssheleg/sshlg-skills.git', 'v1.97.6', '10 min', 'nothing was installed']) {
+    assert.ok(m.includes(part), `${part} missing from: ${m}`);
+  }
+  const none = S.missingTag({ version: '1.97.7', url: 'https://example.org/x.git', newest: null, waitedMs: 0 });
+  assert.ok(none.includes('no release tag') && !none.includes('waited'), none);
+  const cred = S.missingTag({ version: '1.97.7', url: 'https://u:tok@forge.example/x.git', newest: null, waitedMs: 0 });
+  assert.ok(!cred.includes('tok') && cred.includes('https://***@forge.example/x.git'), cred);
+});
+
+t('a failed install keeps its last error line, without credentials, at most 300 characters', () => {
+  const err = 'npm warn exec x\nnpm error code 128\nnpm error fatal: unable to access https://user:s3cr3t@github.com/ssheleg/sshlg-skills.git/\n\n';
+  const r = S.failureReason(err);
+  assert.ok(r.includes('unable to access') && !r.includes('s3cr3t') && r.includes('https://***@github.com'), r);
+  assert.ok(S.failureReason('x'.repeat(1000)).length <= 300);
+  assert.strictEqual(S.failureReason(''), null);
+  assert.strictEqual(S.failureReason(undefined), null);
+});
+
+if (process.platform !== 'win32') {
+  const { spawnSync } = require('child_process');
+  const RUNNER = path.join(__dirname, '..', 'lib', 'updaterun.js');
+  // The idle runner on a git machine whose cache names `latest`; `git` and `npx` are stubs.
+  function idleRun({ latest, tags, tagsLater, npx, env }) {
+    const home = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'updatesource-run-')));
+    const stubs = fs.mkdtempSync(path.join(os.tmpdir(), 'updatesource-stubs-'));
+    const count = path.join(home, 'git-calls');
+    const lines = (vs) => vs.map((v) => `x\trefs/tags/v${v}`).join('\\n');
+    fs.writeFileSync(path.join(stubs, 'git'), '#!/bin/sh\n'
+      + `n=$(cat "${count}" 2>/dev/null || echo 0); n=$((n+1)); echo $n > "${count}"\n`
+      + (tagsLater ? `if [ $n -ge 2 ]; then printf '${lines(tagsLater)}\\n'; exit 0; fi\n` : '')
+      + `printf '${lines(tags)}\\n'\n`, { mode: 0o755 });
+    fs.writeFileSync(path.join(stubs, 'npx'), `#!/bin/sh\necho "$*" > "$HOME/npx-ran"\n${npx || 'exit 0'}\n`, { mode: 0o755 });
+    fs.mkdirSync(path.join(home, '.sshlg-skills'), { recursive: true });
+    fs.writeFileSync(path.join(home, '.sshlg-skills', 'config.json'), JSON.stringify({ update: { source: 'git' } }));
+    fs.writeFileSync(path.join(home, '.sshlg-skills', 'state.json'), JSON.stringify({ updateCheck: { at: 1, latest } }));
+    const r = spawnSync(process.execPath, [RUNNER], { encoding: 'utf8', timeout: 60000,
+      env: Object.assign({}, process.env, { HOME: home, USERPROFILE: home, PATH: `${stubs}:${process.env.PATH}`,
+        SSHLG_SKILLS_MIRROR_WAIT_S: '0' }, env || {}) });
+    let st = {};
+    try { st = JSON.parse(fs.readFileSync(path.join(home, '.sshlg-skills', 'state.json'), 'utf8')); } catch (_) { st = {}; }
+    const ran = fs.existsSync(path.join(home, 'npx-ran')) ? fs.readFileSync(path.join(home, 'npx-ran'), 'utf8').trim() : null;
+    const out = { code: r.status, stderr: r.stderr || '', ran, uc: st.updateCheck || {} };
+    fs.rmSync(home, { recursive: true, force: true });
+    fs.rmSync(stubs, { recursive: true, force: true });
+    return out;
+  }
+  const chk = require('../lib/updatecheck.js');
+
+  t('a tag GitHub does not hold yet: nothing runs, the error names tag and source, the record keeps it', () => {
+    const r = idleRun({ latest: '1.97.7', tags: ['1.97.5', '1.97.6'] });
+    assert.strictEqual(r.ran, null, `npx ran for a tag the source does not hold: ${r.ran}`);
+    assert.ok(/v1\.97\.7/.test(r.stderr) && r.stderr.includes('https://github.com/ssheleg/sshlg-skills.git'),
+      `the launchd log gets nothing to read: ${JSON.stringify(r.stderr)}`);
+    assert.strictEqual(r.uc.ok, false);
+    assert.ok(/v1\.97\.7/.test(r.uc.reason || ''), JSON.stringify(r.uc));
+    const line = chk.ranLine(r.uc, Date.now());
+    assert.ok(line.includes('v1.97.7') && !line.includes('sshlg-skills@latest'), line);
+  });
+
+  t('the mirror catches up inside the wait: the tag installs', () => {
+    const r = idleRun({ latest: '1.97.7', tags: ['1.97.6'], tagsLater: ['1.97.6', '1.97.7'],
+      env: { SSHLG_SKILLS_MIRROR_WAIT_S: '5', SSHLG_SKILLS_MIRROR_POLL_MS: '200' } });
+    assert.strictEqual(r.ran, '--yes github:ssheleg/sshlg-skills#v1.97.7 update', JSON.stringify(r));
+    assert.strictEqual(r.uc.ok, true, JSON.stringify(r.uc));
+  });
+
+  t('a failed install says why, in the log and in the record', () => {
+    const r = idleRun({ latest: '1.97.7', tags: ['1.97.7'],
+      npx: 'echo "npm error code 128" >&2\necho "npm error fatal: remote error: upload-pack: not our ref d3ac3263" >&2\nexit 1' });
+    assert.ok(r.ran, 'npx did not run for a tag the source holds');
+    assert.strictEqual(r.uc.ok, false);
+    assert.ok((r.uc.reason || '').includes('not our ref'), JSON.stringify(r.uc));
+    assert.ok(r.stderr.includes('not our ref'), JSON.stringify(r.stderr));
+    const line = chk.ranLine(r.uc, Date.now());
+    assert.ok(line.includes('not our ref') && line.includes('github:ssheleg/sshlg-skills#v1.97.7') && !line.includes('sshlg-skills@latest'), line);
+  });
+}
+
 console.log(`PASS: updatesource — ${n} cases`);

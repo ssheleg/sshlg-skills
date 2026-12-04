@@ -323,7 +323,11 @@ asks `npm view sshlg-skills version` and runs `npx --yes sshlg-skills@latest upd
 `npx --yes github:ssheleg/sshlg-skills#vX.Y.Z update`; `SSHLG_SKILLS_GIT_URL` names another repository (then
 `git+<url>#vX.Y.Z`). A tag is a complete release here: the package has no build step, and `skills.json` and
 `claude-plugin-pins.json` are committed. No `--registry` is passed, because npx exports it to the launcher, whose own
-`npx skills@1.7.2` would then ask that registry for a package it does not hold.
+`npx skills@1.7.2` would then ask that registry for a package it does not hold. Releases are tagged on the primary
+forge first and reach GitHub when the mirror runs (1.97.9, B-408): before the unattended update installs a tag it asks
+the install source for that exact tag and waits up to ten minutes for the mirror (`SSHLG_SKILLS_MIRROR_WAIT_S`, 0 for
+no wait); a tag still missing fails by name, with the tag, the source and its newest tag, in the scheduler's log and in
+the next session's notice, and nothing is installed. A failed install keeps its last error line the same way.
 
 ```bash
 npx sshlg-skills config set update.source git    # releases are read from git tags; npm|git

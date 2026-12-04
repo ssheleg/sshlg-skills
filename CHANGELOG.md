@@ -1,3 +1,30 @@
+## v1.97.9 (2026-12-04): the unattended update waits for the mirror and fails by name
+
+- **A tag the primary forge holds before GitHub does no longer fails in silence** (B-408; Fabric CEO, request
+  d94980e3, found by task-pipeline-8a on the MacBook: v1.97.7 on Forgejo, GitHub still at v1.97.6). Releases are
+  tagged on Forgejo first (order 722) and reach GitHub, where `npx github:` installs from, when the mirror runs. The
+  unattended runner (`lib/updaterun.js`, idle and nightly) ran `npx` for a tag the source did not hold, kept only
+  `ok: false`, printed nothing (the launchd log stayed empty), and the next session said "FAILED: run
+  `npx sshlg-skills@latest update` to see why", the rollback command a git machine's hook refuses. Now, on
+  `update.source git`, it asks the install source for the exact tag first (`git ls-remote`), waits up to ten minutes
+  for the mirror (`SSHLG_SKILLS_MIRROR_WAIT_S`, 0 for none), and a tag still missing fails by name: the tag, the
+  source and its newest tag. A failed `npx` keeps its last error line (credentials in URLs masked, at most 300
+  characters). Both go to stderr (the scheduler's log) and to `state.json` `updateCheck` as `reason` and `spec`, and
+  the session's FAILED line names the reason and the command for this machine's source. Reading the tag from Forgejo
+  instead was weighed and not taken: the launcher then installs member commits from GitHub, which lag by the same
+  mirror. `test/updatesource_test.js` gains 7 cases (four pure, three through the runner with stub `git` and `npx`);
+  the three runner cases were red before the change (`npx ran for a tag the source does not hold`).
+- **Why GitHub stopped at v1.97.6:** the Studio's mirror IP-gates every outward push to a public repository on the
+  lines it adds since GitHub's state, and held `main`, `v1.97.7` and `v1.97.8` (`mirror.json`, run of 2026-12-04
+  16:13 UTC: `IP gate: ip gate exit 1`). The flagged passage was the B-383 backlog row: one edit re-added the whole
+  row, and its words on agent templates and the rule routes read as a `[secret]` disclosure. The row now names the
+  route list by its file (`lib/rulesselect.js`) and the template targets in general words; the gate passes on the
+  lines this release adds over GitHub's `main` (`ip_gate.py scan`, exit 0). `v1.97.7` and `v1.97.8` stay off GitHub:
+  their trees still hold the old row; this release's tag is the first after `v1.97.6` that the mirror publishes.
+- **B-409 filed:** an `npx` that resolves to this repository's own checkout installs whatever that checkout holds;
+  on 2026-12-04 the MacBook's runtime was found at 1.55.3, the version of a stale local branch, with no downgrade
+  guard in that launcher.
+
 ## v1.97.8 (2026-12-04): eight members re-pinned with their system documentation in English
 
 - **B-402 closed** (Fabric CEO order 72185b98, fabric-workspace request 448b47fa): the members' living system lines

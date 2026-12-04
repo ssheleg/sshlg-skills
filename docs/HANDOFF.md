@@ -8,7 +8,25 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-04 release 1.97.8: the family's system documentation in English (B-402)
+## Current: 2026-12-04 release 1.97.9: the unattended update waits for the mirror and fails by name (B-408)
+
+**Objective:** Fabric CEO, 16:10 UTC (request d94980e3, thread b199cef5, due 2026-12-06 18:00 UTC): the MacBook's updater
+failed with no output when the pinned tag was on Forgejo and not yet on GitHub; wanted an explicit error naming tag and
+source, reading the tag from Forgejo or waiting for the mirror with a timeout, a test red before the fix, and a release
+on green checks. **Done:** [lib/updatesource.js](../lib/updatesource.js) `tagOn`, `mirrorWaitMs`, `missingTag`,
+`failureReason`; [lib/updaterun.js](../lib/updaterun.js) asks the install source for the exact tag, waits up to ten
+minutes (`SSHLG_SKILLS_MIRROR_WAIT_S`), and records and prints the reason; [lib/updatecheck.js](../lib/updatecheck.js)
+`ranLine` names the reason and this machine's command. **Decisions:** wait for the mirror rather than read Forgejo,
+because members install from GitHub and lag by the same mirror (CHANGELOG 1.97.9). **Checks run:** the three runner
+cases red on `a3c840b6` (`npx ran for a tag the source does not hold`), green after; `updatesource` 33, `updatecheck` 27,
+`updatesched` 43, `updatelock` 30, `updatesched_owner` 10, `runtime_closure` 6, `cli_config`; full suite in Forgejo CI.
+**Found on the way:** the MacBook's runtime at 1.55.3 from a stale local checkout ([B-409](evidence/backlog.md)), and
+an idle run of npm's 1.92.7 on a config that had lost `update.source git` (stopped; the source set back to `git`).
+**GitHub mirror:** the Studio's mirror held `main`, `v1.97.7` and `v1.97.8` at its IP gate (the B-383 backlog row's words on agent templates); the row is reworded and `ip_gate.py scan` passes on every line this release adds over GitHub's `main` `8d13346a`; `v1.97.7` and `v1.97.8` stay off GitHub. **Open:** [B-409](evidence/backlog.md), [B-407](evidence/backlog.md), [B-406](evidence/backlog.md), npm publish
+(B-381's token). **Next task:** merge on green checks, tag `v1.97.9`, update both machines, confirm on the next mirror run that `main` and
+`v1.97.9` reached GitHub, answer the Fabric CEO on thread 041bc5da (b199cef5 is not readable from this project).
+
+## Previous: 2026-12-04 release 1.97.8: the family's system documentation in English (B-402)
 
 **Objective:** Fabric CEO order 72185b98 (request 448b47fa, due 2026-12-05 18:00 UTC): every living system line of the
 9 family repositories in English, released and re-pinned; done when the scan reads 0. Joined by sheleg-design 1.70.1,
@@ -27,7 +45,10 @@ description total ceiling rises to 11497 (+26 for the «» quotes) with the reas
 order for characters the hub does not own; B-374's win-back is 51. **Open:** [B-407](evidence/backlog.md),
 [B-406](evidence/backlog.md), npm publish (B-381's token). **Next task:** merge this release on its green checks, tag
 `v1.97.8`, update both machines from the tag, then answer request 448b47fa through the Fabric CEO with the PR links
-and the counts.
+and the counts. **Shipped:** the first Forgejo run fetched member commits before the GitHub mirror held them
+(`not our ref`); the re-run: `npm test` 194 suites, 4027 fixtures, self-tests a and b green, the pins step the known red
+of B-381, the steps after it by hand. PR #396 squash-merged as `a3c840b6` (tree equal to `8983d0dc`), tag `v1.97.8`.
+The answer for 448b47fa went to the Fabric CEO (board message d84d061a).
 
 ## Previous: 2026-12-04 1.97.7: direct X profile links across the family, and a release channel for both machines
 
