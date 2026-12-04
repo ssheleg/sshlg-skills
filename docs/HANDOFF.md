@@ -29,10 +29,17 @@ old intent URL is history and stays. **Open:** [B-395](evidence/backlog.md): ski
 Pages run can deploy (billing lock); [B-396](evidence/backlog.md): agent-stack's ledger line names a grep that prints
 three lines. Order 7b27679d (a Studio space on agent-sync 1.23.7): cause and cases in the CHANGELOG's 1.97.7 section;
 that space moves with `npx --yes github:ssheleg/sshlg-skills#v1.97.7 update`, then `config set update.source git`. The operator rule text still names `npx --yes sshlg-skills@latest update`; on a git machine the hook
-refuses it and names the tag command. **Next task:** after the hub suite passes on the Studio, fast-forward the forge's
-`main`, tag `v1.97.7`, run `npx --yes github:ssheleg/sshlg-skills#v1.97.7 update` and `npx sshlg-skills config set
-update.source git` on both machines, then compare `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` and
-`~/.pi/agent/AGENTS.md` by hash.
+refuses it and names the tag command. **Shipped (2026-12-04):** PR #388 squash-merged as `9f71d1b4` (tree equal to the
+checked head `432c3bd3`), annotated tag `v1.97.7` on the forge. Forgejo run 12641 on the cloud runners: `npm test` 194
+suites, 4027 fixtures, self-tests a and b green; the pins step is the known red of B-381 (the Fabric CEO's decision of
+02:01 UTC for #390, applied again); the steps after it ran by hand (pin_source 7, release_lag 6, `pack design --check`
+0, agent-sync check over 12 configs 0, launcher). Both machines ran `node bin/sshlg-skills.js update` from a clean
+`git archive v1.97.7` (the tag had not reached GitHub yet): every Claude plugin `verified`, runtime 1.97.7, `config set
+update.source git`; `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` and `~/.pi/agent/AGENTS.md` hash equal on both
+(`538a9974`, `6f3f1e6d`, `f2ffede2`). The one failed step of 34 is `git submodule update` in an archive with no `.git`.
+The MacBook's first run stopped at super-ux ([B-406](evidence/backlog.md)); the second passed. The MacBook's opt-in
+`~/.local/libexec/mcp_schema_bridge.py` now equals the tag's (B-404; the old copy kept beside it); the Studio has none.
+**Next task:** npm publish of every unpublished tag in order when B-381's token arrives; B-406.
 
 ## Previous: 2026-12-04 release 1.97.6: task-pipeline 1.131.1 pinned
 
