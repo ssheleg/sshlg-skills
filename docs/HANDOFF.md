@@ -8,7 +8,18 @@ Before editing read [CLAUDE.md](../CLAUDE.md), [coordination](AGENT_SYNC.md), th
 [skills.json](../skills.json) owns the member inventory and pins;
 [backlog](evidence/backlog.md) owns open work.
 
-## Current: 2026-12-04 release 1.97.9: the unattended update waits for the mirror and fails by name (B-408)
+## Current: 2026-12-04 release 1.97.10: the install summary names this machine's update command (B-410)
+
+**Objective:** B-410, filed from the 1.97.9 installed check on the Mac Studio: the closing notice of every install
+named `npx sshlg-skills@latest update` on a git machine, where it installs npm's 1.92.7. **Done:**
+[lib/updatesource.js](../lib/updatesource.js) `updateLine()`, [lib/updatemodel.js](../lib/updatemodel.js) `notice()`'s
+fourth argument, [lib/cli-install.js](../lib/cli-install.js) passes this machine's line. **Checks run:** the new case
+in `test/updatemodel_test.js` red before (`S.updateLine is not a function`), green after (11 checks);
+`updatesource` 33, `packs`, `cli_config` 27; full suite in Forgejo CI. **Open:** [B-409](evidence/backlog.md),
+[B-407](evidence/backlog.md), [B-406](evidence/backlog.md), npm publish (B-381's token). **Next task:** merge on green
+checks, tag `v1.97.10`, update both machines, then [B-409](evidence/backlog.md).
+
+## Previous: 2026-12-04 release 1.97.9: the unattended update waits for the mirror and fails by name (B-408)
 
 **Objective:** Fabric CEO, 16:10 UTC (request d94980e3, thread b199cef5, due 2026-12-06 18:00 UTC): the MacBook's updater
 failed with no output when the pinned tag was on Forgejo and not yet on GitHub; wanted an explicit error naming tag and

@@ -158,6 +158,22 @@ it('reading does not write', () => {
     'the notice rewrote the operator\'s marketplace file');
 });
 
+// B-410: on `update.source git` the closing notice named `npx sshlg-skills@latest update`, npm's
+// `latest` (1.92.7 while the set was at 1.97.9: B-381), the rollback the PreToolUse hook refuses
+// inside Claude Code and nothing refuses in a terminal. The line now follows this machine's source.
+it('a git machine is told the tag command, never npm\'s latest (B-410)', () => {
+  const S = require('../lib/updatesource.js');
+  const git = U.notice('install', { on: [] }, 'auto', S.updateLine({ update: { source: 'git' } }, {})).join('\n');
+  assert.ok(git.includes('npx --yes github:ssheleg/sshlg-skills#vX.Y.Z update'), git);
+  assert.ok(!/sshlg-skills@latest/.test(git), git);
+  assert.match(git, /git ls-remote --tags https:\/\/github\.com\/ssheleg\/sshlg-skills\.git/, git);
+  const other = S.updateLine({ update: { source: 'git' } }, { SSHLG_SKILLS_GIT_URL: 'https://forge.example/o/r.git' });
+  assert.strictEqual(other.line, 'npx --yes git+https://forge.example/o/r.git#vX.Y.Z update');
+  const npm = U.notice('install', { on: [] }, 'auto', S.updateLine({}, {})).join('\n');
+  assert.strictEqual(npm, U.notice('install', { on: [] }, 'auto').join('\n'), 'npm machines keep the old notice');
+  assert.ok(npm.includes(U.FAMILY_LINE), npm);
+});
+
 if (failures.length) {
   failures.forEach((f) => console.log(`FAIL: ${f}`));
   console.log(`${failures.length} failure(s) out of ${checks} checks`);

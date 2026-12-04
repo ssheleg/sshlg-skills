@@ -1,3 +1,14 @@
+## v1.97.10 (2026-12-04): the install summary names this machine's update command
+
+- **A git machine is no longer told to run npm's `latest`** (B-410, found on the Mac Studio's 1.97.9 install). The
+  closing "How the next version arrives" section printed `npx sshlg-skills@latest update` whatever `update.source`
+  said; on a git machine that command installs npm's 1.92.7 (B-381), a rollback the `PreToolUse` hook refuses inside
+  Claude Code and nothing refuses in a terminal. `lib/updatesource.js` `updateLine()` now gives the line for this
+  machine's source: npm keeps `npx sshlg-skills@latest update`; git gets `npx --yes github:ssheleg/sshlg-skills#vX.Y.Z
+  update` (or `git+<url>` for another forge) and a note naming `git ls-remote --tags <url>`. `lib/updatemodel.js`
+  `notice()` takes it as a fourth argument; without it the npm line stands. `test/updatemodel_test.js` gains one case
+  (10 to 11 checks), red before the change (`S.updateLine is not a function`).
+
 ## v1.97.9 (2026-12-04): the unattended update waits for the mirror and fails by name
 
 - **A tag the primary forge holds before GitHub does no longer fails in silence** (B-408; Fabric CEO, request
